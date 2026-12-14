@@ -1,0 +1,102 @@
+{% extends 'journal_base.html' %}{% if post.slug in ('german-shepherd-wallpapers', 'dog-print-wallpaper-for-homes') and post.display_heading %}{% set post = dict(post, title=post.display_heading) %}{% endif %}
+
+{% block og_type %}article{% endblock %}
+{% block head_extra %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% if post.slug == 'signs-your-dog-loves-you' %}<link rel="stylesheet" href="/blog-assets/dog-love-article.css?v=1">{% endif %}{% endblock %}
+{% block content %}
+{% set verified_image_sizes = {
+  '/blog-assets/articles/turn-your-dogs-photo-into-a-phone-wallpaper/black-tan-dog-photo-example.webp': (1400, 788),
+  '/blog-assets/articles/turn-your-dogs-photo-into-a-phone-wallpaper/blue-dog-pattern-example.webp': (720, 405),
+  '/blog-assets/articles/turn-your-dogs-photo-into-a-phone-wallpaper/tan-dachshund-wallpaper-mockup.webp': (864, 1536),
+  '/blog-assets/articles/turn-your-dogs-photo-into-a-phone-wallpaper/tan-dog-closeup-reference.webp': (709, 765),
+  '/blog-assets/articles/turn-your-dogs-photo-into-a-phone-wallpaper/tan-dog-side-profile-reference.webp': (980, 1270),
+  '/blog-assets/articles/turn-your-dogs-photo-into-a-phone-wallpaper/tan-dog-sunlight-example.webp': (1500, 1011),
+  '/blog-assets/articles/why-i-created-laifudreams/bernie.jpg': (975, 1300),
+  '/blog-assets/articles/why-i-created-laifudreams/jean-pierre.jpg': (975, 1300)
+} %}
+{% macro image_size(source, image) -%}
+  {%- set size = (image.width, image.height) if image.width and image.height else verified_image_sizes.get(source) -%}
+  {%- if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif -%}
+{%- endmacro %}
+<article class="wrap prose{% if post.slug == 'signs-your-dog-loves-you' %} dog-love-article{% endif %}">
+<p class="breadcrumb"><a href="/blog">← Back to the Journal</a></p>
+<div class="article-head"><p class="eyebrow">{{ post.category }}</p><h1>{% if post.slug == 'corgi-phone-wallpapers' %}Cute Corgi Wallpaper: 4 Ideas for Your Phone{% else %}{{ post.title }}{% endif %}</h1>
+{% if request.path.rstrip('/') in ['/blog/do-poodles-shed'] %}
+
+<link rel="stylesheet" href="/static/keyword-gap/breed-guides-v2-readable-v4.css"><figure class="ldbg-v2 ldbg-article" data-ld-breed-v2="poodle"><a href="/product/poodle-dreams-wallpaper-pack"><img src="/static/products/poodle-dreams-wallpaper-pack-590fb3ac.webp?w=640" width="640" height="640" decoding="async" alt="LaifuDreams Poodle Dreams artwork featuring illustrated cream, apricot and chocolate Poodles with curly coats"></a><figcaption>Illustrated Poodles in different coat colors, from our <a href="/product/poodle-dreams-wallpaper-pack">Poodle Dreams wallpaper pack</a>. This artwork is a stylized illustration, not a coat-care reference. <a href="/pet-art-guides">Explore related breed guides and free wallpapers.</a></figcaption></figure>
+
+{% endif %}
+<p class="lead">{{ post.excerpt }}</p><p class="read-meta">{{ post.get('byline', 'LaifuDreams Editorial') }} · {{ post.publish_on }} · {{ post.reading_minutes }} min read</p></div>
+{% if post.slug == 'custom-pet-wallpapers-before-you-order' %}
+<table id="pocket-star-order-facts">
+  <caption>Pocket Star at a glance</caption>
+  <tbody>
+    <tr><th scope="row">What you send</th><td>One to three clear pet photos and your phone model</td></tr>
+    <tr><th scope="row">What you get</th><td>One illustrated portrait of one pet, delivered as a phone-sized JPG</td></tr>
+    <tr><th scope="row">How we make it</th><td>AI-assisted illustration using ChatGPT by OpenAI, personally reviewed and refined</td></tr>
+    <tr><th scope="row">Time to preview</th><td>Three to five business days after confirmation of payment and usable photos</td></tr>
+    <tr><th scope="row">Adjustments</th><td>One round of minor changes</td></tr>
+    <tr><th scope="row">Final delivery</th><td>Within two business days of your approval</td></tr>
+  </tbody>
+</table>
+{% endif %}
+
+{% if post.slug == 'personalized-dog-wallpapers-ruxpin-nigel' %}
+<section class="article-next" id="ruxpin-nigel-order-summary" aria-labelledby="ruxpin-nigel-summary-title">
+  <h2 id="ruxpin-nigel-summary-title">Ruxpin and Nigel’s order at a glance</h2>
+  <p>Laura chose a Warm Cream background for Ruxpin’s Pocket Star wallpaper, sized for her iPhone 15 Pro Max. His shaggy coat and white chin carried over into the illustration. Nigel’s matching portrait came next, followed by a separate wallpaper with both dogs together.</p>
+  <figure class="journal-image-item">
+    <img src="/blog-assets/articles/personalized-dog-wallpapers-ruxpin-nigel/ruxpin-reveal-preview.jpg" alt="Ruxpin’s original photo beside his finished Warm Cream phone wallpaper" width="386" height="500" loading="lazy" decoding="async" class="journal-article-image">
+    <figcaption class="journal-image-caption">Ruxpin’s original photo and finished Pocket Star wallpaper.</figcaption>
+  </figure>
+  <blockquote><p>“These are amazing and I love the one with them together!”</p></blockquote>
+  <p>— Laura J., LaifuDreams customer</p>
+  <div class="links"><a href="/your-pet-dreams#pocket-star">See Pocket Star · $19.99</a></div>
+</section>
+{% endif %}
+
+{% if post.slug == 'personalized-dog-wallpapers-ruxpin-nigel' %}<details open class="article-next journal-story-toc"><summary><strong>In this story</strong></summary><ol>{% for b in post.blocks %}{% if b.type == 'h2' %}<li><a href="#story-{{ loop.index }}">{{ b.text }}</a></li>{% endif %}{% endfor %}</ol></details>{% endif %}<div class="article-body">
+{% if post.slug == 'corgi-phone-wallpapers' %}
+<section id="corgi-wallpaper-choices" aria-labelledby="corgi-wallpaper-choices-title">
+  <h2 id="corgi-wallpaper-choices-title">Find a cute Corgi wallpaper for your phone</h2>
+  <ul>
+    <li><a href="/product/corgi-dreams-wallpaper-pack#corgi-pack-preview">Preview the ready-made Corgi Dreams pack</a> for illustrated Corgis on turquoise with daisies and paw prints.</li>
+    <li><a href="/your-pet-dreams#pocket-star">Turn a photo of your own Corgi into a phone wallpaper with Pocket Star</a>.</li>
+  </ul>
+  <p>The ready-made pack has two phone JPGs, 1290 × 2796 and 1440 × 3200. Start with the size closest to your screen. Preview the clock and notifications before saving, and try the other file if the first crop cuts off the ears.</p>
+  <p><a href="/videos/corgi-dreams-you-were-warned-1dzp0">Watch the Corgi Dreams wallpaper reveal</a>.</p>
+</section>
+{% endif %}
+{# laifu-user-articles-v2 #}{% if post.slug == 'german-shepherd-wallpapers' %}{% include '_editorial_german-shepherd-wallpapers.html' %}{% elif post.slug == 'dog-print-wallpaper-for-homes' %}{% include '_editorial_dog-print-wallpaper-for-homes.html' %}{% else %}{% for b in post.blocks %}{% if b.type=='h2' %}<h2{% if post.slug == 'personalized-dog-wallpapers-ruxpin-nigel' %} id="story-{{ loop.index }}"{% endif %}>{% if post.slug == 'how-to-choose-pet-wallpaper' %}{{ b.text }}{% else %}{{ b.text|laifu_inline }}{% endif %}</h2>{% if post.get('section_images', {}).get(b.text) %}<div class="journal-figures" aria-label="Images for this section">{% for img in post.get('section_images', {}).get(b.text, []) %}<figure class="journal-figure">{% set src = url_for('laifu_journal.static', filename='articles/' ~ post.slug ~ '/' ~ img.file) %}<img src="{{ src }}" alt="{{ img.alt }}"{{ image_size(src, img) }} loading="lazy" decoding="async"><figcaption>{{ img.caption }}</figcaption></figure>{% endfor %}</div>{% endif %}{% elif b.type=='image' %}<figure class="journal33-image"><img src="{{ b.src }}" alt="{{ b.alt }}"{{ image_size(b.src, b) }} loading="lazy" decoding="async"><figcaption>{{ b.caption }}</figcaption></figure>{% elif b.type=='youtube' %}<div class="journal33-video"><iframe src="https://www.youtube-nocookie.com/embed/{{ b.id }}" title="YouTube video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>{% elif b.type=='p' %}{{ b.text|laifu_md }}{% if b.text.startswith('It’s intentionally silly.') and post.get('youtube_video_id') == 'X6UAX1kdWQ4' %}<div class="journal-video"><iframe src="https://www.youtube-nocookie.com/embed/X6UAX1kdWQ4" title="LaifuDreams World Peace Plan video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>{% endif %}{% elif b.type=='ul' %}<ul>{% for s in b['items'] %}<li>{{ s|laifu_inline }}</li>{% endfor %}</ul>{% elif b.type=='ol' %}<ol>{% for s in b['items'] %}<li>{{ s|laifu_inline }}</li>{% endfor %}</ol>{% endif %}<!-- laifu-article-images-v1 -->{% set article_images = post.get('image_groups', {}).get(loop.index|string, []) %}{% if post.slug == 'personalized-dog-wallpapers-ruxpin-nigel' %}{% set article_images = article_images | rejectattr('src', 'equalto', '/blog-assets/articles/personalized-dog-wallpapers-ruxpin-nigel/ruxpin-reveal-preview.jpg') | list %}{% endif %}{% if article_images %}<div class="journal-image-group">{% for img in article_images %}<figure class="journal-image-item">
+{% set product_preview = responsive_preview(img.src.split('/')[-1]) if (img.src|default('',true)).startswith('/static/products/') and responsive_preview is defined else none %}
+<img src="{{ product_preview.src if product_preview and product_preview.srcset else img.src }}"{% if product_preview and product_preview.srcset %} srcset="{{ product_preview.srcset }}" sizes="auto, (max-width: 600px) calc(100vw - 40px), 840px"{% endif %} alt="{{ img.alt }}"{{ image_size(img.src, img) }} loading="lazy" decoding="async" class="journal-article-image"><figcaption class="journal-image-caption">{{ img.caption }}</figcaption></figure>{% endfor %}</div>
+{% if post.slug == 'turn-your-dogs-photo-into-a-phone-wallpaper' and article_images|selectattr('src', 'equalto', '/static/ruxpin-spotlight/ruxpin-reveal-preview.jpg')|first %}
+<section class="article-next" id="free-preview-before-buying" aria-labelledby="free-preview-question">
+  <h2 id="free-preview-question">Can I preview my pet wallpaper before I buy?</h2>
+  <p>Yes. Upload one photo of your dog or cat for a free, watermarked preview. No purchase is required. Your photo and preview stay private and are not posted publicly. A LaifuDreams administrator may view them for quality checks or troubleshooting. Active copies expire after seven days, or you can delete them once processing finishes.</p>
+  <div class="links"><a href="/pet-wallpaper-preview">Try the free preview</a></div>
+</section>
+{% endif %}
+{% if post.slug == 'corgi-phone-wallpapers' and article_images|selectattr('src', 'equalto', '/static/products/wallpaper-pack-preview-Iwv1C-v1.jpg')|first %}
+<p><a href="{{ url_for('product', slug='corgi-dreams-wallpaper-pack') }}#corgi-pack-preview">See the Corgi pack preview and phone sizes →</a></p>
+{% endif %}
+{% endif %}{% endfor %}{% endif %}</div>
+{% if post.slug == 'set-dog-wallpaper-on-iphone-android' %}
+<aside class="article-next" aria-labelledby="guide-try-wallpaper">
+  <h2 id="guide-try-wallpaper">Try the steps with a free dog wallpaper</h2>
+  <p>Download a phone sample of Bernie or Jean Pierre, then set it on your lock screen. Check where the clock sits and whether your phone crops the ears.</p>
+  <div class="links"><a href="{{ url_for('free_wallpapers') }}#downloads">Download a free phone sample</a></div>
+</aside>
+{% elif post.slug == 'turn-your-dogs-photo-into-a-phone-wallpaper' %}
+<aside class="article-next" aria-labelledby="guide-pocket-star">
+  <h2 id="guide-pocket-star">Have a photo picked out?</h2>
+  <p>Pocket Star turns one pet’s photo into an illustrated wallpaper sized for your phone. You can approve the preview before delivery.</p>
+  <div class="links"><a href="{{ url_for('your_pet_dreams') }}#pocket-star">See the Pocket Star package</a></div>
+</aside>
+{% endif %}
+<div class="article-next"><p class="eyebrow">EXPLORE LAIFUDREAMS</p><h2>More ways to make your screen smile</h2><div class="links">{% for l in post.related_links %}
+  {% if not (post.slug == 'turn-your-dogs-photo-into-a-phone-wallpaper' and l.href == '/your-pet-dreams#pocket-star') %}
+  <a href="{{ l.href }}">{{ l.label }} <span aria-hidden="true">→</span></a>{% endif %}{% endfor %}</div></div>
+{% if post.slug != 'why-i-created-laifudreams' %}<p class="note">This guide was prepared with AI assistance and reviewed before publication. Product contents and device menus can change; check the current product listing and your device settings.</p>{% endif %}
+</article>
+{% if posts %}<section class="wrap related"><h2>Keep exploring</h2><div class="cards">{% for p in posts %}<article class="article-card"><p class="eyebrow">{{ p.category }}</p><h3><a href="{{ '/blog/' ~ p.slug }}">{{ p.title }}</a></h3><p>{{ p.excerpt }}</p></article>{% endfor %}</div></section>{% endif %}
+{% endblock %}

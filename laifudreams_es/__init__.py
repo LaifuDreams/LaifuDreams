@@ -1,0 +1,1 @@
+"""LaifuDreams Spanish storefront package."""

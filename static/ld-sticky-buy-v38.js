@@ -1,0 +1,1 @@
+(function(){var bar=document.getElementById('ld-sticky-buy'),btn=document.querySelector('.product-summary .buy-button');if(!bar||!btn||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){var r=e[0];bar.classList.toggle('is-visible',!r.isIntersecting&&r.boundingClientRect.top<0);}).observe(btn);})();

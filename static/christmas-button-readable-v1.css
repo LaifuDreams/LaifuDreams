@@ -1,0 +1,35 @@
+
+html body a.ld-christmas-readable,
+html body a.ld-christmas-readable:link,
+html body a.ld-christmas-readable:visited,
+html body a.ld-christmas-readable:hover,
+html body a.ld-christmas-readable:focus,
+html body a.ld-christmas-readable:active {
+    display: inline-block !important;
+    background: #fff0eb !important;
+    color: #762137 !important;
+    -webkit-text-fill-color: #762137 !important;
+    border: 2px solid #84283e !important;
+    border-radius: 24px !important;
+    padding: 12px 18px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    text-decoration: underline !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+html body a.ld-christmas-readable::before,
+html body a.ld-christmas-readable::after {
+    content: none !important;
+    display: none !important;
+}
+
+html body a.ld-christmas-readable:focus-visible {
+    outline: 3px solid #762137 !important;
+    outline-offset: 3px;
+}

@@ -1,0 +1,70 @@
+{% set laifu_brand_title = {"/blog": "Journal & Creative Tips | LaifuDreams pet wallpapers"}.get(request.path) %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{% if request.path.split('/')[1] not in ['admin', 'api', 'my-wallpapers', 'my-pet-dream', 'my-pet-dreams', 'studio'] and not request.path.startswith('/your-pet-dreams/photos') %}<script src="/static/js/ld-theme-1.js"></script>{% endif %}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="google-adsense-account" content="ca-pub-5642738886257906">
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="{{ robots|default('index,follow') }}">
+{% if post is defined and post.get('seo_title') %}<title>{{ post.get('seo_title') }}{% if not post.get('seo_title').endswith(' | LaifuDreams') %} | LaifuDreams{% endif %}</title>{% elif laifu_brand_title and not request.query_string %}<title>{{ laifu_brand_title }}</title>{% else %}<title>{{ title }}</title>{% endif %}
+<link rel="canonical" href="{{ blog_url }}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:site_name" content="LaifuDreams">
+{% if laifu_brand_title and not request.query_string %}<meta property="og:title" content="{{ laifu_brand_title }}">{% else %}<meta property="og:title" content="{{ title }}">{% endif %}
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ blog_url }}">
+{% set preview_image = share_image|default(none) or site ~ '/static/brand/laifudreams-social-preview-v2.jpg' %}
+{% set preview_alt = share_image_alt|default(none) or 'LaifuDreams digital wallpapers' %}
+<meta property="og:image" content="{{ preview_image }}">
+<meta property="og:image:alt" content="{{ preview_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if laifu_brand_title and not request.query_string %}<meta name="twitter:title" content="{{ laifu_brand_title }}">{% else %}<meta name="twitter:title" content="{{ title }}">{% endif %}
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ preview_image }}">
+<meta name="twitter:image:alt" content="{{ preview_alt }}">
+<link rel="alternate" type="application/rss+xml" title="LaifuDreams Journal RSS" href="/blog/feed.xml">
+<link rel="stylesheet" href="/static/css/store.css?v=consent-v1-20261210">
+<link rel="stylesheet" href="{{ url_for('laifu_journal.static',filename='journal.css',v='dreams-journal-20261102') }}">
+{% block head_extra %}{% endblock %}
+{% if request.path.split('/')[1] not in ('admin', 'api', 'account', 'my-wallpapers', 'checkout', 'login', 'register', 'downloads', 'journal-admin') and request.path.split('/')[:3] not in [['', 'blog', 'admin'], ['', 'blog', 'studio']] %}
+  <link rel="stylesheet" href="/static/css/laifu-scattered-paws-v2.css?v=journal-contrast-v2">
+  <script defer src="/static/js/laifu-scattered-paws-v1.41629d8698.min.js"></script>
+{% endif %}
+  <link rel="icon" type="image/x-icon" href="/static/brand/puppy-heart-round-v1/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/brand/puppy-heart-round-v1/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/puppy-heart-round-v1/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/brand/puppy-heart-round-v1/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/brand/puppy-heart-round-v1/favicon-64x64.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/brand/puppy-heart-round-v1/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/static/brand/puppy-heart-v1/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/static/brand/puppy-heart-v1/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/static/brand/puppy-heart-v1/apple-touch-icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/puppy-heart-v1/apple-touch-icon.png">
+  <link rel="mask-icon" href="/static/brand/puppy-heart-v1/safari-pinned-tab.svg" color="#B82359">
+  <link rel="manifest" href="/static/brand/puppy-heart-v1/site.webmanifest">
+{% if dreams_privacy.enabled and request.endpoint in ('laifu_journal.journal_index', 'laifu_journal.journal_article') %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/privacy.css', v='20261015-v2') }}">
+{% endif %}
+{% if request.path.split('/')[1] not in ['admin', 'api', 'my-wallpapers', 'my-pet-dream', 'my-pet-dreams', 'studio'] and not request.path.startswith('/your-pet-dreams/photos') %}<link rel="stylesheet" href="/static/css/laifudreams-theme-v4.css">{% endif %}
+<!-- LaifuDreams Spanish language alternates -->
+{% for locale, alternate_url in laifu_es_alternates | default(()) %}
+  <link rel="alternate" hreflang="{{ locale }}" href="{{ alternate_url }}">
+{% endfor %}
+<link rel="stylesheet" href="/static/css/ld-global-1.css">
+<script defer src="/static/js/ld-global-1.js"></script>
+{% if request.endpoint in ('laifu_journal.journal_index', 'laifu_journal.journal_article') %}<link rel="stylesheet" href="/static/css/ld-public-readability-v1.css">{% endif %}
+</head>
+<body>
+<a class="resource-skip" href="#main">Skip to content</a>
+  {% include "partials/laifudreams-public-header.html" %}
+<main id="main">{% block content %}{% endblock %}</main>
+  {% include "partials/ld-footer.html" %}
+{% if dreams_privacy.enabled and request.endpoint in ('laifu_journal.journal_index', 'laifu_journal.journal_article') %}
+<!-- LD-JOURNAL-GA4-CONSENT-V1 -->
+{% set ld_tracking = true %}
+{% include "partials/ld-consent.html" %}
+{% endif %}
+</body></html>

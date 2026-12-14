@@ -1,0 +1,63 @@
+.lds-studio{--lds-ink:#2a1931;--lds-muted:#5c4965;--lds-plum:#84305f;--lds-line:#decce5;background:radial-gradient(ellipse at 84% 0,#e9dcf5 0,transparent 52%),#fdf9fc;color:var(--lds-ink)}
+.lds-studio main{width:min(1020px,100%);max-width:1020px;margin-inline:auto;padding:clamp(15px,3vw,34px);box-sizing:border-box}
+.lds-studio .ps-brand{margin:0 0 6px;gap:10px}
+.lds-studio .ps-brand img{width:42px;height:42px;object-fit:contain}
+.lds-studio .ps-brand p{margin:0}
+.lds-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:.9rem}
+.lds-nav a,.lds-secondary{color:var(--lds-plum);font-weight:700;text-underline-offset:3px}
+.lds-studio .ps-kicker{margin:.5rem 0 .2rem;font-size:.75rem;letter-spacing:.06em}
+.lds-studio h1{font-size:clamp(2rem,5.8vw,4.25rem);letter-spacing:-.058em;line-height:1.04;margin:.12em 0 .2em}
+.lds-intro{color:var(--lds-muted);margin:0 0 8px;line-height:1.4}
+.lds-studio #ldq-overview{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0 12px;padding:7px 11px;border-radius:12px;background:#eee5f5;font-size:.82rem}
+.lds-studio #ldq-overview p{margin:0}.lds-studio #ldq-overview p:empty{display:none}
+.lds-uploader{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.lds-studio #ldq-upload,.lds-closed,.lds-example{border:1px solid var(--lds-line);border-radius:22px;padding:clamp(12px,2.3vw,23px);background:#fff;min-width:0;margin:0 0 12px}
+.lds-studio #ldq-upload{box-shadow:0 10px 25px #42234b10}
+.lds-studio label.lds-picker{display:grid;gap:3px;margin:0 0 8px;border:2px dashed #ae84bd;background:#fbf4ff;border-radius:12px;padding:8px 11px;font-weight:750}
+.lds-picker input[type=file]{margin:0;width:100%;max-width:100%;padding:4px 0;font-size:.87rem}
+.lds-picker input::file-selector-button{border:1px solid #ad86b7;border-radius:100px;background:white;color:#6b254f;font:inherit;font-weight:750;padding:.35rem .65rem;margin-right:.5rem}
+.lds-picker small,.lds-note,.lds-option small{font-size:.73rem;color:var(--lds-muted);font-weight:500;line-height:1.25}
+.lds-styles{border:0;margin:0 0 6px;padding:0;min-width:0}
+.lds-styles legend{font-size:.95rem;font-weight:780;margin-bottom:4px}
+.lds-style-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr));gap:6px}
+.lds-studio label.lds-option{position:relative;display:grid;gap:4px;align-content:start;justify-items:start;padding:5px;margin:0;border:1px solid var(--lds-line);border-radius:11px;cursor:pointer;font-weight:750;min-width:0;line-height:1.18}
+.lds-option:has(input:checked){outline:2px solid var(--lds-plum);outline-offset:-2px;background:#f9eef7}
+.lds-option:has(input:focus-visible){outline:3px solid #652357;outline-offset:2px}
+.lds-studio .lds-option input[type=radio]{position:absolute;z-index:1;top:5px;left:5px;display:block;margin:0;width:17px;height:17px;accent-color:var(--lds-plum)}
+.lds-swatch{width:100%;aspect-ratio:1.5;display:block;border-radius:7px;background:#e4d9f2 url("ld-studio-style-references-v1.webp") no-repeat;background-size:300% auto}
+.lds-story{background-position:left center}.lds-water{background-position:center center}.lds-bold{background-position:right center}
+.lds-style-name{font-size:.86rem}.lds-note{margin:5px 0 2px}
+.lds-specs{font-size:.81rem;color:var(--lds-muted);margin:3px 0}
+.lds-specs summary{font-weight:700;text-decoration:underline;cursor:pointer;min-height:23px}
+.lds-specs p{margin:4px 0}
+.lds-studio #ldq-upload label:has(input[name=permission]){font-size:.86rem;font-weight:525;line-height:1.36;margin:6px 0}
+.lds-studio :is(.lds-button,#ldq-submit){display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--lds-plum);border-radius:100px;background:var(--lds-plum);color:#fff;font-weight:750;min-height:43px;padding:.5rem 1rem;text-align:center;text-decoration:none}
+.lds-studio #ldq-submit{width:100%;margin:3px 0 5px;cursor:pointer}
+.lds-studio :is(.lds-button,#ldq-submit):hover{filter:brightness(.9)}
+.lds-studio :is(a,button,input,summary):focus-visible,.ld-quick-choice a:focus-visible{outline:3px solid #752454;outline-offset:4px}
+.lds-example{background:#f5ebfa}
+.lds-example h2,.lds-closed h2{font-size:clamp(1.25rem,3.25vw,2rem);letter-spacing:-.04em;line-height:1.13;margin:0 0 6px}
+.lds-example p,.lds-closed p{margin:6px 0;font-size:.92rem;color:var(--lds-muted)}
+.lds-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.lds-example figure{margin:0;text-align:center}
+.lds-example img{display:block;width:100%;height:clamp(115px,17vw,212px);object-fit:cover;border-radius:12px}
+.lds-example .lds-screen{object-fit:contain;background:#d8ecff}
+.lds-example figcaption{font-size:.75rem;color:var(--lds-muted);margin-top:3px}
+.lds-actions{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}
+.lds-secondary{min-height:38px;display:inline-flex;align-items:center;font-size:.91rem}
+.lds-studio #lds-retrieve{scroll-margin-top:12px}
+.lds-studio #lds-retrieve:target{outline:2px solid var(--lds-plum);outline-offset:3px}
+.ypd .lds-custom-preview{border:1px solid #b68ca8;background:#fcf2fa;color:#6f2050}
+.ypd .lds-tier-art{display:grid;place-items:center;height:136px;margin:0 0 10px;border-radius:14px;background:#f4eafa;overflow:hidden}
+.ypd .lds-tier-art img{width:100%;height:100%;min-height:0;object-fit:contain}
+.ypd .lds-custom-proof{border:1px solid #ead6e6;border-radius:15px;padding:12px 15px;margin:10px 0 0;background:#fcf3f9}
+.ypd .lds-custom-proof blockquote{margin:0 0 4px;font-family:Georgia,serif;font-size:1.14rem;line-height:1.3}
+.ypd .lds-custom-proof p{margin:0;font-size:.87rem}
+@media(max-width:690px){
+ .lds-uploader{grid-template-columns:minmax(0,1fr);gap:8px}.lds-intro{font-size:.91rem}
+ .lds-style-grid{grid-template-columns:repeat(auto-fit,minmax(min(78px,100%),1fr))}
+ .lds-swatch{max-height:63px}.lds-option small{font-size:.66rem}
+ .lds-studio .ps-kicker{font-size:.69rem}.lds-studio #ldq-overview{margin-bottom:8px}
+ .lds-actions{align-items:flex-start;flex-direction:column;gap:4px}
+ .ypd .lds-tier-art{height:110px}
+}

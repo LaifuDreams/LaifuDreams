@@ -1,0 +1,84 @@
+:root{--ink:#25243a;--muted:#64657a;--pink:#ff6c9c;--violet:#6051bc;--cream:#fff9f5;--line:#f0e7ee;--radius:20px}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit}a:hover{color:var(--violet)}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.skip{position:absolute;top:-120px;left:12px;background:white;padding:8px}.skip:focus{top:8px;z-index:10}.site-header{border-bottom:1px solid var(--line);background:white}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}.logo{text-decoration:none;font-weight:900;font-size:23px;letter-spacing:-.9px}.logo span{color:var(--pink)}nav{display:flex;flex-wrap:wrap;gap:clamp(12px,3vw,30px);font-size:14px;font-weight:700}nav a{text-decoration:none}nav a.current{color:var(--violet)}.intro{background:linear-gradient(115deg,#fef0f5,#f4f1ff 70%,#effcfb);padding:78px 0 85px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800;color:var(--violet)}h1,h2,h3{letter-spacing:-.035em;line-height:1.23}h1{font-size:clamp(37px,5vw,60px);max-width:790px;margin:15px 0 16px}h1 em{font-style:normal;color:var(--pink)}h2{font-size:clamp(27px,3vw,34px)}h3{font-size:22px}.lead{font-size:clamp(17px,2vw,20px);color:#5a596d;line-height:1.65;max-width:740px}.btn{display:inline-block;margin-top:16px;padding:12px 22px;background:var(--ink);border-radius:50px;text-decoration:none;color:white;font-weight:750}.btn:hover{color:white;background:var(--violet)}.articles{padding:46px 0 68px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.article-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;background:white;box-shadow:0 8px 30px #2c183908}.article-card h3{margin:5px 0 10px}.article-card h3 a{text-decoration:none}.article-card p{color:var(--muted)}.article-card .eyebrow{color:var(--violet)}.card-bottom{display:flex;justify-content:space-between;gap:9px;align-items:center;margin-top:auto;padding-top:16px;font-size:13px;color:var(--muted)}.more{text-decoration:none;color:var(--violet);font-weight:750}.bottom-cta{border-radius:25px;background:#fff2f7;padding:38px;margin-bottom:75px}.bottom-cta h2{margin:6px 0}.bottom-cta p:not(.eyebrow){max-width:680px}.prose{max-width:840px}.breadcrumb{font-size:14px;margin:35px 0 12px}.breadcrumb a{text-decoration:none;color:var(--violet);font-weight:700}.article-head{border-bottom:1px solid var(--line);padding-bottom:34px;margin-bottom:39px}.article-head h1{font-size:clamp(35px,5vw,50px)}.read-meta{font-size:13px;color:var(--muted)}.article-body{max-width:760px;font-size:17px;line-height:1.84}.article-body h2{margin:38px 0 12px;font-size:27px}.article-body p{margin:0 0 21px}.article-body ul,.article-body ol{padding-left:26px}.article-body li{padding:3px 0}.article-next{background:#f6f4ff;border-radius:var(--radius);padding:30px;margin:40px 0 18px}.article-next h2{margin:6px 0 18px}.links{display:flex;flex-wrap:wrap;gap:12px}.links a{background:white;border:1px solid #e5dffc;border-radius:12px;padding:12px 16px;font-weight:750;color:var(--violet);text-decoration:none}.note{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 50px}.related{padding:15px 0 90px}.related h2{margin-bottom:20px}footer{background:var(--cream);border-top:1px solid var(--line);padding:25px 0;color:var(--muted)}.foot{font-size:13px}.foot a{text-decoration:none}.disclaimer{font-size:12px}@media(max-width:760px){.nav{min-height:75px;flex-wrap:wrap;padding:13px 0;justify-content:center;text-align:center}.nav nav{justify-content:center}.intro{padding:49px 0 60px}.cards{grid-template-columns:1fr}.article-card{padding:23px}.bottom-cta{padding:25px}.article-body{font-size:16px}.article-next{padding:24px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Journal v2 landing page enhancements */
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.btn-ghost{background:white;color:#39344b;border:1px solid #e0d5e8}.btn-ghost:hover{background:#f8f4ff;color:#4b408f}.journalshelf{padding-top:62px;padding-bottom:30px}.shelf-heading{margin-bottom:24px}.shelf-heading h2,.section-head h2{margin:6px 0 10px}.shelf-heading>p:last-child{color:#68677e;margin:0}.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.topic-tile{border-radius:22px;padding:28px;min-height:325px;display:flex;flex-direction:column}.topic-tile h3{font-size:23px;max-width:280px;margin:8px 0 10px}.topic-tile p:not(.eyebrow){color:#58576e;margin:0 0 20px}.topic-tile a{margin-top:auto;font-weight:750;text-decoration:none;font-size:14px}.topic-pink{background:#fff0f6}.topic-purple{background:#f3efff}.topic-peach{background:#fff7eb}.topic-illustration{font-size:44px;line-height:1.3;margin-bottom:10px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-note{font-size:14px;color:#78758a}.empty-articles{display:flex;gap:24px;align-items:center;background:#fbfaff;border:1px solid #ece9f4;border-radius:22px;padding:24px 28px;margin:12px 0 28px}.empty-articles h3{font-size:22px;margin:0}.empty-articles p{color:#69677d}.empty-articles a{color:#7060b9;font-weight:750;text-decoration:none}.empty-icon{font-size:50px}.articles{padding-top:40px}@media(max-width:800px){.topic-grid{grid-template-columns:1fr}.topic-tile{min-height:0}.section-head{display:block}.empty-articles{align-items:flex-start}.empty-icon{font-size:32px}}@media(max-width:500px){.empty-articles{padding:22px}.hero-actions .btn{margin-top:8px}}
+
+
+/* AdSense editorial improvements · original journal styles retained */
+.journal-nav{align-items:center;gap:clamp(9px,1.45vw,17px);line-height:1.5}
+.journal-nav a{white-space:nowrap;font-size:13px}
+.journal-footer{background:#faf8fb;padding:35px 0 30px;border-top:1px solid var(--line)}
+.journal-footer .foot{display:flex;gap:40px;justify-content:space-between;align-items:start}
+.journal-footer-brand{max-width:330px}
+.journal-footer-brand p{margin:5px 0 8px}
+.journal-footer-links{display:flex;flex-wrap:wrap;gap:45px}
+.journal-footer-links>div{display:flex;flex-direction:column;gap:5px;min-width:120px}
+.journal-footer-links strong{margin-bottom:7px;font-size:13px}
+.journal-footer-links a{font-size:14px;text-decoration:none;color:var(--muted)}
+.journal-footer-links a:hover{text-decoration:underline;color:var(--violet)}
+.journal-guides-bridge{margin:36px auto 0;border:1px solid #efe5f4;border-radius:18px;background:#fffafb;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.journal-guides-bridge h2{font-size:clamp(21px,2.6vw,28px);margin:5px 0}
+.journal-guides-bridge p:not(.eyebrow){margin:6px 0;max-width:650px;color:var(--muted)}
+.journal-bridge-links{display:flex;gap:10px;flex-wrap:wrap;min-width:210px}
+.journal-bridge-links a{display:inline-block;padding:9px 13px;border-radius:10px;background:#f3edff;color:#4e3a94;text-decoration:none;font-weight:700;font-size:13px}
+.journal-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:17px;margin:20px 0 32px}
+.journal-figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 24px #271b390b}
+.journal-figure img{display:block;width:100%;height:auto;max-height:490px;object-fit:contain;background:#f9f7f9}
+.journal-figure figcaption{font-size:13px;line-height:1.5;color:#56536a;padding:12px 15px}
+@media(max-width:900px){.site-header .nav{flex-wrap:wrap;padding:15px 0}.journal-nav{width:100%;justify-content:center}.journal-footer .foot,.journal-guides-bridge{flex-direction:column}.journal-footer-links{width:100%}}
+@media(max-width:520px){.journal-nav{justify-content:start;gap:13px}.journal-nav a{font-size:12px}.journal-footer-links{gap:25px}}
+
+/* LaifuDreams unified header/footer v1.2 — preserve Journal article styling. */
+.site-header{background:#fff;border-bottom:1px solid #f0e7ee;padding:0;}
+.site-header .header-inner{width:min(1200px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:94px;}
+.site-header .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;}
+.site-header .brand-logo{width:76px!important;height:76px!important;object-fit:contain;display:block;}
+.site-header .brand span{display:flex;flex-direction:column;line-height:1.3;}
+.site-header .brand strong{font-size:21px;color:#25243a;}
+.site-header .brand small{font-size:9px;letter-spacing:.6px;color:#64657a;}
+.site-header .desktop-nav{display:flex;align-items:center;gap:clamp(7px,1.2vw,17px);flex-wrap:wrap;font-size:13px;}
+.site-header .desktop-nav a,.site-header .mobile-nav a{text-decoration:none;color:#25243a;white-space:nowrap;}
+.site-header .desktop-nav a.is-current,.site-header .mobile-nav a.is-current{color:#6051bc;}
+.site-header .mobile-nav{display:none;position:relative;}
+.site-header .mobile-nav summary{cursor:pointer;font-weight:700;padding:10px 14px;border:1px solid #eee;border-radius:12px;}
+.site-header .mobile-nav nav{display:flex;flex-direction:column;gap:10px;padding:15px;min-width:205px;background:#fff;box-shadow:0 8px 25px #0002;border:1px solid #eee;border-radius:12px;position:absolute;right:0;top:100%;z-index:50;}
+.site-footer{background:#fff9f5;border-top:1px solid #f0e7ee;padding:36px max(20px,calc((100vw - 1200px)/2));color:#64657a;}
+.site-footer .footer-brand{display:flex;flex-direction:column;gap:4px;margin-bottom:24px;}
+.site-footer .footer-brand strong{color:#25243a;font-size:19px;}
+.site-footer .footer-link-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.site-footer .footer-link-groups nav{display:flex;flex-direction:column;align-items:flex-start;gap:7px;font-size:14px;font-weight:400;}
+.site-footer .footer-link-groups nav strong{color:#25243a;font-weight:750;margin-bottom:7px;}
+.site-footer .footer-link-groups nav a{color:#64657a;text-decoration:none;white-space:normal;}
+.site-footer .footer-link-groups nav a:hover{text-decoration:underline;color:#6051bc;}
+@media(max-width:1120px){.site-header .desktop-nav{display:none!important}.site-header .mobile-nav{display:block!important}}
+@media(max-width:760px){.site-header .header-inner{min-height:84px;flex-wrap:nowrap;padding:6px 0;}.site-header .brand-logo{width:68px!important;height:68px!important}.site-footer .footer-link-groups{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.site-footer .footer-link-groups{grid-template-columns:1fr}.site-header .brand strong{font-size:18px}.site-header .brand small{font-size:8px}}
+
+/* Dreams Journal responsive images v1 */
+.article-body {overflow-wrap:anywhere;min-width:0}
+.journal-image-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin:28px 0;align-items:start}
+.journal-image-item{min-width:0;margin:0}
+.journal-image-item img,.journal-figure img{display:block;width:100%;height:auto;max-height:490px;object-fit:contain;border-radius:12px}
+.journal-image-caption{font-size:.9rem;line-height:1.5;margin-top:10px}
+@media(max-width:600px){.journal-image-item img,.journal-figure img{max-height:360px;max-height:60svh}.journal-image-group{gap:16px}}
+
+/* Founder story vertical video embed */
+.journal-video{width:min(100%,370px);margin:24px auto 34px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111}
+.journal-video iframe{width:100%;height:100%;border:0;display:block}
+
+
+/* Journal Studio 3.3 */
+.journal33-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.journal33-toolbar button,.journal33-upload button{border:1px solid #aa7195;border-radius:9px;background:#32253b;color:#fff;padding:9px 12px;cursor:pointer;font-weight:650}.journal33-toolbar button:hover{background:#85466c}.journal33-hint,.journal33-help{margin:12px 0;line-height:1.5}.journal33-help details{border:1px solid #866681;border-radius:10px;padding:12px}.journal33-help summary{cursor:pointer;font-weight:700}.journal33-upload{margin:20px 0;padding:20px;border:1px solid #a9799e;border-radius:14px}.journal33-upload[hidden]{display:none}.journal33-upload label{display:block;margin:10px 0}.journal33-upload input{display:block;width:100%;max-width:540px;padding:8px}.journal33-image{margin:24px auto;text-align:center}.journal33-image img{display:block;max-width:100%;height:auto;max-height:650px;object-fit:contain;margin:auto;border-radius:12px}.journal33-image figcaption{margin-top:8px;font-size:.9rem;opacity:.85}.journal33-video{width:100%;max-width:760px;aspect-ratio:16/9;margin:24px auto}.journal33-video iframe{width:100%;height:100%;border:0;border-radius:12px}.journal33-seo{margin:14px 0;padding:12px;border:1px solid #bbb;border-radius:8px}.journal33-seo summary{cursor:pointer}.js3-preview .journal33-video{max-width:100%}
+
+
+/* Journal CSP compatibility */
+img.brand-logo.journal-brand-logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.article-next.journal-story-toc {
+    margin: 0 0 28px;
+}

@@ -1,0 +1,69 @@
+/* Scoped styles: no changes to the site's global navigation or typography. */
+.ldbg-v2{box-sizing:border-box;max-width:1080px;margin:1.5rem auto;padding:clamp(.8rem,2.4vw,1.5rem);border:1px solid #e8d3e5;border-radius:22px;background:#fff9fc;color:#35213e;overflow:hidden;text-align:left;line-height:1.55;min-width:0}
+.ldbg-v2 *, .ldbg-v2 *::before,.ldbg-v2 *::after{box-sizing:border-box}
+.ldbg-v2 h2{color:#35213e;font-size:clamp(1.3rem,2.8vw,1.85rem);line-height:1.22;margin:.4rem 0 .65rem}
+.ldbg-v2 p{color:#49344f;margin:.5rem 0 1rem}
+.ldbg-v2 a{color:#672565;text-decoration:underline;text-underline-offset:.14em}
+.ldbg-v2 a:focus-visible{outline:3px solid #652570;outline-offset:3px}
+.ldbg-v2 .ldbg-hero{width:100%;height:auto;display:block;border-radius:16px;margin:0 0 1.1rem}
+.ldbg-v2 .ldbg-eyebrow{font-size:.75rem;letter-spacing:.08em;font-weight:750;color:#762b68;margin:.8rem 0 .2rem}
+.ldbg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.6rem,1.6vw,1rem);margin:1.2rem 0}
+.ldbg-v2 .ldbg-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #ead8e7;border-radius:14px;overflow:hidden;color:#35213e;text-decoration:none;box-shadow:0 3px 10px #6230500d;transition:border-color .15s ease,box-shadow .15s ease}
+.ldbg-v2 .ldbg-card:hover{border-color:#a84f92;box-shadow:0 5px 16px #62305026}
+.ldbg-card>img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#f9eafa}
+.ldbg-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:.45rem;padding:clamp(.55rem,1.4vw,.85rem);min-width:0;overflow-wrap:anywhere}
+.ldbg-tag{font-size:.68rem;font-weight:700;color:#71285c;background:#fbe3f0;border-radius:99px;padding:.2rem .48rem;line-height:1.35}
+.ldbg-card-title{font-weight:750;font-size:clamp(.95rem,1.7vw,1.18rem);line-height:1.25}
+.ldbg-desc{font-size:.83rem;color:#604c65;line-height:1.4}
+.ldbg-action{margin-top:auto;color:#70266b;font-weight:700;font-size:.85rem;text-decoration:underline;text-underline-offset:.15em}
+.ldbg-promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:1.3rem}
+.ldbg-promos>section{padding:1rem;border-radius:14px;background:#f3e9fb;border:1px solid #e5d0f2;min-width:0}
+.ldbg-promos>section+section{background:#fce8ef;border-color:#f0cedf}
+.ldbg-promos h2{font-size:1.25rem}
+.ldbg-v2 .ldbg-button{display:inline-block;background:#722e76;color:#fff;padding:.65rem .9rem;border-radius:10px;text-decoration:none;font-weight:700;line-height:1.35;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.ldbg-v2 .ldbg-button:hover{background:#57215b;color:#fff}
+.ldbg-v2 .ldbg-more{margin:1.1rem 0 0;font-size:.95rem}
+.ldbg-journal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1rem}
+.ldbg-journal .ldbg-hero{margin:0}
+.ldbg-article{max-width:640px;margin:1.2rem auto}
+.ldbg-article img{width:100%;height:auto;display:block;border-radius:14px}
+.ldbg-article figcaption{font-size:.9rem;margin:.75rem 0 0;color:#49344f}
+.ldbg-related ul{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;padding-left:1.2rem;margin:.7rem 0 1.15rem}
+.ldbg-related .ldbg-secondary{display:inline-block;margin:.55rem .5rem;font-size:.9rem}
+@media(min-width:850px){.ldbg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ldbg-v2 .ldbg-card{flex-direction:row;align-items:stretch}.ldbg-card>img{width:42%;height:auto;align-self:center;flex-shrink:0}.ldbg-card-copy{padding:.7rem}.ldbg-tag{font-size:.66rem}}
+@media(max-width:620px){.ldbg-promos,.ldbg-journal{grid-template-columns:1fr}.ldbg-v2{border-radius:16px}.ldbg-desc{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.ldbg-v2 .ldbg-card{transition:none}}
+
+
+/* V2 mobile button readability fix */
+.breed-guides-v2 .cta-button,
+.breed-guides-v2 .cta-button:link,
+.breed-guides-v2 .cta-button:visited,
+.breed-guides-v2 .guide-card .cta-button,
+.breed-guides-v2 .guide-card .cta-button:link,
+.breed-guides-v2 .guide-card .cta-button:visited,
+.breed-guides-v2 .journal-feature-card .cta-button,
+.breed-guides-v2 .journal-feature-card .cta-button:link,
+.breed-guides-v2 .journal-feature-card .cta-button:visited {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+.breed-guides-v2 .cta-button span,
+.breed-guides-v2 .guide-card .cta-button span,
+.breed-guides-v2 .journal-feature-card .cta-button span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.breed-guides-v2 .cta-button:hover,
+.breed-guides-v2 .cta-button:focus,
+.breed-guides-v2 .cta-button:active {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
