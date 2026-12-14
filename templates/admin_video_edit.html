@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/video-admin.css',v='1')}}">
+<section class="ve-wrap"><a href="{{url_for('video_admin.index')}}">← Video library</a><header class="ve-header"><div><p class="ve-eyebrow">LAIFUDREAMS ADMIN</p><h1>{{'Edit video' if video else 'Add a YouTube video'}}</h1><p>Save a title, description and category for your LaifuDreams page. Saving publishes these changes on your website.</p></div></header>
+{% if error %}<p class="ve-error" role="alert">{{error}}</p>{% endif %}
+<div class="ve-edit-layout"><form method="post" class="ve-form"><input type="hidden" name="csrf_token" value="{{token}}"><input type="hidden" name="revision" value="{{form.revision}}">
+{% if not video %}<label>YouTube link<input type="url" name="link" required value="{{form.link}}" placeholder="https://www.youtube.com/shorts/…"></label><p>Use a public video from your channel. Playback also requires embedding to be allowed on YouTube.</p>{% endif %}
+<label>Website title<input type="text" name="title" maxlength="160" required value="{{form.title}}"></label>
+<label>Category<select name="category">{% for c in categories %}<option value="{{c}}"{% if c==form.category %} selected{% endif %}>{{c}}</option>{% endfor %}</select></label>
+<label>About this video<textarea name="description" rows="10" maxlength="4000" placeholder="Describe what happens in the video and what makes it special.">{{form.description}}</textarea></label><p>Plain text. Separate paragraphs with a blank line. Clear the field to hide the description section.</p>
+<button type="submit" class="button primary">Save and publish changes</button></form>
+{% if video %}<aside class="ve-preview"><img src="{{video.thumbnail}}" width="480" height="360" alt="{{video.display_title}}"><h2>{{video.display_title}}</h2><p><a href="{{video.watch_url}}">View live video page →</a></p><p><a href="https://www.youtube.com/watch?v={{video.id}}" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p><p>YouTube titles and descriptions are managed separately in YouTube Studio.</p></aside>{% endif %}</div></section>
+{% endblock %}

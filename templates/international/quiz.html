@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find your pet’s lock screen personality in five fun questions, then discover a wallpaper style to match.">
+<meta name="theme-color" content="#f8f3e9">
+<title>What’s Your Pet’s Lock Screen Personality? | LaifuDreams</title>
+<link rel="stylesheet" href="pet-lock-screen-quiz.86f3b80f73d3.min.css">
+  <link rel="stylesheet" href="/static/css/laifu-scattered-paws-v1.css">
+  <script defer src="/static/js/laifu-scattered-paws-v1.41629d8698.min.js"></script>
+  <link rel="icon" type="image/x-icon" href="/static/brand/puppy-heart-round-v1/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/brand/puppy-heart-round-v1/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/puppy-heart-round-v1/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/brand/puppy-heart-round-v1/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/brand/puppy-heart-round-v1/favicon-64x64.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/brand/puppy-heart-round-v1/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/static/brand/puppy-heart-v1/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/static/brand/puppy-heart-v1/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/static/brand/puppy-heart-v1/apple-touch-icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/puppy-heart-v1/apple-touch-icon.png">
+  <link rel="mask-icon" href="/static/brand/puppy-heart-v1/safari-pinned-tab.svg" color="#B82359">
+  <link rel="manifest" href="/static/brand/puppy-heart-v1/site.webmanifest">
+<link rel="canonical" href="https://laifudreams.com/static/pet-lock-screen-quiz.html">
+
+<!-- LaifuDreams SEO Health V2.1 -->
+<meta property="og:title" content="What’s Your Pet’s Lock Screen Personality? | LaifuDreams">
+<meta property="og:description" content="Find your pet’s lock screen personality in five fun questions, then discover a wallpaper style to match.">
+<meta property="og:url" content="https://laifudreams.com/static/pet-lock-screen-quiz.html">
+<meta property="og:image" content="https://laifudreams.com/static/brand/laifudreams-social-preview-v2.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What’s Your Pet’s Lock Screen Personality? | LaifuDreams">
+<meta name="twitter:description" content="Find your pet’s lock screen personality in five fun questions, then discover a wallpaper style to match.">
+<meta name="twitter:image" content="https://laifudreams.com/static/brand/laifudreams-social-preview-v2.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "LaifuDreams", "url": "https://laifudreams.com/"}, {"@type": "WebSite", "name": "LaifuDreams", "url": "https://laifudreams.com/"}]}</script>
+<script src="/static/js/ld-theme-1.js"></script><link rel="stylesheet" href="/static/css/laifudreams-theme-v4.css?v=design-stability-v2"><!-- Spanish quiz alternate links -->
+
+
+
+<link rel="stylesheet" href="/static/css/ld-global-1.css?v=design-stability-v2">
+<script defer src="/static/js/ld-global-1.js"></script>
+ {% for lang, url in laifu_es_alternates %}<link rel="alternate" hreflang="{{ lang }}" href="{{ url }}">{% endfor %}
+</head>
+<body class="ld-quiz">
+<a class="preview-shell-skip" href="#layout">Skip to content</a>
+
+{% include "partials/laifudreams-public-header.html" %}
+<main class="wrap layout" id="layout">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Pet personality quiz</p>
+      <h1 id="title">What’s your pet’s <em>lock screen</em> personality?</h1>
+      <p class="lede">Think of your pet. Follow their quirks. Find a wallpaper style that feels like them.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <span class="spark one">✧</span><span class="spark two">✦</span>
+      <div class="phone" id="phone" data-style="cozy">
+        <img id="art" alt="" hidden>
+        <span class="phone-art" id="art-fallback">🐶</span>
+        <span class="island"></span>
+        <span class="clock"><small>Dream time</small>9:41</span>
+      </div>
+      <span class="stage-note" id="preview-caption">Lock screen preview</span>
+    </div>
+  </section>
+  <section class="panel" aria-label="Pet personality quiz">
+    <noscript><p>This quiz needs JavaScript. <a href="https://laifudreams.com/free-wallpapers">Try a free wallpaper</a> while you’re here.</p></noscript>
+    <form id="quiz" hidden>
+      <div class="counter"><span id="counter"></span><progress id="progress" max="5" aria-label="Quiz progress"></progress></div>
+      <h2 id="question" tabindex="-1"></h2>
+      <fieldset class="answers" id="answers" aria-labelledby="question"></fieldset>
+      <div class="controls">
+        <button class="plain" id="back" type="button" hidden>Back</button>
+        <button class="btn" id="next" type="submit" disabled>Next question</button>
+      </div>
+      <p class="notice">No signup or pet photo needed.</p>
+    </form>
+    <section id="result" hidden aria-labelledby="result-title">
+      <p class="eyebrow">Your pet’s personality</p>
+      <h2 id="result-title" class="result-name" tabindex="-1"></h2>
+      <p class="result-copy" id="result-copy"></p>
+      <dl class="recipe"><dt id="style-name"></dt><dd id="style-copy"></dd></dl>
+      <div class="actions">
+        <a class="btn" href="https://laifudreams.com/your-pet-dreams">Make one with my pet · From $19.99</a>
+        <a class="secondary" id="sample" href="https://laifudreams.com/free-wallpapers">Try a free wallpaper</a>
+      </div>
+      <div class="controls tools">
+        <button class="plain" id="share" type="button">Share my result</button>
+        <button class="plain" id="restart" type="button">Play again</button>
+      </div>
+      <textarea class="share-text" id="share-text" aria-label="Result text to copy" readonly hidden></textarea>
+      <p class="share-status" id="share-status" role="status"></p>
+    </section>
+  </section>
+<section class="panel" aria-labelledby="laifu-audit-quiz-note">
+  <h2 id="laifu-audit-quiz-note">How to answer for your pet</h2>
+  <p>Think about what your pet does on an ordinary day. Do they claim the warm spot on the couch, want to inspect every bag you bring in, or race to the door when they hear someone coming home? Pick the answers that match the habits you see most often. Think of how they act at home and around familiar people, where you get to see the little quirks that surprise everyone else. If two choices fit, go with the one that makes you think of a particular moment with them.</p>
+  <p>The result suggests a wallpaper direction. Use it to decide if you’d like soft colors, a playful pattern or a bolder portrait. Answer separately for each pet if you have more than one. You may find that the same color works for both even if their poses and expressions feel completely different.</p>
+  <p>You can use the idea on a real lock screen by previewing the artwork with your usual clock and shortcuts in place. A face near the middle keeps the eyes clear of the clock. If you’d like a second game, <a href="/videos/which-dog-breed-are-you-part-1">guess the dog breeds in our video quiz</a>.</p>
+</section>
+<section class="panel" aria-labelledby="laifu-quiz-result-styles">
+  <h2 id="laifu-quiz-result-styles">Turn your quiz result into a lock screen</h2>
+  <p>Start with the color palette from your result, then decide whether you want a close-up portrait or a pattern. A portrait makes the expression the focus. A repeating pattern gives you more flexibility if you like moving widgets or changing your clock style.</p>
+  <ul>
+    <li><strong>Cozy Couch Royalty:</strong> Try cream and cinnamon with a relaxed portrait. Leave room above the ears for the clock, especially if your pet has tall ears.</li>
+    <li><strong>Certified Chaos Gremlin:</strong> Choose bright blue and a funny expression. Keep confetti or little paw prints around the edges so you can still read notifications.</li>
+    <li><strong>Tiny Adventure Boss:</strong> Use sage as the background and place small trail details along the sides. A photo with an alert stance or a tilted head suits this style.</li>
+    <li><strong>Velvet Drama Icon:</strong> Pair lilac with tiny stars and a portrait from your pet’s best angle. A quiet patch above the face helps a light clock stand out.</li>
+  </ul>
+  <p>If you’re using your own pet’s photo, start with a clear view of their eyes and markings. Preview the crop on your phone with the clock and widgets you normally use. If the clock covers the face, try moving the artwork lower or choosing a photo with more room above the head. The <a href="/guides/pet-photos">pet photo guide</a> shows what to look for in your reference photo.</p>
+</section>
+</main>
+{% include "partials/ld-footer.html" %}
+<script src="pet-lock-screen-quiz.976d27624cb7.min.js" defer></script>
+{% set ld_tracking = true %}
+{% set ld_marketing = true %}
+{% include "partials/ld-consent.html" %}
+</body>
+</html>

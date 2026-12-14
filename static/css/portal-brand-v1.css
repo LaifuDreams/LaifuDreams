@@ -1,0 +1,5 @@
+/* LD-PORTAL-BRAND-V1: scoped to standalone private portal pages */
+main p.intake-brand.ld-portal-brand-v1 {display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:0 0 16px;border-bottom:1px solid #e9d8e6;color:#69335d;font-weight:700;line-height:1.4;letter-spacing:normal;text-transform:none;font-size:1rem;}
+main p.ld-portal-brand-v1 img.ld-portal-logo-v1 {display:block;flex:0 0 auto;width:88px;height:88px;max-width:28%;object-fit:contain;}
+main p.ld-portal-brand-v1 span {min-width:0;overflow-wrap:anywhere;}
+@media(max-width:480px){main p.intake-brand.ld-portal-brand-v1{gap:10px;margin-bottom:16px;padding-bottom:12px;}main p.ld-portal-brand-v1 img.ld-portal-logo-v1{width:70px;height:70px;}}

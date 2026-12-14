@@ -1,0 +1,13 @@
+/* LD-GROWTH-V3-3B */
+.ypd .ld-style-explorer{margin:1.35rem 0;padding:clamp(1rem,3vw,1.6rem);background:#f8f2ff;color:#302143;border:1px solid #c9b6df;border-radius:20px;scroll-margin-top:6rem}
+.ypd .ld-style-explorer h2,.ypd .ld-style-explorer h3,.ypd .ld-style-explorer p,.ypd .ld-style-explorer figcaption{color:#302143;margin:.3rem 0 .7rem}
+.ypd .ld-style-explorer details{background:#fff;color:#302143;border:1px solid #d5c4e7;border-radius:12px;padding:.25rem .85rem;margin:.55rem 0}
+.ypd .ld-style-explorer summary{display:list-item;cursor:pointer;font-weight:700;color:#432267;padding:.75rem 0;min-height:44px;box-sizing:border-box}
+.ypd .ld-style-explorer summary span{font-size:.9rem;font-weight:400;display:block;color:#514365;margin:.2rem 0}
+.ypd .ld-style-explorer .ld-style-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center;padding:.7rem 0 1rem}
+.ypd .ld-style-explorer figure{margin:0;min-width:0;text-align:center}
+.ypd .ld-style-explorer img{display:block;max-width:100%;width:auto;height:auto;max-height:340px;object-fit:contain;margin:0 auto;border-radius:10px}
+.ypd .ld-style-explorer a.ld-style-link,.ypd .ld-style-explorer a.ld-style-link:visited{display:inline-block;padding:.65rem .9rem;border:1px solid #bda5d9;border-radius:10px;background:#eee4fa;color:#432267;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box}
+.ypd .ld-style-explorer a:not(.ld-style-link){color:#542984;text-decoration:underline}
+.ypd .ld-style-explorer summary:focus-visible,.ypd .ld-style-explorer a:focus-visible{outline:3px solid #7652ae;outline-offset:3px}
+@media(max-width:680px){.ypd .ld-style-explorer .ld-style-body{grid-template-columns:1fr}.ypd .ld-style-explorer{padding:1rem}}

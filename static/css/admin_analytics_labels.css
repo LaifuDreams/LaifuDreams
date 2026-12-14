@@ -1,0 +1,12 @@
+/* Scoped chart presentation; loaded with its own cache version. */
+.analytics-charts .analytics-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.analytics-charts .analytics-chart-card{min-width:0;padding:20px;border:1px solid var(--border,#e8dfe8);border-radius:18px;background:#fff}
+.analytics-charts .analytics-chart-card:last-child{grid-column:1/-1}
+.analytics-charts .analytics-chart-card h3{margin:0 0 5px;font-size:18px}
+.analytics-charts .analytics-chart-card p{margin:0 0 14px;color:var(--muted,#625766);font-size:13px}
+.analytics-charts .analytics-chart{display:block;width:100%;height:240px;max-width:100%}
+.analytics-charts .analytics-chart-legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:12px;color:var(--ink,#332b35);font-size:14px}
+.analytics-charts .analytics-chart-legend>span{display:inline-flex;align-items:center;gap:8px}
+.analytics-charts .analytics-chart-legend>span::before{content:"";display:inline-block;flex:0 0 24px;width:24px;height:4px;border-radius:2px;background:#765091;opacity:1}
+.analytics-charts .analytics-chart-legend>span:nth-child(2)::before{background:#d06f9d}
+@media(max-width:800px){.analytics-charts .analytics-chart-grid{grid-template-columns:1fr}.analytics-charts .analytics-chart-card:last-child{grid-column:auto}.analytics-charts .analytics-chart{height:230px}}

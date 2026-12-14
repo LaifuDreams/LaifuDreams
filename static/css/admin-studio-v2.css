@@ -1,0 +1,173 @@
+/* LaifuDreams Admin Studio 2.0 — scoped to authenticated admin paths */
+:root{--ld-bg:#0b1020;--ld-panel:#141c30;--ld-panel2:#1c2740;--ld-border:#2c3851;--ld-text:#f1f5ff;--ld-muted:#a8b6d0;--ld-accent:#80aaff;--ld-glow:#263d76;--ld-radius:17px}
+html[data-ld-theme=light]{--ld-bg:#f2f5fb;--ld-panel:#fff;--ld-panel2:#e9eef8;--ld-border:#d8e0ed;--ld-text:#18243a;--ld-muted:#52637e;--ld-accent:#315ed0;--ld-glow:#e4ebff}
+body:has(.ld-admin-app){background:var(--ld-bg)!important;color:var(--ld-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body:has(.ld-admin-app)>.site-header,body:has(.ld-admin-app)>.site-footer{display:none!important}
+body:has(.ld-admin-app) #main-content{max-width:none!important;margin:0!important;padding:0!important;width:100%!important}
+.ld-admin-app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh;background:var(--ld-bg);color:var(--ld-text)}
+.ld-admin-app *{box-sizing:border-box}
+.ld-admin-sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--ld-panel);border-right:1px solid var(--ld-border);padding:24px 15px;display:flex;flex-direction:column;gap:22px;z-index:100}
+.ld-admin-logo{display:flex;gap:12px;align-items:center;padding:5px 12px;text-decoration:none!important;color:var(--ld-text)!important;font-size:20px;font-weight:800;letter-spacing:-.6px}
+.ld-admin-logo small{display:block;color:var(--ld-muted);font-size:10px;letter-spacing:2.4px;font-weight:750;margin-top:3px}.ld-logo-accent{color:var(--ld-accent)}.ld-logo-mark{background:var(--ld-glow);border-radius:13px;padding:10px;color:var(--ld-accent)}
+.ld-admin-nav{display:flex;flex-direction:column;gap:3px}.ld-nav-label{color:var(--ld-muted);font-size:10px;font-weight:800;letter-spacing:1.7px;padding:16px 12px 6px}
+.ld-admin-nav a{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;color:var(--ld-muted)!important;text-decoration:none!important;font-size:14px;font-weight:600;transition:background .15s,color .15s}
+.ld-admin-nav a>span{font-size:18px;width:22px;text-align:center}.ld-admin-nav a small{margin-left:auto;font-size:10px;opacity:.7}.ld-admin-nav a:hover,.ld-admin-nav a[aria-current=page]{background:var(--ld-glow);color:var(--ld-text)!important}.ld-admin-nav a[aria-current=page]{box-shadow:inset 3px 0 var(--ld-accent)}
+.ld-sidebar-bottom{margin-top:auto;display:grid;gap:10px;padding:10px}.ld-sidebar-bottom a,.ld-sidebar-bottom button{font:inherit;color:var(--ld-muted);background:none;border:0;text-align:left;cursor:pointer;text-decoration:none;font-size:13px}.ld-sidebar-bottom form{margin:0}
+.ld-admin-workspace{min-width:0}.ld-admin-topbar{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:16px;height:72px;padding:0 clamp(16px,3vw,40px);background:var(--ld-bg);border-bottom:1px solid var(--ld-border)}.ld-topbar-title{font-size:15px;font-weight:700}.ld-topbar-title b{color:var(--ld-accent)}.ld-topbar-spacer{flex:1}.ld-theme-button,.ld-menu-button,.ld-topbar-store{background:var(--ld-panel)!important;color:var(--ld-text)!important;border:1px solid var(--ld-border)!important;border-radius:11px!important;padding:10px 13px!important;font:inherit!important;font-size:13px!important;text-decoration:none!important;cursor:pointer}.ld-menu-button{display:none!important}
+.ld-admin-content{max-width:1650px;margin:auto;padding:clamp(18px,3vw,42px);min-width:0}
+.ld-admin-content h1,.ld-admin-content h2,.ld-admin-content h3{color:var(--ld-text)!important;letter-spacing:-.035em}.ld-admin-content h1{font-size:clamp(28px,3vw,39px)!important}.ld-admin-content p,.ld-admin-content label,.ld-admin-content td,.ld-admin-content th,.ld-admin-content span{color:inherit}.ld-admin-content .muted-note,.ld-admin-content small{color:var(--ld-muted)!important}
+.ld-admin-content .admin-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:25px}.ld-admin-content .admin-actions{display:flex;flex-wrap:wrap;gap:8px}.ld-admin-content .button,.ld-admin-content button:not(.ld-theme-button),.ld-admin-content input[type=submit]{border-radius:10px!important;min-height:40px}.ld-admin-content .button.primary,.ld-admin-content button.primary{background:#416fdf!important;color:white!important;border-color:#416fdf!important}
+.ld-admin-content .admin-product-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px 0 26px}.ld-admin-content .admin-product-summary article{background:var(--ld-panel)!important;border:1px solid var(--ld-border)!important;border-radius:var(--ld-radius)!important;padding:24px!important;box-shadow:none!important}.ld-admin-content .admin-product-summary strong{display:block;color:var(--ld-text)!important;font-size:clamp(25px,3vw,37px);font-weight:800}.ld-admin-content .admin-product-summary span{color:var(--ld-muted)!important;font-size:13px}
+.ld-admin-content .admin-catalog-tools,.ld-admin-content .admin-table-wrap,.ld-admin-content .category-card,.ld-admin-content .seo-result,.ld-admin-content .prose,.ld-admin-content .ve-wrap{background:var(--ld-panel)!important;border:1px solid var(--ld-border)!important;border-radius:var(--ld-radius)!important;box-shadow:none!important}.ld-admin-content .admin-catalog-tools{padding:20px!important}.ld-admin-content input,.ld-admin-content select,.ld-admin-content textarea{background:var(--ld-bg)!important;color:var(--ld-text)!important;border:1px solid var(--ld-border)!important;border-radius:9px!important;max-width:100%}.ld-admin-content input:focus-visible,.ld-admin-content select:focus-visible,.ld-admin-content textarea:focus-visible,.ld-admin-app a:focus-visible,.ld-admin-app button:focus-visible{outline:3px solid var(--ld-accent)!important;outline-offset:2px}
+.ld-admin-content .admin-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.ld-admin-content table{width:100%;border-collapse:collapse}.ld-admin-content th{color:var(--ld-muted)!important;font-size:12px;text-transform:uppercase;letter-spacing:.07em}.ld-admin-content th,.ld-admin-content td{border-bottom:1px solid var(--ld-border)!important;padding:14px!important}.ld-admin-content tbody tr:hover{background:var(--ld-panel2)}.ld-admin-content a:not(.button){color:var(--ld-accent)}.ld-admin-content .eyebrow{color:var(--ld-accent)!important}
+.ld-menu-backdrop{position:fixed;inset:0;background:#050914b8;z-index:95}.ld-menu-backdrop[hidden]{display:none!important}
+@media(max-width:1100px){.ld-admin-app{grid-template-columns:215px minmax(0,1fr)}.ld-admin-sidebar{padding-inline:9px}.ld-admin-content .admin-product-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ld-admin-app{display:block}.ld-admin-sidebar{position:fixed;left:0;top:0;width:min(85vw,290px);transform:translateX(-105%);transition:transform .2s ease;box-shadow:10px 0 40px #0005}.ld-admin-app.ld-menu-open .ld-admin-sidebar{transform:translateX(0)}.ld-menu-button{display:inline-flex!important}.ld-admin-topbar{height:62px;padding:0 14px;gap:9px}.ld-topbar-title{font-size:13px}.ld-topbar-store{display:none!important}.ld-theme-button span{display:none}.ld-admin-content{padding:18px 13px}.ld-admin-content .admin-product-summary{gap:9px}.ld-admin-content .admin-product-summary article{padding:15px!important}.ld-admin-content .admin-actions{width:100%}.ld-admin-content .admin-actions a{flex:1 1 auto;text-align:center}.ld-admin-content .admin-catalog-tools{padding:13px!important}.ld-admin-content .admin-table-wrap{overflow:auto}.ld-admin-content .admin-products-table{min-width:740px}}
+@media(max-width:380px){.ld-admin-content .admin-product-summary{grid-template-columns:1fr 1fr}.ld-topbar-title{display:none}}
+@media(prefers-reduced-motion:reduce){.ld-admin-sidebar,.ld-admin-nav a{transition:none!important}}
+
+
+/* LAIFUDREAMS ADMIN CONTRAST FIX V2.1 */
+
+body:has(.ld-admin-sidebar) {
+    color: #e8edf7;
+}
+
+body:has(.ld-admin-sidebar) table {
+    background: #172238 !important;
+    color: #e8edf7 !important;
+    border-collapse: collapse;
+}
+
+body:has(.ld-admin-sidebar) table thead,
+body:has(.ld-admin-sidebar) table th {
+    background: #202d46 !important;
+    color: #b9c8e2 !important;
+}
+
+body:has(.ld-admin-sidebar) table tbody tr {
+    background: #172238 !important;
+    color: #e8edf7 !important;
+}
+
+body:has(.ld-admin-sidebar) table tbody tr:nth-child(even) {
+    background: #1d2a43 !important;
+}
+
+body:has(.ld-admin-sidebar) table tbody tr:hover {
+    background: #283b60 !important;
+}
+
+body:has(.ld-admin-sidebar) table td {
+    background: transparent !important;
+    color: #e8edf7 !important;
+    border-color: #34445e !important;
+}
+
+body:has(.ld-admin-sidebar) table td a {
+    color: #a9c5ff !important;
+}
+
+body:has(.ld-admin-sidebar) table td small,
+body:has(.ld-admin-sidebar) table td .muted {
+    color: #aab9d2 !important;
+}
+
+body:has(.ld-admin-sidebar) .section-block,
+body:has(.ld-admin-sidebar) .notice,
+body:has(.ld-admin-sidebar) .alert {
+    color: #e8edf7;
+}
+
+body:has(.ld-admin-sidebar) table button,
+body:has(.ld-admin-sidebar) table .btn {
+    background: #263755;
+    color: #edf3ff;
+    border: 1px solid #435676;
+}
+
+body:has(.ld-admin-sidebar) table button:hover,
+body:has(.ld-admin-sidebar) table .btn:hover {
+    background: #35517d;
+}
+
+
+/* ROSE STUDIO BUTTON REFINEMENT V2.4 */
+
+body:has(.ld-admin-sidebar) {
+    --rose-button-bg: #38213d;
+    --rose-button-border: #75436b;
+    --rose-button-text: #ffe2f2;
+    --rose-button-hover: #563052;
+}
+
+/* Standard admin buttons and links */
+body:has(.ld-admin-sidebar) .button:not(.primary),
+body:has(.ld-admin-sidebar) .row-actions a,
+body:has(.ld-admin-sidebar) .row-actions button,
+body:has(.ld-admin-sidebar) .admin-actions a,
+body:has(.ld-admin-sidebar) .admin-actions button {
+    background: var(--rose-button-bg) !important;
+    color: var(--rose-button-text) !important;
+    border: 1px solid var(--rose-button-border) !important;
+    box-shadow: none !important;
+}
+
+/* Hover and keyboard focus */
+body:has(.ld-admin-sidebar) .button:not(.primary):hover,
+body:has(.ld-admin-sidebar) .row-actions a:hover,
+body:has(.ld-admin-sidebar) .row-actions button:hover,
+body:has(.ld-admin-sidebar) .admin-actions a:hover,
+body:has(.ld-admin-sidebar) .admin-actions button:hover {
+    background: var(--rose-button-hover) !important;
+    color: #ffffff !important;
+    border-color: #f294c8 !important;
+}
+
+/* Primary actions */
+body:has(.ld-admin-sidebar) .button.primary,
+body:has(.ld-admin-sidebar) button.primary {
+    background: #f24ba7 !important;
+    color: #1b1020 !important;
+    border-color: #f24ba7 !important;
+    font-weight: 700;
+}
+
+/* Product table actions */
+body:has(.ld-admin-sidebar) .admin-products-table .row-actions a,
+body:has(.ld-admin-sidebar) .admin-products-table .row-actions button {
+    background: #38213d !important;
+    color: #ffe2f2 !important;
+    border: 1px solid #75436b !important;
+}
+
+/* Prevent invisible button text */
+body:has(.ld-admin-sidebar) .row-actions a *,
+body:has(.ld-admin-sidebar) .admin-actions a * {
+    color: inherit !important;
+}
+
+/* Visible keyboard focus */
+body:has(.ld-admin-sidebar) a:focus-visible,
+body:has(.ld-admin-sidebar) button:focus-visible {
+    outline: 3px solid #f294c8;
+    outline-offset: 3px;
+}
+
+/* JOURNAL STUDIO PRIMARY BUTTON OVERRIDE V3.1 */
+body:has(.journal-studio) a.button.primary,
+body:has(.journal-studio) .button.primary,
+body:has(.journal-studio) a.primary {
+    background-color: #F24BA7 !important;
+    color: #100D17 !important;
+    -webkit-text-fill-color: #100D17 !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+}
+
+body:has(.journal-studio) a.button.primary:hover,
+body:has(.journal-studio) .button.primary:hover {
+    background-color: #F294C8 !important;
+    color: #100D17 !important;
+    -webkit-text-fill-color: #100D17 !important;
+}

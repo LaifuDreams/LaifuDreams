@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% set gift_deadline = '' %}
+{% block body %}
+<article class="section-block ld-gift-page-v8">
+  <!-- LD-PREVIEW-RESULTS-AND-GIFTS-V1 -->
+<header class="ld-gift-hero">
+  <div class="ld-gift-hero-copy">
+    <span class="eyebrow">Custom pet wallpaper gifts</span>
+    <h1>Give their pet a spot on their lock screen.</h1>
+    <p>Turn a favorite pet photo into an illustrated wallpaper they’ll see every day. Starting at $19.99.</p>
+    <p><a class="button primary" href="/your-pet-dreams">Choose a package</a></p>
+    <p class="muted-note">Digital delivery. You approve the artwork before the finished files arrive.</p>
+  </div>
+  <figure>
+    <img src="/static/brand/bernie-holiday-gift-v1-400.webp"
+         srcset="/static/brand/bernie-holiday-gift-v1-400.webp 400w, /static/brand/bernie-holiday-gift-v1-800.webp 800w"
+         sizes="(max-width: 43rem) calc(100vw - 3rem), 368px"
+         width="400" height="600" fetchpriority="high" decoding="async"
+         alt="Bernie’s original photo beside his blue illustrated lock screen in a Christmas gift box.">
+    <figcaption>Bernie’s original photo and finished wallpaper</figcaption>
+  </figure>
+</header>
+
+  <section class="content-card" aria-labelledby="gift-how">
+    <h2 id="gift-how">How gifting works</h2>
+    <ol>
+      <li><strong>Choose a package.</strong> Pocket Star is one phone wallpaper for $19.99. Solo Star ($29.99) uses one portrait across five matching files, and Whole Mood ($44.99) shows one pet in several poses.</li>
+      <li><strong>Order and send one to three photos.</strong> Choose photos of the pet only, with no people. If you would like the recipient to pick the photo, contact us before ordering.</li>
+      <li><strong>Review the preview.</strong> It arrives within three to five business days after payment and usable photos are confirmed. One round of minor changes is included.</li>
+      <li><strong>Receive the finished wallpaper.</strong> After you approve the preview, the files arrive privately within two business days.</li>
+    </ol>
+  </section>
+
+  <section class="content-card" aria-labelledby="gift-timing">
+    <h2 id="gift-timing">Holiday timing and the gift card</h2>
+    {% if gift_deadline %}<p><strong>{{ gift_deadline }}</strong></p>{% endif %}
+    <p>Because the preview takes three to five business days and finished files follow after you approve it, order early if the wallpaper needs to be ready for a particular day. A printable gift card lets you give the surprise on the day itself, with the artwork following.</p>
+    {% if gift_card_available %}<p><a class="button" href="{{ url_for('static', filename='downloads/laifudreams-gift-card.pdf') }}" download>Download the printable gift card (PDF)</a></p>
+    <p class="muted-note">Print it or send it as a PDF, then add the recipient's name, the pet's name and your message.</p>{% endif %}
+  </section>
+
+  <section class="content-card" aria-labelledby="gift-ready">
+    <h2 id="gift-ready">Need a gift today?</h2>
+    <p>Ready-made wallpaper packs start at $3.99. After checkout, Payhip gives you access to the download. <a href="/shop">Browse wallpaper packs</a>.</p>
+  </section>
+
+  <p class="muted-note">Questions about gifting? <a href="/contact">Contact us</a> before you order.</p>
+</article>
+{% endblock %}

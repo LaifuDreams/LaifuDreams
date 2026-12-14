@@ -1,0 +1,95 @@
+/* V9 follow-up for public video, support and Studio pages.
+   Explicit colors win over the older dark-mode descendant rules. */
+html[data-ld-theme="dark"] #main-content .vh-wrap {
+  --vh-muted: var(--ld6-muted);
+}
+
+html[data-ld-theme="dark"] #main-content :is(
+  .dog-player-card, .dog-cinema-note, .dog-cinema-offer,
+  .ldx-offer, .ldx-card, .ldx-info, .ldx-steps > div, .ldx-hub-banner,
+  .legal-page .ld-steps li
+) {
+  background: var(--ld6-panel);
+  color: var(--ld6-ink);
+  border-color: var(--ld6-edge);
+}
+
+html[data-ld-theme="dark"] #main-content :is(.legal-jump a, .legal-page .ld-cta.alt, .ldx-code) {
+  background: var(--ld6-tint);
+  color: var(--ld6-ink) !important;
+  border-color: var(--ld6-edge);
+}
+
+html[data-ld-theme="dark"] #main-content :is(.legal-jump a, .legal-page .ld-cta.alt):hover {
+  background: var(--ld6-field);
+}
+
+html[data-ld-theme="dark"] #main-content .legal-page .ld-cta:not(.alt) {
+  background: var(--ld6-action);
+  color: var(--ld6-action-ink) !important;
+}
+
+html[data-ld-theme="dark"] #main-content .ldx-hero .ldx-button {
+  color: var(--ldx-dark) !important;
+}
+
+html[data-ld-theme="dark"] #main-content .ldx-button:not(.ldx-hero .ldx-button) {
+  background: var(--ld6-action);
+  color: var(--ld6-action-ink) !important;
+  border-color: var(--ld6-action);
+}
+
+#main-content video.ldx-native {
+  color: #fff1fa;
+}
+
+html[data-ld-theme="dark"] #ld-preview-studio-v37a .ps-kicker {
+  color: #f6bddc;
+}
+
+html[data-ld-theme="dark"] #ld-preview-studio-v37a .ps-grid > section {
+  background: #291e30;
+  color: #fff1fa;
+  border-color: #a78aa4;
+}
+
+/* Journal articles use their own layout and surface tokens. */
+html[data-ld-theme="dark"] #main .article-body .journal-figure {
+  background: #291e30;
+  border-color: #a78aa4;
+}
+
+html[data-ld-theme="dark"] #main .article-body .journal-figure figcaption {
+  color: #e1cfe2 !important;
+}
+
+/* Shared Daily Paw Drop controls appear in the homepage and free sample page. */
+#main-content .paw-share-links > button[data-paw-share] {
+  min-height: 44px;
+}
+
+#main-content .paw-share-links > button[data-paw-share]:focus-visible {
+  outline: 2px solid var(--ld6-accent);
+  outline-offset: 2px;
+}
+
+/* Leave room for both Spanish consent choices at narrow viewports. */
+@media (max-width: 580px) {
+  html[lang="es"] body #dreams-consent .dreams-consent-row .dreams-consent-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem;
+  }
+
+  html[lang="es"] body #dreams-consent .dreams-consent-row .dreams-consent-actions button {
+    min-height: 44px;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  html[lang="es"] body #dreams-consent .dreams-consent-row .dreams-customize {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}

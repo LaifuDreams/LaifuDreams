@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="prose">
+  <h1>Wallpaper library</h1>
+  <h2>Connect a catalog pack</h2>
+  <form class="product-form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="add-offer">
+    <input type="hidden" name="kind" value="pack">
+    <label for="product_id">Catalog product</label>
+    <select name="product_id" id="product_id" required>
+      {% for p in products %}<option value="{{ p.id }}">{{ p.title }} ({{ p.price_cents | money }})</option>{% endfor %}
+    </select>
+    <label><input type="checkbox" name="in_pass" value="1"> Include this standard $3.99 pack in the Lifetime Pass</label>
+    <button type="submit" class="button primary" {% if not products %}disabled{% endif %}>Connect pack</button>
+  </form>
+  <h2>Connect a pass or custom product</h2>
+  <form class="product-form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="add-offer">
+    <label for="kind">Purchase type</label>
+    <select name="kind" id="kind"><option value="pass">Lifetime Pass</option><option value="custom">Custom pet order</option></select>
+    <label for="title">Display title</label>
+    <input id="title" name="title" required maxlength="120">
+    <label for="payhip_url">Payhip product URL</label>
+    <input id="payhip_url" name="payhip_url" type="url" required>
+    <button type="submit" class="button primary">Connect product</button>
+  </form>
+</section>
+<section class="prose">
+  <h2>Connected products</h2>
+  {% for o in offers %}
+    <h3>{{ o.title }}</h3>
+    <p>{{ o.product_key }} · {{ o.kind }}{% if o.in_pass %} · Lifetime Pass{% endif %}</p>
+    {% if o.kind == 'pack' %}
+      <p>{{ 'ZIP ready' if o.files else 'ZIP needed' }} · {{ 'Published' if o.published else 'Draft or archived' }}</p>
+      <form class="product-form" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="upload">
+        <input type="hidden" name="product_key" value="{{ o.product_key }}">
+        <label>Pack ZIP <input name="files" type="file" accept=".zip" required></label>
+        <button type="submit" class="button secondary">{{ 'Replace ZIP' if o.files else 'Upload ZIP' }}</button>
+      </form>
+    {% endif %}
+  {% else %}<p>Connect a product to get started.</p>{% endfor %}
+</section>
+<section class="prose">
+  <h2>Paid custom orders</h2>
+  {% for o in orders %}
+    <h3>{{ o.title }} · {{ o.transaction_id }}</h3>
+    <p>{{ o.files }} released files</p>
+    <form class="product-form" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="upload">
+      <input type="hidden" name="product_key" value="{{ o.product_key }}">
+      <input type="hidden" name="transaction_id" value="{{ o.transaction_id }}">
+      <label>Finished files <input name="files" type="file" accept=".zip,.png,.jpg,.jpeg,.webp" multiple required></label>
+      <button type="submit" class="button secondary">Release downloads</button>
+    </form>
+  {% else %}<p>No linked paid custom orders yet.</p>{% endfor %}
+  <h2>Link a previous order</h2>
+  <p>Check the original transaction and its buyer email in Payhip first.</p>
+  <form class="product-form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="link-order">
+    <label for="transaction_id">Payhip transaction ID</label>
+    <input id="transaction_id" name="transaction_id" required>
+    <label for="email">Payhip checkout email</label>
+    <input id="email" name="email" type="email" required>
+    <button type="submit" class="button secondary">Link order</button>
+  </form>
+</section>
+{% endblock %}

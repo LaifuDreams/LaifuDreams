@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "application": "LaifuDreams",
+  "database": "data/laifudreams.db",
+  "root_files": [
+    "app.py",
+    "requirements.txt",
+    "requirements.lock.txt",
+    "dependency-snapshot.json",
+    ".gitignore",
+    ".exportignore",
+    "source-export-policy.json"
+  ],
+  "extra_root_files": [],
+  "trees": [
+    {
+      "path": "templates",
+      "extensions": [
+        ".html"
+      ]
+    },
+    {
+      "path": "static/css",
+      "extensions": [
+        ".css"
+      ]
+    },
+    {
+      "path": "static/js",
+      "extensions": [
+        ".js"
+      ]
+    },
+    {
+      "path": "scripts",
+      "extensions": [
+        ".py",
+        ".sh"
+      ]
+    }
+  ],
+  "required_files": [
+    "app.py",
+    "requirements.txt",
+    "requirements.lock.txt",
+    "dependency-snapshot.json",
+    "templates/base.html",
+    "static/css/store.css",
+    "scripts/export_source.py",
+    "scripts/export_source.sh",
+    "source-export-policy.json",
+    ".gitignore",
+    ".exportignore"
+  ],
+  "forbidden_roots": [
+    ".venv",
+    "data",
+    "logs",
+    "recovery",
+    "backups",
+    "uploads",
+    "media",
+    "static/products",
+    "static/images",
+    "static/thumbs"
+  ]
+}

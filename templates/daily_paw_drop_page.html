@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="section-block">
+  <header class="section-head">
+    <h1>Daily Paw Drop</h1>
+    <p>A free pet phone wallpaper every day. Dogs, cats and other critters take turns on your lock screen.</p>
+  </header>
+
+  {% if paw is defined %}
+  {% include "_daily_paw_drop.html" %}
+  {% else %}
+  <p>Today’s wallpaper is temporarily unavailable. <a href="/free-wallpapers#downloads">Try a free wallpaper from Bernie or Jean Pierre</a>.</p>
+  {% endif %}
+
+  <section class="section-block" aria-labelledby="paw-set-wallpaper">
+    <h2 id="paw-set-wallpaper">Make it your lock screen</h2>
+    <p>Save the 1080 × 2340 JPG to your phone and choose it in your wallpaper settings. Adjust the crop so the clock and notifications leave your pet’s face visible. The download is free for personal use.</p>
+    <p><a href="/guides/wallpaper-setup">See setup steps for iPhone and Android</a></p>
+  </section>
+  <section class="section-block" aria-labelledby="paw-more-wallpapers">
+    <h2 id="paw-more-wallpapers">Find another pet wallpaper</h2>
+    <p>Check back after midnight Eastern for the next drop. You can also <a href="/free-wallpapers#downloads">browse the free samples</a> or <a href="/pet-wallpaper-preview">preview your own pet as a wallpaper</a>.</p>
+  </section>
+</div>
+{% endblock %}

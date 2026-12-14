@@ -1,0 +1,48 @@
+.laifu-sister-project {
+  margin:1.4rem 0;
+  padding:1.2rem 1.4rem;
+  border:1px solid rgba(180,125,165,.4);
+  border-radius:16px;
+  max-width:620px;
+  background:rgba(130,90,125,.07);
+}
+
+.laifu-sister-project .laifu-sister-label {
+  margin:0 0 .45rem;
+  font-size:.77rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:#6f6270;
+}
+
+.laifu-sister-project .laifu-sister-title {
+  margin:0 0 .6rem;
+  font-size:1.25rem;
+  line-height:1.3;
+}
+
+.laifu-sister-project .laifu-sister-description {
+  margin:0 0 .8rem;
+  line-height:1.6;
+}
+
+.laifu-sister-project .laifu-sister-link {
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+.laifu-directory-badges {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin:16px 0;
+}
+
+.laifu-directory-badges .laifu-launchbuff-badge {
+  max-width:100%;
+  height:auto;
+}
+

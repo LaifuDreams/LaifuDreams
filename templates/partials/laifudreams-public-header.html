@@ -1,0 +1,24 @@
+{% macro entry(item) -%}
+<a href="{{ item[1] }}"{% if item[2] %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+{%- endmacro %}
+{% macro menu() %}
+  {% for item in ld.main %}{{ entry(item) }}{% endfor %}
+  {% for title, links in ld.sections[:2] %}
+    <details class="ld-sub"><summary>{{ title }}</summary><div>{% for item in links %}{{ entry(item) }}{% endfor %}</div></details>
+  {% endfor %}
+  {{ entry(ld.account) }}
+  {{ entry(ld.sections[2][1][0]) }}
+{% endmacro %}
+<header class="site-header ld-global" id="ld-mast">
+  <div class="header-inner">
+    <a class="ld-logo" href="{{ ld.home }}">
+      <img src="/static/performance-v3/puppy-heart-logo-256-e082acbe53b0b281.webp" alt="" width="48" height="48">
+      <span>LaifuDreams<small>{{ "Fondos y arte de mascotas" if ld.es else "Pet wallpapers · Custom pet art" }}</small></span>
+    </a>
+    <nav class="ld-wide" aria-label="{{ 'Principal' if ld.es else 'Primary' }}">{{ menu() }}</nav>
+    <details class="ld-small"><summary>{{ "Menú" if ld.es else "Menu" }}</summary>
+      <nav aria-label="{{ 'Principal' if ld.es else 'Primary' }}">{{ menu() }}</nav>
+    </details>
+    {% include 'partials/ld-language.html' %}
+  </div>
+</header>

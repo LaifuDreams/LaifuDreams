@@ -1,0 +1,70 @@
+{% macro collection_note(title, slug, preview, palette, tip) %}
+<section class="vh-copy" aria-labelledby="vh-collection-title">
+  <h2 id="vh-collection-title">{{ title }}</h2>
+  <div class="resource-photos">
+    <figure class="sample-card">
+      <img class="resource-photo-tall" src="{{ url_for('static', filename='products/' ~ preview, w=640) }}" width="1080" height="1920" loading="lazy" decoding="async" alt="Collection preview showing the design on a phone, tablet and desktop">
+      <figcaption>Device preview from the wallpaper collection</figcaption>
+    </figure>
+    <div>
+      <p>{{ palette }}</p>
+      <p>{{ tip }}</p>
+      <p><a href="{{ url_for('product', slug=slug) }}">See the wallpaper pack and included sizes</a> · <a href="/guides/wallpaper-cropping">Read the wallpaper cropping guide</a></p>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% if v.id == '44cSkhUTMpY' %}
+{{ collection_note(
+  'How the Dachshund Dreams pattern fits different screens',
+  'dachshund-dreams-wallpaper-pack', 'wallpaper-pack-preview-s5NPb-v1.jpg',
+  'Dachshunds, hearts and paw prints repeat across a cream and caramel palette with soft blush accents. The device preview shows how the same pattern reads on a wide desktop and a narrow phone.',
+  'On a phone, start with the tall file and look for a crop that keeps one complete dachshund below the clock. On a desktop, the wider file gives the long silhouettes more room across the screen.'
+) }}
+{% elif v.id == 'qZiNHuwIhY8' %}
+{{ collection_note(
+  'Why the black Labs stand out against soft blue',
+  'labrador-dreams-wallpaper-pack', 'wallpaper-pack-preview-5ui4N-v1.jpg',
+  'The dark Lab silhouettes stand out against the pale blue background. Small hearts, flowers, bones and paw prints sit between the dogs, giving the eye a break between the larger shapes.',
+  'For a home screen, preview the wallpaper with your actual app layout. If a row of icons covers a favorite Lab’s face, shift the crop slightly and leave more of the small decorative motifs under the icons.'
+) }}
+{% elif v.id == 'EDtuZdaGeh0' %}
+{{ collection_note(
+  'What changes when you crop the snowy Husky pattern',
+  'siberian-husky-dreams-wallpaper-pack', 'wallpaper-pack-preview-gxhbR-v1.jpg',
+  'The pattern uses bright blue and snowflakes to tie the scene together. Black-and-white, gray-and-white and red-and-white Huskies break up the cool palette, with upright ears and fluffy tails visible in the different poses.',
+  'Try two crops on your lock screen. In one, leave a patch of blue and small snowflakes behind the clock. In the other, move your favorite Husky toward the center and check whether the clock or widgets cover its ears.'
+) }}
+{% elif v.id == 'NvADyzvlo3A' %}
+{{ collection_note(
+  'How Fluffy’s poses work together in the Ragdoll pattern',
+  'ragdoll-dreams-fluffy-edition', 'wallpaper-pack-preview-SjTls-v1.jpg',
+  'Fluffy is a fictional Ragdoll character. The blue eyes, cream chest and chocolate markings carry through the sitting, stretching and reclining poses. Small hearts and paw prints fill the spaces between the larger shapes on the powder-blue background.',
+  'When framing a phone crop, choose one pose to keep whole and let the smaller hearts or paw prints run off the edges. If you crop the included square master, leave room around the tail and ears before setting it as wallpaper.'
+) }}
+{% elif v.id == 'lOVjH2puH6c' %}
+<section class="vh-copy" aria-labelledby="vh-collection-title">
+  <h2 id="vh-collection-title">Pick a dog wallpaper by breed or color</h2>
+  <p>Start with the part of the design you want to notice every day. Dachshund Dreams uses long silhouettes against cream and caramel. Labrador Dreams uses dark dogs against pale blue. Siberian Husky Dreams uses several coat colors against a snowy blue scene. Compare the previews at thumbnail size to see which dogs still stand out on a small screen.</p>
+  <p>Browse the <a href="/category/animals">individual animal packs</a> if you want a specific design, or check the <a href="/category/bundles">bundle listings</a> to compare which packs are included.</p>
+</section>
+{% elif v.id == '8QpOrCZXwXI' %}
+<section class="vh-copy" aria-labelledby="vh-collection-title">
+  <h2 id="vh-collection-title">Use the same design across different screens</h2>
+  <p>On a phone, check which dog sits clear of the clock or app icons. On a tablet, preview the wallpaper in the orientation you use most. On a desktop, choose the wide file and look at how the dogs and decorative details spread across the extra space.</p>
+  <p>Check the individual pack’s file list before choosing a download. The <a href="/blog/phone-tablet-desktop-wallpaper-sizes">phone, tablet and desktop size guide</a> explains the differences. The <a href="/guides/wallpaper-setup">wallpaper setup guide</a> walks through applying the right file.</p>
+</section>
+{% elif v.id == 'X6UAX1kdWQ4' %}
+<section class="vh-copy" aria-labelledby="vh-collection-title">
+  <h2 id="vh-collection-title">Try a dog wallpaper after the press conference</h2>
+  <p>The dogs’ fictional press conference has one practical takeaway. Pick a face that makes you smile when you unlock your phone. Compare Bernie’s light muzzle and tan eyebrows with Jean Pierre’s long dachshund shape, then see which design reads better beneath your lock-screen clock.</p>
+  <p><a href="/free-wallpapers">Try a free Bernie or Jean Pierre wallpaper</a>, or <a href="/category/animals">browse the dog wallpaper collections</a>.</p>
+</section>
+{% elif v.id == 'ir0a1KUVNi8' %}
+<section class="vh-copy" aria-labelledby="vh-collection-title">
+  <h2 id="vh-collection-title">Choosing a cat wallpaper as a digital gift</h2>
+  <p>In the story, a kitten wallpaper lets the recipient carry a little reminder of the animal she wished she could visit. If you’re giving someone a wallpaper, find out whether they’ll use it on a phone or tablet and choose a file suited to that screen. A short note about why the design made you think of them makes the gift more personal.</p>
+  <p>Browse <a href="{{ url_for('product', slug='ragdoll-dreams-fluffy-edition') }}">Ragdoll Dreams</a> for a ready-made cat design, or explore <a href="/your-pet-dreams">Your Pet Dreams</a> for artwork based on their own pet.</p>
+</section>
+{% endif %}

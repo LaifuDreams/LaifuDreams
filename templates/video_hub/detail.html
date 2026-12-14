@@ -1,0 +1,63 @@
+{% extends 'base.html' %}{% block body %}
+{% if video_jsonld %}
+<script type="application/ld+json">{{ video_jsonld|tojson }}</script>
+{% endif %}
+<article class="vh-wrap vh-article">
+<nav class="vh-crumb" aria-label="Breadcrumb"><a href="/videos">← All videos</a><span>{{v.category}}</span></nav>
+
+{% if request.path == '/videos/corgi-dreams-you-were-warned-1dzp0' %}
+<p id="corgi-wallpaper-guide-link"><a href="/blog/corgi-phone-wallpapers">See four cute Corgi phone wallpaper ideas and find the right lock-screen crop</a>.</p>
+{% endif %}
+<div class="vh-watch-layout"><div class="vh-watch-stage"><div class="vh-player{% if v.portrait %} vh-portrait{% endif %}" data-embed="https://www.youtube-nocookie.com/embed/{{v.id}}?autoplay=1" data-title="{{v.display_title}}">
+  <div class="vh-player-placeholder">
+    <button class="vh-primary vh-load-player" type="button" hidden>Load YouTube player</button>
+    <noscript><a class="vh-primary" href="https://www.youtube.com/watch?v={{v.id}}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></noscript>
+  </div>
+</div><button class="vh-orientation" type="button" aria-pressed="{{'true' if v.portrait else 'false'}}" hidden>Vertical player</button><p class="vh-disclosure">Loading the player connects to YouTube. You can also <a href="https://www.youtube.com/watch?v={{v.id}}" target="_blank" rel="noopener noreferrer">watch on YouTube</a>.</p></div>
+<div class="vh-watch-copy"><span class="vh-chip">{{v.category}}</span><h1>{% if watch_page_heading %}{{ watch_page_heading }}{% else %}{{v.display_title}}{% endif %}</h1>{% if v.published_at %}<p class="vh-date">Published on YouTube · {{v.published_at[:10]}}</p>{% endif %}<div class="vh-actions"><a href="/videos">Browse all videos →</a><a href="/your-pet-dreams">Artwork starring your pet →</a></div></div></div>
+<!-- LAIFUDREAMS-VIDEO-DESCRIPTIONS-V1 -->
+{% if watch_description %}
+<section class="vh-copy vh-summary" aria-labelledby="vh-summary-title">
+<h2 id="vh-summary-title">About this video</h2>
+{% for paragraph in watch_description.split('\n\n') %}<p>{{paragraph}}</p>{% endfor %}
+{% if request.path == '/videos/laifudreams-shiba-inu-shibainu-dogshorts-transformation-shorts-5s5vo' %}
+<p>Want a Shiba on your own screen? <a href="/product/shiba-inu-dreams-wallpaper-pack">Explore the Shiba Inu Dreams wallpaper pack</a>.</p>
+{% elif request.path == '/videos/dogwallpapers-cutewallpaper-basset-hound-cuteness-ilcac' %}
+<p><a href="/product/basset-hound-dreams-wallpaper-pack">Explore the Basset Hound wallpaper pack</a>.</p>
+{% elif request.path == '/videos/how-my-wallpapers-are-made-lifeisbutadream-laifudreams-catlovers--fto2i' %}
+<p><a href="/your-pet-dreams">See how to turn your own pet photo into a wallpaper</a>.</p>
+{% elif request.path == '/videos/this-golden-loves-his-wallpaper-shorts-goldenretriever-dancingdog-ktyuy' %}
+<p><a href="/product/golden-retriever-dreams-wallpaper-pack">Explore the Golden Retriever wallpaper pack</a>.</p>
+{% endif %}
+</section>
+{% endif %}
+{% if v.id == 'fYf8JmnW30s' %}
+<section class="vh-copy" aria-labelledby="vh-bernie-title">
+  <h2 id="vh-bernie-title">From Bernie’s bow-tie photo to a phone wallpaper</h2>
+  <p>Bernie is a Beagle–Basset Hound mix. In his reference photo, he looks to one side, with his tan eyebrows, pale muzzle, floppy ears, and blue-and-white checked bow tie clearly visible. Those details give the illustrated version its resemblance to him, even with a new pose and background.</p>
+  <div class="resource-photos">
+    <figure class="sample-card">
+      <img src="/blog-assets/bernie-photo-to-wallpaper/bernie-photo.jpg" width="1086" height="1448" alt="Bernie looking sideways in his blue-and-white checked bow tie" loading="lazy" decoding="async">
+      <figcaption>Original photo · Bernie’s side glance and checked bow tie</figcaption>
+    </figure>
+    <figure class="sample-card">
+      <img src="/blog-assets/bernie-photo-to-wallpaper/bernie-wallpaper.jpg" width="709" height="1536" alt="Illustrated Bernie sitting below an open area of blue in a tall phone wallpaper" loading="lazy" decoding="async">
+      <figcaption>Phone wallpaper · A seated illustration with room above for the clock</figcaption>
+    </figure>
+  </div>
+  <p>The AI-assisted artwork replaces the room with a light-blue background and imagines Bernie sitting. Placing him lower in the tall composition leaves blue space where a lock-screen clock can sit. If your phone zooms the image when you set it, preview the crop and check that his ears and bow tie stay in frame.</p>
+  <p>See the <a href="/blog/bernie-photo-to-wallpaper">full photo-to-wallpaper comparison</a> or try the <a href="/blog/dog-wallpaper-lock-screen-clock">lock-screen framing guide</a>.</p>
+</section>
+{% endif %}
+{% include 'video_hub/_audit_watch_notes.html' %}
+<!-- LAIFUDREAMS-CHRISTMAS-COLLECTION-V1 -->
+{% include "christmas_collection/old_watch.html" %}
+{% include 'video_hub/_collection_notes.html' %}
+<!-- LAIFUDREAMS-DESKTOP-VIDEO-SEO-V1 -->
+{% if v.id == "8QpOrCZXwXI" %}{% include "video_hub/_desktop_wallpaper_seo.html" %}{% endif %}
+{% if v.id == 'hpml_OBcL-Q' %}
+<p class="vh-copy"><a href="{{ url_for('product', slug='basset-hound-dreams-wallpaper-pack') }}">See the Basset Hound Dreams wallpaper pack and its included sizes</a>.</p>
+{% endif %}
+{% if v.article_ready %}<section class="vh-copy" aria-label="The story behind the video">{% for p in v.article.split('\n\n') %}{% if p.strip() %}<p>{{p}}</p>{% endif %}{% endfor %}{% if v.highlights %}<h2>Highlights</h2><ul>{% for h in v.highlights %}<li>{{h}}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+{% if related %}<div class="vh-section-heading"><h2>Keep watching</h2><a href="/videos">All videos →</a></div><div class="vh-grid vh-related">{% for v in related %}{% include 'video_hub/_card.html' %}{% endfor %}</div>{% endif %}
+</article>{% endblock %}

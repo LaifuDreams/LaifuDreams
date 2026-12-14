@@ -1,0 +1,93 @@
+{# LD-ADMIN-DAILY-VISITORS-V1 #}
+{% extends 'base.html' %}{% block body %}
+<section class="admin-head">
+  <div><span class="eyebrow">ADMIN</span><h1>{{ 'Sales' if sales is defined else 'SEO Health' if seo_health is defined else 'Products' }}</h1></div>
+  <div class="admin-actions">
+    {# LD-PREVIEW-RESULTS-AND-GIFTS-V1 #}
+    {% if request.endpoint == 'admin' %}
+    <a class="button" href="{{ url_for('preview_beta.admin') }}">Preview Results</a>
+    <a class="button" href="{{ url_for('admin_growth_v3') }}">Analytics</a>
+    {% endif %}
+    <a class="button" href="{{url_for('custom_orders.index')}}">Custom Orders</a>
+    <a class="button" href="{{ url_for('daily_paw_admin') }}">Daily Paw Drop</a>
+    <a class="button" href="/admin/videos">Videos</a>
+    <a class="button" href="{{url_for('admin')}}">Products</a>
+    <a class="button" href="{{url_for('admin_categories')}}">Categories</a>
+    <a class="button" href="{{url_for('admin_bundles')}}">Bundles</a>
+    
+    <a class="button" href="{{url_for('admin_sales')}}"{% if sales is defined %} aria-current="page"{% endif %}>Sales</a>
+    <a class="button" href="{{url_for('admin_seo')}}"{% if seo_health is defined %} aria-current="page"{% endif %}>SEO Health</a>
+    <a class="button" href="{{url_for('admin_requests')}}">Requests</a>
+    <a class="button" href="/admin/journal">Journal</a>
+    {% if seo_health is not defined and sales is not defined %}<a class="button primary" href="{{url_for('admin_pack_workflow',step='start')}}">+ Create Wallpaper Pack</a><a class="button" href="{{url_for('admin_product_assistant')}}">✨ Pack Assistant</a><a class="button" href="{{url_for('admin_wallpaper_builder')}}">🖼 Asset Builder</a><a class="button" href="{{url_for('admin_payhip_import')}}">Import Payhip</a><a class="button primary" href="{{url_for('admin_product_new')}}">+ New product</a>{% endif %}
+    <form action="{{url_for('admin_logout')}}" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="button" type="submit">Log out</button></form>
+  </div>
+</section>
+
+{% if working_pack %}<p class="pack-resume"><strong>Working on: {{working_pack['title']}}</strong> <a class="button" href="{{pack_url('assets',working_pack['id'])}}">Resume Wallpaper Workflow</a> <a href="{{pack_url('start')}}">Switch Product</a></p>{% endif %}
+{% if sales is defined %}
+<p class="muted-note"><strong>{{'Verification configured' if sales.configured else 'Setup needed'}}</strong> · {% if sales.last %}Last verified event: {{sales.last}}{% else %}Awaiting the first verified Payhip event.{% endif %}</p>
+<nav class="filter-row" aria-label="Sales date range">{% for key,config in sales.ranges.items() %}<a href="{{url_for('admin_sales',range=key)}}" class="{{'active' if sales.selected==key else ''}}"{% if sales.selected==key %} aria-current="page"{% endif %}>{{config[0]}}</a>{% endfor %}</nav>
+<p class="muted-note">{{sales.label}} · Orders placed within the selected period, with all received refunds for those orders. Times use UTC. Reporting begins when Payhip webhooks are connected; earlier orders are not imported. Buy Now clicks remain separate from purchases.</p>
+{% for total in sales.totals %}<section class="section-block"><h2>{{total.currency}} sales</h2><div class="category-grid">
+<article class="category-card"><span>{{total.orders}}</span><small>Orders with a paid event</small></article>
+<article class="category-card"><span>{{total.gross|sales_money}}</span><small>Gross order sales · {{total.currency}}</small></article>
+<article class="category-card"><span>{{total.refunds|sales_money}}</span><small>Resolved refunds · {{total.currency}}</small></article>
+<article class="category-card"><span>{{total.resolved_sales|sales_money}}</span><small>Sales after resolved refunds · {{total.currency}}</small></article>
+<article class="category-card"><span>{{total.needs_review}}</span><small>Orders needing refund review</small></article>
+</div></section>{% else %}<p>No verified paid orders in this range yet.</p>{% endfor %}
+<p class="muted-note">These figures are not profit or payouts: payment fees and taxes are not reconciled. Multiple partial-refund reports are flagged for review and excluded from resolved totals until a full refund resolves the amount. Issue refunds in Payhip; this page does not send refunds.</p>
+<section class="section-block"><h2>Recent orders</h2><p>Up to 100 received orders in the selected period. Zero-dollar orders show no payment collected in this report.</p><div class="admin-table-wrap"><table class="admin-table mobile-readable-table" role="table"><thead><tr><th>Order</th><th>Placed</th><th>Status</th><th>Gross</th><th>Refund</th></tr></thead><tbody>
+{% for row in sales.recent %}<tr><td data-label="Order">{{row.transaction_id}}</td><td data-label="Placed">{{row.created_utc}}</td><td data-label="Status">{% if not row.paid_seen %}Awaiting paid event{% elif row.refund_cents is none %}Refund needs review{% elif row.refund_cents and row.refund_cents==row.price_cents %}Fully refunded{% elif row.refund_cents %}Partially refunded{% else %}Paid{% endif %}</td><td data-label="Gross">{{row.price_cents|sales_money}} {{row.currency}}</td><td data-label="Refund">{% if row.refund_cents is none %}Needs review{% else %}{{row.refund_cents|sales_money}} {{row.currency}}{% endif %}</td></tr>{% else %}<tr><td colspan="5">No received orders in this range.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="section-block"><h2>Product quantities ordered</h2><p>Up to 50 products, ranked by units ordered before refunds. Counts are grouped by the order total. Product revenue and refunded units are not inferred from order totals.</p><div class="admin-table-wrap"><table class="admin-table mobile-readable-table" role="table"><thead><tr><th>Product</th><th>Payhip key</th><th>Units ordered</th></tr></thead><tbody>
+{% for row in sales.units %}<tr><td data-label="Product">{{row.product_name}}</td><td data-label="Payhip key">{{row.product_key}}</td><td data-label="Units ordered">{{ row.charged_units }} charged · {{ row.zero_dollar_units }} zero-dollar</td></tr>{% else %}<tr><td colspan="3">No verified product orders yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% elif seo_health is defined %}
+<section class="seo-overview" aria-label="SEO health summary">
+  <div class="seo-summary">
+    <article class="seo-stat seo-pass"><strong>{{seo_health['counts']['pass']}}</strong><span>Passing checks</span></article>
+    <article class="seo-stat seo-warning"><strong>{{seo_health['counts']['warning']}}</strong><span>Checks with warnings</span></article>
+    <article class="seo-stat seo-error"><strong>{{seo_health['counts']['error']}}</strong><span>Checks with errors</span></article>
+  </div>
+  <p class="muted-note">Checked {{seo_health['checked_at']}} · {{seo_health['checked_pages']}} pages rendered in {{seo_health['seconds']}}s. {{seo_health['published']}} published products; {{seo_health['drafts']}} drafts excluded.</p>
+  <p>Checks run when you open or refresh this page. Warnings need review; errors need attention. No content is changed.</p>
+  <div class="seo-controls">
+    <a class="button primary" href="{{url_for('admin_seo',batch=seo_health['batch'])}}">Run checks again</a>
+    {% if seo_health['batch'] > 1 %}<a class="button" href="{{url_for('admin_seo',batch=seo_health['batch']-1)}}">Previous batch</a>{% endif %}
+    {% if seo_health['batch'] < seo_health['batches'] %}<a class="button" href="{{url_for('admin_seo',batch=seo_health['batch']+1)}}">Next batch</a>{% endif %}
+    <span>Catalog batch {{seo_health['batch']}} of {{seo_health['batches']}}</span>
+  </div>
+  <p class="muted-note">Each batch checks up to 40 categories, products and old slugs, plus core pages and sitemap coverage. Review every batch for full coverage. Duplicate metadata checks cover the current batch. Local checks do not verify Google indexing, Cloudflare, DNS, external images or Payhip availability.</p>
+</section>
+<section class="seo-results" aria-label="SEO check results">
+  {% for row in seo_health['rows'] %}
+  <article class="seo-result seo-{{row['status']}}">
+    <div class="seo-result-heading"><h2>{{row['label']}}</h2><span class="seo-status">{{'Passing' if row['status']=='pass' else row['status']|title}}</span></div>
+    {% if row['path'] %}<p class="seo-path">{{row['path']}}</p>{% endif %}
+    {% if row['issues'] %}<ul>{% for level,message in row['issues'] %}<li><strong>{{level|title}}:</strong> {{message}}</li>{% endfor %}</ul>{% else %}<p>All checks for this item passed.</p>{% endif %}
+    {% if row['edit_url'] %}<a href="{{row['edit_url']}}">Review in admin</a>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<section class="admin-product-summary" aria-label="Product catalog summary">
+  <article><strong>{{admin_counts['total']}}</strong><span>Total products</span></article>
+  <article><strong>{{admin_counts['published']}}</strong><span>Published</span></article>
+  <article><strong>{{admin_counts['drafts']}}</strong><span>Drafts</span></article>
+  <article><strong>{{admin_counts['featured']}}</strong><span>Featured</span></article>
+</section>
+<form class="admin-catalog-tools" method="get" action="{{url_for('admin')}}">
+  <label class="admin-search-field"><span>Search products</span><input type="search" name="q" maxlength="100" value="{{search_query}}" placeholder="Title, slug, description or category"></label>
+  <label><span>Status</span><select name="status"><option value="all" {{'selected' if status_filter=='all' else ''}}>All statuses</option><option value="published" {{'selected' if status_filter=='published' else ''}}>Published</option><option value="draft" {{'selected' if status_filter=='draft' else ''}}>Drafts</option><option value="featured" {{'selected' if status_filter=='featured' else ''}}>Featured</option><option value="new" {{'selected' if status_filter=='new' else ''}}>New (30 days)</option></select></label>
+  <label><span>Category</span><select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{c['id']}}" {{'selected' if category_filter==c['id'] else ''}}>{{c['name']}}</option>{% endfor %}</select></label>
+  <label><span>Readiness</span><select name="readiness"><option value="all" {{'selected' if readiness_filter=='all' else ''}}>All readiness</option><option value="ready" {{'selected' if readiness_filter=='ready' else ''}}>Ready</option><option value="attention" {{'selected' if readiness_filter=='attention' else ''}}>Needs attention</option></select></label>
+  <label><span>Sort</span><select name="sort"><option value="updated" {{'selected' if sort_key=='updated' else ''}}>Recently updated</option><option value="newest" {{'selected' if sort_key=='newest' else ''}}>Newest created</option><option value="az" {{'selected' if sort_key=='az' else ''}}>A–Z</option></select></label>
+  <div class="admin-tool-actions"><button class="button primary" type="submit">Apply</button><a class="button" href="{{url_for('admin')}}">Clear</a></div>
+</form>
+<p class="muted-note admin-result-count"><strong>{{products|length}}</strong> product{{'' if products|length==1 else 's'}} shown. Readiness is an admin checklist only; it does not change products automatically.</p>
+<div class="admin-table-wrap"><table class="admin-table admin-products-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Readiness</th><th>Payhip</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td><strong>{{p['title']}}</strong><small>/product/{{p['slug']}}</small></td><td>{{p['category_name'] or '—'}}</td><td>{{p['price_cents']|money}}</td><td><span class="admin-status {{'is-published' if p['published'] else 'is-draft'}}">{{'Published' if p['published'] else 'Draft'}}</span>{% if p['featured'] %} <span class="admin-status is-featured">Featured</span>{% endif %}{% if p['is_new'] %} <span class="admin-status is-new">New</span>{% endif %}</td><td>{% if p['readiness_issues'] %}<span class="admin-readiness needs-attention">Needs attention ({{p['readiness_issues']|length}})</span><small>{{p['readiness_issues']|join(', ')}}</small>{% else %}<span class="admin-readiness is-ready">Ready</span>{% endif %}</td><td>{{p['payhip_label']}}</td><td class="row-actions"><a href="{{url_for('admin_product_preview',product_id=p['id'])}}" target="_blank" rel="noopener">Preview</a><a href="{{url_for('admin_product_edit',product_id=p['id'])}}">Edit</a><a href="{{url_for('admin_product_quality',product_id=p['id'])}}">Quality</a>{% if p['published'] %}<form method="post" action="{{url_for('admin_product_unpublish',product_id=p['id'])}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button type="submit">Unpublish</button></form>{% else %}<a href="{{url_for('admin_product_delete',product_id=p['id'])}}">Delete permanently…</a>{% endif %}</td></tr>{% else %}<tr><td colspan="7"><div class="admin-empty-state"><strong>No products match these filters.</strong><span>Clear the filters or adjust your search.</span></div></td></tr>{% endfor %}
+</tbody></table></div>
+<script src="{{url_for('static',filename='js/admin.js',v='1')}}" defer></script>
+{% endif %}
+{% endblock %}

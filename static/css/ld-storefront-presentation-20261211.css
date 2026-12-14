@@ -1,0 +1,132 @@
+/* LaifuDreams storefront presentation */
+body.ld-paw-wallpaper:has(.ld-clean-hero, .ld-clean-pass, .ld-clean-product) {
+  --ld-paw-tile: none;
+}
+body:has(.ld-clean-hero, .ld-clean-pass, .ld-clean-product) .ld-paw-text {
+  background: transparent;
+  box-shadow: none;
+}
+.ldp-hero.ld-clean-hero {
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(1rem, 4vw, 3.25rem);
+}
+.ld-clean-hero #custom-pet-title {
+  max-width: 13ch;
+  font-size: clamp(2.1rem, 4.5vw, 4.8rem);
+  line-height: .99;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.ld-clean-hero .ldp-copy > p.ld-clean-intro {
+  max-width: 36ch;
+  margin-block: .9rem 1.2rem;
+}
+.ld-clean-hero .ldp-stage { min-width: 0; }
+.ld-clean-hero .ldp-actions a { min-height: 44px; }
+.ld-clean-hero #ld-home-preview-retention { color: inherit; }
+.ld-clean-hero .ldp-copy > .ldp-note { margin-block: .7rem 0; }
+.ld-clean-hero .ld-clean-shop-link { margin-top: .6rem; }
+
+.ld-clean-detail {
+  border: 1px solid #e8dde5;
+  border-radius: 16px;
+  padding: .8rem 1rem;
+  margin-block: 1.15rem;
+  background: #fff;
+}
+.ld-clean-detail > summary {
+  cursor: pointer;
+  font-weight: 680;
+  padding-block: .35rem;
+}
+.ld-clean-detail[open] > summary { margin-bottom: .6rem; }
+.ld-clean-detail .ld-clean-flow {
+  display: block;
+  padding-inline-start: 1.4em;
+}
+.ld-clean-flow > li { margin-block: .4em; }
+.ld-clean-detail :focus-visible,
+.ld-clean-hero :focus-visible,
+.ld-clean-studio :focus-visible {
+  outline: 2px solid #722451;
+  outline-offset: 3px;
+}
+#ld-home-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+#ld-home-compare th, #ld-home-compare td {
+  padding: .65rem .5rem;
+  border-bottom: 1px solid #e8dde5;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#ld-home-compare th:first-child { width: 34%; }
+
+.ld-clean-pass { margin-block: 1.5rem; }
+body:has(.ld-clean-pass) .product-grid .featured-badge { display: none; }
+.ld-clean-product {
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.5rem;
+  border: 1px solid #e8dde5;
+  border-radius: 18px;
+  background: #fbf5fa;
+}
+.ld-clean-product h2 { margin: 0 0 .4rem; }
+.ld-clean-product p { margin: 0 0 .75rem; }
+body:has(.ld-clean-product) .product-preview:has(> details[open] .pack-preview-form) {
+  display: flex;
+  flex-direction: column;
+}
+body:has(.ld-clean-product) .product-preview > details[open]:has(.pack-preview-form) {
+  order: -1;
+  margin: 0 0 1rem;
+}
+body:has(.ld-clean-product) .product-preview:has(> details[open] .pack-preview-form) > img {
+  width: min(160px, 48%);
+  height: auto;
+  align-self: center;
+}
+body:has(.ld-clean-product) .product-preview:has(> details[open] .pack-preview-form) > .preview-note {
+  text-align: center;
+}
+body:has(.ld-clean-product) .product-preview > details[open]:has(.pack-preview-form) > img {
+  max-height: 58svh;
+  object-fit: contain;
+}
+
+body.ld-clean-studio .ps-brand { margin-block-end: .4rem; }
+body.ld-clean-studio .lds-nav { margin-block: .4rem; }
+body.ld-clean-studio main > h1 {
+  font-size: clamp(1.95rem, 4.3vw, 3.8rem);
+  letter-spacing: -.044em;
+  line-height: 1.04;
+  margin-block: .5rem;
+}
+.ld-clean-studio #ldq-upload .ld-clean-privacy {
+  color: #544752;
+  font-size: .875rem;
+  line-height: 1.45;
+  margin-block: .45rem;
+}
+.ld-clean-studio #ldq-upload .ld-clean-consent { margin-block: .65rem; }
+.ld-clean-studio #ldq-submit { min-height: 46px; }
+.ld-clean-studio #ldq-upload .ld-clean-upload-details { margin-block: .6rem; }
+
+@media (max-width: 700px) {
+  .ldp-hero.ld-clean-hero { gap: 1.1rem; padding-block-start: 1rem; }
+  .ld-clean-hero #custom-pet-title { max-width: 17ch; }
+  .ld-clean-hero .ldp-actions { gap: .5rem; }
+  .ld-clean-hero .ldp-copy > p.ld-clean-intro { margin-block: .65rem .9rem; }
+  .ld-clean-hero .ldp-stage img { max-width: 100%; }
+  #ld-home-compare th, #ld-home-compare td { padding: .55rem .3rem; font-size: .84rem; }
+  body.ld-clean-studio main { margin-block: .4rem; padding: .8rem; }
+  body.ld-clean-studio .lds-style-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .3rem;
+  }
+  body.ld-clean-studio .lds-option { min-width: 0; overflow-wrap: anywhere; }
+  body.ld-clean-studio .lds-option .lds-style-name { font-size: .78rem; }
+  body.ld-clean-studio .lds-option .lds-swatch { min-height: 0; }
+}

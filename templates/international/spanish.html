@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | LaifuDreams</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="{{ description }}">
+{{ metadata|safe }}
+{% if request.path == '/es/diario' or request.path.startswith('/es/diario/') %}<link rel="stylesheet" href="/static/css/laifu-journal-images-v1.css">{% endif %}
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/es/assets/piloto-v8.css">
+<meta name="theme-color" content="#ffffff">
+<script src="/static/js/ld-theme-1.js"></script>
+{% if script %}<script defer src="/es/assets/{{ script }}"></script>{% endif %}
+<link rel="stylesheet" href="/static/css/ld-global-1.css?v=design-stability-v2">
+<link rel="stylesheet" href="/static/css/ld-storefront-es-2.css">
+{% if key == 'inicio' %}<link rel="stylesheet" href="/static/css/ld-home-shared-v3.css">{% endif %}
+<script defer src="/static/js/ld-global-1.js"></script>
+<link rel="stylesheet" href="/static/css/ld-shopping-shared-v4.css">
+{% if key == 'inicio' %}<link rel="stylesheet" href="/static/css/ld-home-polish-v5.css">{% endif %}
+<link rel="stylesheet" href="/static/css/ld-theme-shared-v6.css">
+</head>
+<body{% if key == 'inicio' %} data-ld-home-polish="v5"{% endif %}>
+<a class="skip" href="#principal">Saltar al contenido</a>
+{% include "partials/laifudreams-public-header.html" %}
+<main id="principal">
+{% if key in ('envios', 'licencia', 'privacidad') %}
+  {% include 'international/policies/' ~ key ~ '.html' %}
+{% elif key == 'gifts' %}
+  {% include 'international/gifts.html' %}
+{% elif key == 'inicio' %}
+  {# LD-DESIGN-STABILITY-V3: shared home components; preserve locale-specific dynamic content. #}
+  {% with ld_home_es=true %}
+  {% for name, markup in home_parts %}
+    {% if name in ('proof', 'packages', 'check', 'cat', 'steps') %}
+      {% include 'partials/ld-home-' ~ name ~ '.html' %}
+    {% else %}
+      {% if name == 'catalog' %}{% with species_es=true %}{% include 'partials/ld-species-nav.html' %}{% endwith %}{% endif %}
+      {{ markup|safe }}
+    {% endif %}
+  {% endfor %}
+  {% endwith %}
+{% elif key in ('bird-wallpapers', 'fish-wallpapers') %}
+  {% with species_kind=key, species_es=true %}{% include 'partials/ld-species-hub.html' %}{% endwith %}
+{% else %}
+  {{ body_html|safe }}
+  {% if key == 'contact' and form_guard is defined %}
+  <section class="card padded es-contact" id="formulario" aria-labelledby="es-contact-title">
+    <h2 id="es-contact-title">Envíanos un mensaje</h2>
+    {% for message in get_flashed_messages() %}<p role="status">{{ ld_t(message) }}</p>{% endfor %}
+    {% include 'partials/contact-form.html' %}
+  </section>
+  {% endif %}
+{% endif %}{% if key == 'inicio' %}{% include '_dream_list.html' %}{% endif %}</main>
+{% include "partials/ld-footer.html" %}
+{% set ld_tracking = request.method in ('GET', 'HEAD') %}
+{% set ld_marketing = key != 'privacidad' %}
+{% include "partials/ld-consent.html" %}
+{% if key == 'inicio' %}<script defer src="/static/js/ld-newsletter-es-1.js"></script>{% endif %}
+</body>
+</html>

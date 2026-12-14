@@ -1,0 +1,34 @@
+{% if request.path in ('/', '/es/', '/your-pet-dreams') %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-comparison-v2.css') }}">
+{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-home-polish-v1.css') }}">
+<script defer src="{{ url_for('static', filename='js/ld-home-polish-v3.js') }}"></script>
+<footer id="ld-foot" class="site-footer ld-global{% if request.path == '/' %} ld-home-footer{% endif %}">
+  <div class="ld-foot-top"><strong>LaifuDreams</strong> · Dreams for Life
+    {% include 'partials/ld-language.html' %}
+  </div>
+  <p>{{ 'Descargas digitales · Pago seguro con Payhip · Licencia de uso personal' if ld.es else 'Digital downloads · Secure checkout via Payhip · Personal-use licensing' }}</p>
+  <div class="ld-columns">
+    {% for title, items in ld.sections %}
+    <details class="ld-foot-group">
+      <summary>{{ title }}</summary>
+      <nav aria-label="{{ title }}">
+      {% if loop.first %}{% set items = ld.main + items + [ld.account] %}{% endif %}
+      {% for label, url, active in items %}<a href="{{ url }}"{% if active %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+      </nav>
+    </details>
+    {% endfor %}
+  </div>
+  <nav class="ld-social" aria-label="{{ 'Redes sociales' if ld.es else 'Social media' }}">
+    {% for label, url in ld.social %}<a href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ label }}</a>{% endfor %}
+  </nav>
+  <div class="ld-foot-utility">
+    <p><a href="{{ ld.home }}#newsletter-title">{{ 'Suscribirme al boletín' if ld.es else 'Join the newsletter' }}</a></p>
+    <small>© LaifuDreams</small>
+  </div>
+  {% if ld_store_extras|default(false) %}
+    {% if request.path == '/' %}<div class="ld-foot-badges" role="group" aria-label="Directory listings">{% endif %}
+      {% include "partials/ld-store-extras.html" %}
+    {% if request.path == '/' %}</div>{% endif %}
+  {% endif %}
+</footer>

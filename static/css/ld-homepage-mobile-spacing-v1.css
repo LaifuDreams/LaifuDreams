@@ -1,0 +1,33 @@
+/* Fit more of the artwork in the first mobile viewport. */
+@media (max-width: 600px) {
+  main#main-content:has(> .ld-focus-hero) {
+    padding-block-start: .5rem;
+  }
+
+  .ldp-hero.ld-focus-hero {
+    margin-block-start: .65rem;
+  }
+
+  .ld-focus-hero .ldp-copy > p.ld-focus-intro {
+    margin-block: .5rem .7rem;
+    line-height: 1.42;
+  }
+
+  .ld-focus-hero .ldp-copy > p.ldp-note {
+    margin-block-start: .45rem;
+    line-height: 1.35;
+  }
+
+  .ldp-hero.ld-focus-hero .ldp-stage {
+    margin-block-start: .8rem;
+    padding-block-start: .65rem;
+  }
+
+  .ld-focus-hero .ldp-stage .ldp-phone {
+    width: clamp(130px, 37vw, 178px);
+  }
+
+  .ld-focus-hero .ldp-stage .ldp-reference {
+    top: 44%;
+  }
+}

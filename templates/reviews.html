@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block body %}
+<section class="prose legal-page">
+  <div class="legal-hero"><span class="eyebrow">CUSTOMER REVIEWS</span><h1>What pet owners say</h1><p class="legal-intro">Real words from people who turned a favorite pet photo into a phone wallpaper. We only publish a review, name or picture with the owner's permission.</p>
+  <p class="legal-updated">Updated December 11, 2026</p></div>
+  <nav class="legal-jump" aria-label="On this page"><a href="#featured">Featured story</a><a href="#how-reviews-work">How reviews work</a><a href="#share">Share yours</a></nav>
+  <h2 id="featured">Featured: Ruxpin &amp; Nigel</h2>
+  <div class="ld-quote"><blockquote>&ldquo;These are amazing and I love the one with them together!&rdquo;</blockquote><cite>Laura J. &middot; Ruxpin and Nigel&rsquo;s owner</cite></div>
+  <div class="ld-story-grid">
+    <figure>
+      <img src="/static/brand/ruxpin-reveal-v1-1000.webp"
+           srcset="/static/brand/ruxpin-reveal-v1-600.webp 600w, /static/brand/ruxpin-reveal-v1-1000.webp 1000w"
+           sizes="(max-width:720px) 92vw, 440px" width="1000" height="1294"
+           alt="Ruxpin&rsquo;s original photo beside his finished wallpaper"
+           loading="lazy" decoding="async">
+      <figcaption>Ruxpin &middot; Photo to wallpaper</figcaption>
+    </figure>
+    <figure>
+      <img src="/static/brand/nigel-pocket-star-v1-1000.webp"
+           srcset="/static/brand/nigel-pocket-star-v1-600.webp 600w, /static/brand/nigel-pocket-star-v1-1000.webp 1000w"
+           sizes="(max-width:720px) 92vw, 440px" width="1000" height="977"
+           alt="Nigel&rsquo;s original photo beside his finished Pocket Star wallpaper"
+           loading="lazy" decoding="async">
+      <figcaption>Nigel &middot; Pocket Star</figcaption>
+    </figure>
+  </div>
+  <p>Ruxpin and Nigel&rsquo;s wallpapers started as everyday photos. See how the markings and expressions carried through into the artwork in the <a href="{{url_for('your_pet_dreams')}}">custom pet wallpaper examples</a>.</p>
+  <div class="legal-callout" id="how-reviews-work"><strong>How reviews work here</strong><span>LaifuDreams is new, so the list is short and every entry is real. Nothing is invented, paid for or edited beyond fixing typos. Artwork is AI-assisted and personally reviewed.</span></div>
+  <h2 id="share">Share your wallpaper</h2>
+  <p>Already have your wallpaper? Send a sentence or two about it, and a screenshot of it on your lock screen if you like. Tell us how you want your name shown (first name and initial, pet name only, or anonymous) and confirm we may publish it.</p>
+  <p><a class="ld-cta" href="{{url_for('contact')}}">Send a review</a><a class="ld-cta alt" href="{{url_for('your_pet_dreams')}}">Preview my pet for free</a></p>
+  <div class="legal-related"><strong>Related</strong><div><a href="{{url_for('delivery_page')}}">Delivery &amp; files</a><a href="{{url_for('terms')}}">Terms &amp; refunds</a><a href="{{url_for('faq')}}">FAQ</a></div></div>
+</section>{% endblock %}

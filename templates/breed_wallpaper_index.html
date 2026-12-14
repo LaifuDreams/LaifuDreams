@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% set meta_title = 'Dog Wallpapers by Breed for Phone, iPad & Desktop | LaifuDreams' %}
+{% set meta_description = 'Browse illustrated dog wallpapers by breed. Preview cute Corgi, Golden Retriever puppy and snowy Husky artwork, and check pack sizes for phone, iPad and desktop.' %}
+{% block body %}
+{% set hub_title = 'Dog wallpapers by breed' %}
+{% set hub_packs = dog_wallpaper_picks() %}
+{% include 'growth_v3/_hub_context.html' %}
+
+{# LAIFUDREAMS-ITEMLIST-V1 #}
+{% if breed_groups %}
+{% set breed_list = namespace(items=[]) %}
+{% for breed, packs in breed_groups %}
+  {% for pack in packs %}
+    {% set breed_list.items = breed_list.items + [{
+      '@type': 'ListItem',
+      'position': breed_list.items|length + 1,
+      'name': pack['title'],
+      'url': public_url(url_for('product', slug=pack['slug']))
+    }] %}
+  {% endfor %}
+{% endfor %}
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': canonical_url ~ '#breed-wallpaper-list',
+  'name': 'Dog wallpapers by breed',
+  'numberOfItems': breed_list.items|length,
+  'itemListElement': breed_list.items
+}|tojson }}</script>
+{% endif %}
+
+<header class="section-head">
+  <h1>{{ hub_title }}</h1>
+  <p>Pick a design by breed or explore the Dog collection. Most individual packs include wallpapers for every screen.</p>
+  <nav class="resource-device-links" aria-label="Browse dog wallpapers">
+    {% if breed_groups %}<a href="#breed-list">By breed</a>{% endif %}
+    <a href="{{ url_for('category', slug='dogs') }}">All dog packs</a>
+    <a href="#wallpaper-fit">What’s included</a>
+  </nav>
+</header>
+
+{% if breed_groups %}
+<section aria-labelledby="breed-list">
+  <h2 id="breed-list">Browse the breed collection</h2>
+  <ul>
+    {% for breed, packs in breed_groups %}
+    <li>
+      {% if packs|length == 1 %}
+      <a href="{{ url_for('product', slug=packs[0]['slug']) }}">{{ breed }} wallpapers</a>
+      {% else %}
+      <strong>{{ breed }}</strong>
+      <ul>
+        {% for pack in packs %}
+        <li><a href="{{ url_for('product', slug=pack['slug']) }}">{{ pack['title'] }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if hub_packs %}
+<section class="section-block" aria-labelledby="dog-styles">
+  <h2 id="dog-styles">Featured dog wallpaper styles</h2>
+  <p>See a few featured designs below, or <a href="{{ url_for('category', slug='dogs') }}">browse all dog packs</a> to compare the full collection.</p>
+  {% include 'growth_v3/_previews.html' %}
+  <p><a href="/blog/aesthetic-dog-wallpapers">See more aesthetic dog wallpaper ideas</a> or <a href="/blog/cute-kawaii-puppy-wallpapers">explore flowers and pastel puppy styles</a>.</p>
+  <p><a href="/videos/cute-dog-wallpapers-for-every-screen-laifudreams-wallpaper-dogs-zxwxi">Watch dog wallpaper previews on different screens</a>.</p>
+  <p>Choosing a style for your own dog? <a href="/static/pet-lock-screen-quiz.html">Take the pet lock screen personality quiz</a>.</p>
+</section>
+{% endif %}
+<section class="resource-callout" aria-labelledby="wallpaper-fit">
+  <div>
+    <h2 id="wallpaper-fit">What’s included in a standard pack</h2>
+    <p>Most individual packs include both phone sizes, plus tablet, desktop and a square master. Pick the artwork you like, then choose the file for your screen after downloading.</p>
+    <ul>
+      <li>Standard phone — 1290 × 2796</li>
+      <li>Tall phone — 1440 × 3200</li>
+      <li>Tablet — 2048 × 2732</li>
+      <li>4K desktop — 3840 × 2160</li>
+      <li>Square master — size and repeat details vary by pack</li>
+    </ul>
+    <p>Check the Included Files section on the product page for exact sizes and file types.</p>
+    <p><a href="/guides/wallpaper-cropping">Read the wallpaper cropping guide</a> or <a href="/free-wallpapers">try a free sample</a> to check the fit on your device. For more help, see <a href="/blog/how-to-choose-pet-wallpaper">how to choose a pet wallpaper</a>.</p>
+  </div>
+</section>
+
+<section class="resource-callout" aria-labelledby="wallpaper-own-pet">
+  <div>
+    <h2 id="wallpaper-own-pet">Put your own dog on your lock screen</h2>
+    <p>Have a favorite photo of your dog, a mixed breed, or a breed you don’t see here? <a href="/your-pet-dreams">Explore custom pet wallpapers</a> or <a href="/shop">browse all wallpaper packs</a>.</p>
+  </div>
+</section>
+<section class="resource-callout" aria-labelledby="breed-art-guides"><div><h2 id="breed-art-guides">Explore illustrated dog wallpaper guides</h2><p><a href="/blog/german-shepherd-wallpapers">German Shepherd wallpapers for every screen</a> and <a href="/blog/golden-retriever-art">Golden Retriever art and puppy wallpapers</a>.</p></div></section>
+<section class="resource-callout" aria-labelledby="puppy-style-guides"><div><h2 id="puppy-style-guides">More dog wallpaper ideas</h2><ul><li><a href="/blog/christmas-golden-retriever-puppy-wallpapers">Cute Christmas Golden Retriever Puppy Wallpaper Ideas</a></li><li><a href="/blog/minimalist-dachshund-wallpapers">Minimalist Dachshund Wallpapers: Simple Ideas for Your Screen</a></li><li><a href="/blog/cute-kawaii-puppy-wallpapers">Cute Kawaii Puppy Wallpapers: Flowers, Hearts and Pastel Ideas</a></li></ul></div></section>
+<section class="resource-callout" aria-labelledby="animal-style-guides"><div><h2 id="animal-style-guides">Explore more animal wallpaper ideas</h2>{% if cat_wallpaper_packs() %}<p><a href="{{ url_for('cat_wallpapers') }}">Browse illustrated cat wallpapers for phone and desktop</a>.</p>{% endif %}<ul><li><a href="/blog/cute-aesthetic-cat-wallpapers">Cute and Aesthetic Cat Wallpapers for Phone and Computer</a></li><li><a href="/blog/aesthetic-dog-wallpapers">Aesthetic Dog Wallpapers: Cute Backgrounds for Every Screen</a></li><li><a href="/blog/animal-background-wallpapers">Animal Background Wallpapers: A Guide to Choosing Your Design</a></li></ul></div></section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}{% block body %}
+{% set faq = namespace(questions=[]) %}
+{% macro faq_item(question, anchor=none) -%}
+  {% set answer = caller()|trim %}
+  {% set faq.questions = faq.questions + [{
+    '@type': 'Question',
+    'name': question,
+    'acceptedAnswer': {'@type': 'Answer', 'text': answer}
+  }] %}
+  <h2{% if anchor %} id="{{ anchor }}"{% endif %}>{{ question }}</h2>
+  {{ answer }}
+{%- endmacro %}
+<section class="prose"><span class="eyebrow">FAQ & SUPPORT</span>
+<h1>Downloads &amp; Support</h1>
+{% call faq_item('How do I download my purchase?') %}
+<p>For ready-made wallpaper packs, Payhip handles checkout and immediate file delivery. After purchase, use the download page or open the download link in your Payhip receipt email. Keep that email so you can find your purchase again. Custom pet orders follow the preview-and-approval process below.</p>
+{% endcall %}
+{% call faq_item('How do custom pet orders work?', 'custom-delivery') %}
+<p>Your immediate Payhip download contains order instructions. Use the <a href="{{url_for('your_pet_dreams')}}#send-photos">photo email draft</a> to send your order reference, 1–3 clear pet photos, theme and must-match details. Include your phone model for Pocket Star. Review our <a href="{{url_for('privacy')}}#pet-photos">photo and ChatGPT processing information</a> before sending photos. We verify payment and usable photos before starting; your preview arrives in 3–5 business days after confirmation. One consolidated minor revision round is included. After your explicit approval, we email the finished ZIP and installation guide within two business days, or a private download link if the ZIP is too large to attach. Individual files by email are available on request. See <a href="{{url_for('your_pet_dreams')}}">Your Pet Dreams</a> for the current offer.</p>
+{% endcall %}
+{% call faq_item('I did not receive my download email. What should I do?') %}
+<p>Check your spam or junk folder and the email address used at checkout. If you still need help, use our Contact &amp; Requests page. Include the product name, purchase email address, and order number if available. Never send your password or full payment-card details.</p>
+{% endcall %}
+{% call faq_item('How do I open a wallpaper ZIP?') %}
+<p>Download the ZIP and extract it before choosing a wallpaper. On iPhone or iPad, open Files, locate the ZIP, and tap it to extract the folder. On a Mac, double-click the ZIP. On Windows, right-click it and choose Extract All. On Android, use your Files app&#x27;s extraction option; the exact wording depends on your device.</p>
+{% endcall %}
+{% call faq_item('How do I set the downloaded image as wallpaper?', 'set-wallpaper') %}
+<p>Extract the download if it is a ZIP, then select an image in your device's wallpaper settings. Our <a href="{{url_for('wallpaper_guide',slug='wallpaper-setup')}}">device-by-device setup guide</a> covers iPhone, iPad, Android, Mac and Windows, including common download and format problems. For clipped ears or a face hidden by the clock, use the <a href="{{url_for('wallpaper_guide',slug='wallpaper-cropping')}}">wallpaper cropping guide</a>.</p>
+{% endcall %}
+{% call faq_item('Which size should I use?') %}
+<p>Check the individual product listing: included sizes can vary. For packs with our standard five formats, use 1290 × 2796 or 1440 × 3200 for a portrait phone screen, 2048 × 2732 for a tablet, and 3840 × 2160 for a widescreen desktop. The 2508 × 2508 square version is for square layouts or personal-use pattern projects. These are image dimensions, not guarantees of an exact fit on every device.</p>
+{% endcall %}
+{% call faq_item('Why does my phone crop the wallpaper?') %}
+<p>Devices have different screen shapes and may zoom or crop images. Try either included phone version, adjust the wallpaper position or zoom, and preview both the lock screen and home screen before saving.</p>
+{% endcall %}
+{% call faq_item('Are these physical products?') %}
+<p>No. Wallpaper packs are digital downloads. Nothing is shipped. The product listing describes the files included with your purchase.</p>
+{% endcall %}
+{% call faq_item('Can I share or resell the files?') %}
+<p>No. Unless the product listing explicitly provides a different license, these files are for your personal use only. You may use them on your own devices and crop or resize them for that purpose. You may not share, resell, redistribute, or use the files commercially. See our Personal Use License for details.</p>
+{% endcall %}
+{% call faq_item('Are public previews the same as the purchased files?') %}
+<p>Public previews may be smaller, compressed, cropped, or watermarked. Check the product listing for the dimensions and formats included in the purchased download.</p>
+{% endcall %}
+{% call faq_item('What if a file is missing, damaged, or incorrect?') %}
+<p>Contact us with the product name, purchase email, order number if available, and a description of the problem. We will review the issue and help you access the files described in the listing. You can also request a full refund for any reason within 3 days of purchase under our <a href="{{url_for('terms')}}#refunds">3-day satisfaction guarantee</a>. This does not limit applicable consumer rights.</p>
+{% endcall %}
+{% call faq_item('Can I get a refund?', 'refunds') %}
+<p>Yes. Request a full refund for any reason within 3 days (72 hours) of purchase, including after download.</p>
+<p>For custom pet orders, you can also request a full refund before artwork starts. If we cannot reach a reasonable likeness during the preview process, we will offer a refund.</p>
+<p>Email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a> with your order number or checkout email. See the <a href="{{url_for('terms')}}#refunds">full refund policy</a>.</p>
+{% endcall %}
+{% call faq_item('How do I contact support?') %}
+<p>Email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a> or use <a href="{{url_for('contact')}}">Contact &amp; Requests</a>. We aim to respond within 48 hours. Support questions need a valid reply email. You can also request a breed, animal, theme, or style there.</p>
+{% endcall %}
+</section>
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': faq.questions
+}|tojson }}</script>
+{% endblock %}

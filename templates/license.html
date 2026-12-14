@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block body %}
+<section class="prose legal-page">
+  <div class="legal-hero"><span class="eyebrow">LICENSE</span><h1>Personal Use License</h1><p class="legal-intro">A simple guide to what you can — and cannot — do with LaifuDreams digital files purchased for personal use.</p><p class="legal-updated">Last updated October 2, 2026</p></div>
+  <div class="legal-callout"><strong>Personal use is included</strong><span>Unless a product listing expressly says otherwise, your purchase is for your own non-commercial use.</span></div>
+  <p>Your purchase gives you a non-exclusive, non-transferable license to use the purchased LaifuDreams digital files for your own personal, non-commercial use.</p>
+  <div class="license-grid">
+    <section class="license-card license-yes"><span class="card-kicker">PERMITTED</span><h2>You may</h2><ul><li>Download and keep the files on devices you personally use.</li><li>Use the wallpapers on your own phones, tablets, and computers.</li><li>Crop, resize, or adjust the files to fit your own devices.</li><li>Keep private backup copies for your own use.</li><li>Print the artwork for your own personal display.</li></ul></section>
+    <section class="license-card license-no"><span class="card-kicker">NOT PERMITTED</span><h2>You may not</h2><ul><li>Sell, resell, give away, share, or redistribute the original files or modified versions.</li><li>Upload the files to wallpaper sites, stock libraries, shared download folders, or other services where others can obtain them.</li><li>Use the artwork in products for sale, print-on-demand merchandise, client work, advertising, branding, or other commercial projects.</li><li>Sublicense the files or offer them as part of another download, bundle, or template.</li><li>Claim the artwork as your own creation.</li></ul></section>
+  </div>
+  <p>Cropping, recoloring, resizing, or otherwise modifying a file does not give you permission to redistribute it or use it commercially.</p>
+  <h2>Your purchase</h2><p>You receive digital files and the permitted uses described here. Your purchase does not transfer any intellectual-property ownership. Any rights that exist remain with their respective rights holders.</p>
+  <h2>Different uses</h2><p>A commercial use requires separate written permission from LaifuDreams before that use begins. Contact <a href="{{url_for('contact')}}">Contact &amp; Requests</a> with your proposed use. Permission is not implied by a purchase or by contacting us.</p>
+  <h2>Questions and consumer rights</h2><p>For download help or licensing questions, use <a href="{{url_for('contact')}}">Contact &amp; Requests</a>. This license describes permitted uses; it does not replace the store's refund policy or limit rights that cannot legally be excluded.</p>
+  <div class="legal-related"><strong>Related policies</strong><div><a href="{{url_for('terms')}}#refunds">3-day satisfaction guarantee</a><a href="{{url_for('terms')}}">Terms &amp; Refunds</a><a href="{{url_for('privacy')}}">Privacy</a></div></div>
+</section>{% endblock %}

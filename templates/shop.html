@@ -1,0 +1,99 @@
+{% set catalog_title = 'Wallpaper Packs & Digital Art' %}
+{% set catalog_description = 'Shop playful dog and animal wallpapers for phones, tablets and desktops. Explore digital wallpaper packs, bundles and original designs at LaifuDreams.' %}
+{% set meta_title = catalog_title ~ (' | Page ' ~ page if page > 1 else '') ~ ' | LaifuDreams' %}
+{% set meta_description = ('Browse page ' ~ page ~ ' of the shop for more animal wallpaper packs and bundles for phones, tablets and desktops.' if page > 1 else catalog_description) %}
+{% extends 'base.html' %}{% from '_product_cards.html' import product_cards %}{% block body %}
+{# Category navigation is shown once with the catalog controls. #}
+{% if products and robots_content == 'index,follow' %}
+{% set catalog_list = namespace(items=[]) %}
+{% for product in products %}
+  {% set catalog_list.items = catalog_list.items + [{
+    '@type': 'ListItem', 'position': loop.index, 'name': product['title'],
+    'url': public_url(url_for('product', slug=product['slug']))
+  }] %}
+{% endfor %}
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  'name': meta_title, 'itemListElement': catalog_list.items
+}|tojson }}</script>
+{% endif %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop-polish-v38.css') }}"><!-- LD-SHOPPING-PRESENTATION-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-shopping-presentation-v1.css') }}">
+<section class="page-head shop-head"><h1>Shop Pet Wallpaper Packs</h1><p>Pick a favorite breed or animal and give your phone, tablet or desktop a new look. Ready-made packs download right after checkout.</p></section>
+
+<!-- LD-STOREFRONT-PRESENTATION-20261211 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-storefront-presentation-20261211.css') }}">
+
+
+<section class="catalog-tools" aria-label="Shop search and sorting">
+  <form class="catalog-search" method="get" action="{{url_for('shop')}}">
+    <label for="shop-search">Search the shop</label>
+    <div class="catalog-search-row">
+      <input id="shop-search" type="search" name="q" value="{{search_query}}" maxlength="100" placeholder="Try a breed, theme, or wallpaper…" autocomplete="off">
+      {% if selected_category %}<input type="hidden" name="category" value="{{selected_category}}">{% endif %}
+      {% if sort_key != 'featured' %}<input type="hidden" name="sort" value="{{sort_key}}">{% endif %}
+      <button class="button" type="submit">Search</button>
+    </div>
+  </form>
+
+  <form class="catalog-sort" method="get" action="{{url_for('shop')}}">
+    <label for="shop-sort">Sort by</label>
+    <div class="catalog-sort-row">
+      {% if search_query %}<input type="hidden" name="q" value="{{search_query}}">{% endif %}
+      {% if selected_category %}<input type="hidden" name="category" value="{{selected_category}}">{% endif %}
+      <select id="shop-sort" name="sort">
+        <option value="featured"{% if sort_key == 'featured' %} selected{% endif %}>Featured &amp; newest</option>
+        <option value="newest"{% if sort_key == 'newest' %} selected{% endif %}>Newest</option>
+        <option value="az"{% if sort_key == 'az' %} selected{% endif %}>A–Z</option>
+      </select>
+      <button class="button secondary" type="submit">Apply</button>
+    </div>
+  </form>
+</section>
+
+<nav class="filter-row" aria-label="Product categories">
+  <a class="{{'active' if not selected_category else ''}}" href="{{url_for('shop', q=search_query or None, sort=sort_key if sort_key != 'featured' else None)}}">All</a>
+  {% for c in categories %}
+    {% if not search_query and sort_key == 'featured' and not selected_category %}
+      <a href="{{ url_for('category', slug=c['slug']) }}">{{ 'All animals' if c['slug'] == 'animals' else c['name'] }}</a>
+    {% else %}
+      <a class="{{ 'active' if selected_category == c['slug'] else '' }}" href="{{ url_for('shop', category=c['slug'], q=search_query or None, sort=sort_key if sort_key != 'featured' else None) }}">{{ 'All animals' if c['slug'] == 'animals' else c['name'] }}</a>
+    {% endif %}
+  {% endfor %}
+  <a href="/dog-wallpapers/breeds">Dog breed directory</a>
+</nav>
+
+<aside class="ld-buy-path" id="ld-shop-path" aria-label="Custom pet wallpapers">
+  <img src="/static/ld-home-presentation-v1-wall.webp" width="42" height="66" alt="" decoding="async">
+  <div><strong>Want your own pet on your lock screen?</strong>
+  <p>See a free preview from your photo. Custom wallpaper starts at $19.99.</p></div>
+  <a href="/preview-studio/beta">Try the free pet preview</a>
+</aside>
+<div class="catalog-summary" aria-live="polite">
+  <span>{{total}} {{'result' if total == 1 else 'results'}}{% if search_query %} for “{{search_query}}”{% endif %}</span>
+  {% if search_query or selected_category or sort_key != 'featured' %}<a href="{{url_for('shop')}}">Clear filters</a>{% endif %}
+</div>
+
+{% if products %}
+  {{ product_cards(products) }}
+{% else %}
+  <div class="empty catalog-empty"><strong>No matching dreams yet.</strong><span>Try another breed or theme, choose All, or clear the current filters.</span>{% if search_query or selected_category or sort_key != 'featured' %}<a class="button secondary" href="{{url_for('shop')}}">Clear filters</a>{% endif %}</div>
+{% endif %}
+
+{% if pages > 1 %}<nav class="pagination" aria-label="Shop pages">{% if page > 1 %}<a rel="prev" href="{{url_for('shop', category=selected_category or None, q=search_query or None, sort=sort_key if sort_key != 'featured' else None, page=page-1 if page > 2 else None)}}">← Previous</a>{% endif %}<span aria-label="Shop page numbers">{% for number in range(1, pages + 1) %}
+  {% if number == page %}<span aria-current="page">{{ number }}</span>
+  {% else %}<a href="{{ url_for('shop', category=selected_category or None, q=search_query or None, sort=sort_key if sort_key != 'featured' else None, page=number if number != 1 else None) }}" aria-label="Shop page {{ number }}">{{ number }}</a>{% endif %}
+{% endfor %}</span>{% if page < pages %}<a rel="next" href="{{url_for('shop', category=selected_category or None, q=search_query or None, sort=sort_key if sort_key != 'featured' else None, page=page+1)}}">Next →</a>{% endif %}</nav>{% endif %}
+{% if products and not search_query and not selected_category and sort_key == 'featured' %}{% include '_audit_shop_notes.html' %}{% endif %}
+
+{% if page == 1 and not search_query and not selected_category %}
+<section class="lifetime-shop ld-clean-pass" aria-labelledby="lifetime-shop-title">
+  <div>
+    <h2 id="lifetime-shop-title">Lifetime Wallpaper Pass</h2>
+    <p>Get current and future eligible packs with one $99 purchase. About the price of 25 eligible $3.99 packs.</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('lifetime_pass') }}">Explore the pass</a>
+</section>
+{% endif %}
+{% endblock %}

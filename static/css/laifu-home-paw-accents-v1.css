@@ -1,0 +1,115 @@
+/* Homepage preview accents */
+.pocket-star-home {
+  --laifu-white: #ffffff;
+  --laifu-muted: #665d68;
+  --laifu-ink: #302a31;
+  --laifu-rose: #d95f9f;
+  --laifu-berry: #a72d70;
+  --laifu-lavender: #8e72cf;
+}
+
+.pocket-star-home .hero-copy h1 { color: var(--laifu-ink); }
+.pocket-star-home .hero-copy h1 em { color: var(--laifu-berry); }
+.pocket-star-home .hero-copy > p { color: var(--laifu-muted); }
+
+.pocket-star-home .pocket-star-reveal {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.pocket-star-home .pocket-star-reveal > img {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 4px var(--laifu-white);
+}
+
+.pocket-star-home .laifu-pet-trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pocket-star-home .laifu-paw {
+  position: absolute;
+  width: var(--size, 38px);
+  aspect-ratio: 1;
+  color: var(--laifu-lavender);
+  opacity: .34;
+  transform: rotate(var(--angle, 0deg));
+  background:
+    radial-gradient(ellipse 10% 13% at 17% 43%, currentColor 96%, transparent 100%),
+    radial-gradient(ellipse 10% 14% at 38% 21%, currentColor 96%, transparent 100%),
+    radial-gradient(ellipse 10% 14% at 62% 21%, currentColor 96%, transparent 100%),
+    radial-gradient(ellipse 10% 13% at 83% 43%, currentColor 96%, transparent 100%),
+    radial-gradient(ellipse 28% 22% at 50% 69%, currentColor 97%, transparent 100%);
+}
+
+.pocket-star-home .laifu-paw-one {
+  --size: 41px; --angle: -24deg;
+  left: -37px; top: 14%;
+}
+.pocket-star-home .laifu-paw-two {
+  --size: 32px; --angle: 18deg;
+  right: -28px; top: 23%;
+  color: var(--laifu-rose);
+}
+.pocket-star-home .laifu-paw-three {
+  --size: 45px; --angle: 31deg;
+  right: -39px; bottom: 15%;
+}
+.pocket-star-home .laifu-paw-four {
+  --size: 29px; --angle: -12deg;
+  left: -25px; bottom: 8%;
+  color: var(--laifu-rose);
+}
+
+.pocket-star-home .laifu-heart {
+  position: absolute;
+  width: var(--size, 9px);
+  aspect-ratio: 1;
+  color: var(--laifu-rose);
+  background: currentColor;
+  opacity: .50;
+  transform: rotate(-42deg);
+}
+.pocket-star-home .laifu-heart::before,
+.pocket-star-home .laifu-heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pocket-star-home .laifu-heart::before { top: -50%; left: 0; }
+.pocket-star-home .laifu-heart::after { left: 50%; top: 0; }
+.pocket-star-home .laifu-heart-one { left: -21px; top: 5%; }
+.pocket-star-home .laifu-heart-two {
+  --size: 7px;
+  right: -16px; bottom: 33%;
+  color: var(--laifu-berry);
+}
+
+@media (max-width: 760px) {
+  .pocket-star-home .laifu-paw-one {
+    --size: 30px;
+    left: -25px; top: 16%;
+  }
+  .pocket-star-home .laifu-paw-three {
+    --size: 32px;
+    right: -26px; bottom: 16%;
+  }
+  .pocket-star-home .laifu-paw-two,
+  .pocket-star-home .laifu-paw-four,
+  .pocket-star-home .laifu-heart-one { display: none; }
+  .pocket-star-home .laifu-heart-two { right: -13px; bottom: 31%; }
+}
+
+@media (max-width: 320px) {
+  .pocket-star-home .laifu-pet-trail { display: none; }
+}
+
+@media (forced-colors: active) {
+  .pocket-star-home .laifu-pet-trail { display: none; }
+}

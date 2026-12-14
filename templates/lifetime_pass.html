@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block body %}
+<article class="lifetime-page">
+  <nav class="lifetime-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('shop') }}">← Back to Shop</a></nav>
+  <section class="lifetime-hero" aria-labelledby="lifetime-title">
+    <img class="lifetime-cover"
+      src="{{ url_for('static', filename='brand/lifetime-wallpaper-pass.webp') }}"
+      alt="Dalmatian wallpaper on a phone, Ragdoll on a tablet, and Frenchie on a desktop monitor"
+      width="1254" height="1254" fetchpriority="high">
+    <div class="lifetime-offer">
+      <h1 id="lifetime-title">Lifetime Wallpaper Pass</h1>
+      <p class="lifetime-intro">Your favorite pets on every screen. Download current and future eligible LaifuDreams wallpaper packs from one collection.</p>
+      <!-- LD-SHOPPING-PRESENTATION-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-shopping-presentation-v1.css') }}">
+<p class="lifetime-price"><strong>$99</strong> <span>one-time purchase</span></p>
+<p class="ld-pack-quick">About the price of 25 eligible $3.99 packs.</p>
+      <a class="button primary lifetime-buy" href="{{ checkout_url }}">Get the Lifetime Pass on Payhip</a>
+      {% if wallpaper_library_enabled %}
+        <p class="lifetime-owned">Already have the pass? <a href="{{ url_for('wallpaper_library.library' if wallpaper_library_signed_in() else 'wallpaper_library.sign_in') }}">Open My Wallpapers</a>.</p>
+      {% else %}
+        <p class="lifetime-owned">Already have the pass? <a href="/my-wallpapers">Open My Wallpapers</a>.</p>
+      {% endif %}
+    </div>
+  </section>
+  <div class="lifetime-details">
+    <section aria-labelledby="lifetime-included">
+      <h2 id="lifetime-included">What’s included</h2>
+      <ul>
+        <li>Current and future eligible standard $3.99 wallpaper packs</li>
+        <li>Digital downloads for phone, tablet, and desktop</li>
+        <li>Access from one account for as long as LaifuDreams operates</li>
+      </ul>
+      <p>Custom pet commissions and separate bundle extras are sold separately. Wallpapers are for personal use.</p>
+    </section>
+    <section aria-labelledby="lifetime-how">
+      <h2 id="lifetime-how">How to download</h2>
+      <ol>
+        <li>Buy the pass through Payhip.</li>
+        <li>Open My Wallpapers and sign in with the email you used at checkout.</li>
+        <li>Tap a wallpaper cover to download its ZIP.</li>
+      </ol>
+      <p><a href="{{ url_for('contact') }}">Get help with your order</a></p>
+    </section>
+  </div>
+</article>
+<section class="section-block" aria-label="Is the pass right for you?"><h2>Is the pass right for you?</h2><p>Compare the pass with buying individual packs if you enjoy changing your wallpaper regularly or want several different breeds. If you only want one design, an individual pack may be a better fit. Browse the <a href="/dog-wallpapers/breeds">breed directory</a> and check the files listed on each product before deciding.</p><p>Keep your checkout receipt and use the same email when accessing your library. If you have trouble opening a downloaded ZIP or selecting an image, consult the <a href="/guides/wallpaper-setup">setup guide</a>. For questions about eligibility or account access, contact support before purchasing. The pass does not replace a custom pet commission.</p></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% if dreams_privacy.enabled and ld_tracking %}
+{% if ld.es %}<link rel="stylesheet" href="/static/css/ld-public-readability-v1.css">{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/privacy.css', v='20261015-v2') }}">
+<script defer src="{{ url_for('static', filename='js/ld-consent-1.js') }}" data-enabled="1"
+        data-ga4="{{ dreams_privacy.ga4 }}" data-language="{{ 'es' if ld.es else 'en' }}"
+        {% if ld_marketing %}data-meta="{{ dreams_privacy.meta }}" data-capi="{{ '1' if dreams_privacy.capi else '0' }}" data-csrf="{{ csrf_token() if dreams_privacy.capi else '' }}"{% endif %}></script>
+<script defer src="{{ url_for('static', filename='js/ld-conversions-2.js') }}"
+        {% if ld_product %}data-product-id="{{ ld_product.id }}" data-price="{{ ld_product.price }}"{% endif %}></script>
+{% endif %}

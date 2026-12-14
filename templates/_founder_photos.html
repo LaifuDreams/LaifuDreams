@@ -1,0 +1,8 @@
+{% macro founder_photo(dog, caption, alt, sizes) -%}
+<figure class="ld-founder-photo">
+  <img src="{{url_for('static',filename='founder/jordan-' ~ dog ~ '-960.webp')}}"
+       srcset="{{url_for('static',filename='founder/jordan-' ~ dog ~ '-480.webp')}} 480w, {{url_for('static',filename='founder/jordan-' ~ dog ~ '-960.webp')}} 960w"
+       sizes="{{sizes}}" width="960" height="1280" loading="lazy" decoding="async" alt="{{alt}}">
+  <figcaption>{{caption}}</figcaption>
+</figure>
+{%- endmacro %}

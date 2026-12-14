@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: #332537;
+  background: #fcf6fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(12px, 5vw, 48px); }
+main {
+  max-width: 39rem;
+  margin: 0 auto;
+  padding: clamp(16px, 5vw, 32px);
+  border: 1px solid #e7d6e4;
+  border-radius: 20px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+h1 { line-height: 1.15; }
+.intake-brand { font-weight: 700; color: #65355c; }
+a { color: #69335d; }
+form { display: grid; gap: 12px; }
+form p { margin: 0; }
+label { font-weight: 650; }
+input, button, textarea { font: inherit; min-width: 0; }
+input[type="text"], input[type="file"], input[type="password"], textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #986f92;
+  border-radius: 8px;
+  padding: 8px;
+}
+.intake-permission { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.intake-permission input { flex: 0 0 auto; width: 20px; height: 20px; }
+button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #69335d;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+:focus-visible { outline: 3px solid #843174; outline-offset: 3px; }
+.intake-error { border-left: 3px solid #9a2249; padding-left: 10px; color: #83163b; }
+.intake-support { margin-bottom: 0; }
+
+
+/* LAIFUDREAMS-PHOTO-NAV-STYLE-V1 */
+footer nav[aria-label="Helpful navigation"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    max-width: 640px;
+    margin: 18px auto 32px;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer nav[aria-label="Helpful navigation"] p {
+    margin: 0;
+}
+
+footer nav[aria-label="Helpful navigation"] a {
+    color: #65315f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+footer nav[aria-label="Helpful navigation"] a:hover {
+    color: #a72d70;
+}
+
+@media (max-width: 480px) {
+    footer nav[aria-label="Helpful navigation"] {
+        flex-direction: column;
+        gap: 14px;
+    }
+}
+
+
+/* LAIFUDREAMS-PHOTO-FINAL-V1 */
+.intake-brand-header {
+    text-align: center;
+    margin: 0 auto 24px;
+}
+
+.intake-logo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.intake-logo-link img {
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.intake-brand-header .intake-brand {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #65355c;
+    font-weight: 700;
+}
+
+footer nav[aria-label="Helpful navigation"] {
+    max-width: 39rem;
+    margin-inline: auto;
+}
+
+footer nav[aria-label="Helpful navigation"] a {
+    display: inline-block;
+    padding: 5px 0;
+}

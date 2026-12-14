@@ -1,0 +1,9 @@
+/* LD-DESIGN-STABILITY-V9: repair only audited dark-mode catalog surfaces. */
+html[data-ld-theme=dark] body #main-content .product-detail section.content-card.pet-cross-sell,
+html[data-ld-theme=dark] body #main-content .product-detail section#dachshund-phone-wallpaper-guide.content-card {
+  background-color:var(--ld6-panel,#291e30)!important;
+  border-color:var(--ld6-edge,#a78aa4)!important;
+}
+html[data-ld-theme=dark] body #main-content nav.pagination[aria-label="Category pages"] > span {
+  color:var(--ld6-muted,#e1cfe2)!important;
+}

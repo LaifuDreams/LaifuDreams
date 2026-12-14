@@ -1,0 +1,207 @@
+{# LaifuDreams product catalog cleanup #}
+{% set laifu_breed_search_titles = {'dachshund-dreams-wallpaper-pack': 'Cute Dachshund Wallpaper Pack | LaifuDreams', 'golden-retriever-dreams-wallpaper-pack': 'Golden Retriever Wallpaper Pack | LaifuDreams', 'golden-retriever-puppy-dreams': 'Golden Retriever Puppy Wallpaper Pack | LaifuDreams'} %}
+{% set meta_title = laifu_breed_search_titles.get(p['slug'], meta_title) %}
+{% extends 'base.html' %}{% from '_product_cards.html' import product_cards %}{% block body %}
+{% if admin_preview is defined and admin_preview %}<div class="admin-preview-banner"><div><strong>Admin preview</strong><span>This is how the listing will look. Draft previews are not public or indexed.</span></div><a class="button" href="{{url_for('admin_product_edit',product_id=p['id'])}}">Back to edit</a></div>{% endif %}
+<!-- LaifuDreams S2 product + breadcrumb structured data -->
+<script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'Product', 'sku': 'LD-%06d' | format(p['id']|int),'name':p['title'],'description':p['description'],'url':canonical_url,'image':meta_image if meta_image is defined and meta_image else None,'category':p['category_name'] if p['category_name'] else None,'brand':{'@type':'Brand','name':'LaifuDreams'},'offers':{'@type':'Offer','url':canonical_url,'priceCurrency':'USD','price':'%.2f'|format(p['price_cents']/100),'availability':'https://schema.org/InStock','itemCondition':'https://schema.org/NewCondition','seller':{'@id':public_url('/#organization')}} if payhip_outbound_url else None}|tojson }}</script>
+<script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':([{'@type':'ListItem','position':1,'name':'Home','item':public_url('/')},{'@type':'ListItem','position':2,'name':'Shop','item':public_url('/shop')}] + ([{'@type':'ListItem','position':3,'name':p['category_name'],'item':public_url('/category/' ~ p['category_slug'])}] if p['category_name'] and p['category_visible'] else []) + [{'@type':'ListItem','position':4 if p['category_name'] and p['category_visible'] else 3,'name':p['title'],'item':canonical_url}])}|tojson }}</script>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{url_for('home')}}">Home</a></li><li><a href="{{url_for('shop')}}">Shop</a></li>{% if p['category_name'] and p['category_visible'] %}<li><a href="{{url_for('category',slug=p['category_slug'])}}">{{p['category_name']}}</a></li>{% endif %}<li aria-current="page">{{p['title']}}</li></ol></nav>
+<!-- LD-STOREFRONT-PRESENTATION-20261211 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-storefront-presentation-20261211.css') }}">
+<!-- LD-SHOPPING-PRESENTATION-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-shopping-presentation-v1.css') }}">
+<article class="product-detail ld-product-shopping">
+  <div class="product-summary">
+    {% if p['category_name'] %}{% if p['category_visible'] %}<a class="eyebrow" href="{{url_for('category',slug=p['category_slug'])}}">{{p['category_name']}}</a>{% else %}<span class="eyebrow">{{p['category_name']}}</span>{% endif %}{% endif %}
+    <h1>{{p['title']}}</h1>
+    {% if catalog_full_device_set %}
+    <p class="muted-note" id="catalog-device-compatibility">Illustrated wallpapers for iPhone, Android, tablet, and 4K desktop.</p>
+    {% endif %}
+
+    <div class="detail-price">{{p['price_cents']|money}}</div>{% if request.path.rstrip('/') in (
+    '/product/german-shepherd-dreams-wallpaper-pack',
+    '/product/pigeon-dreams-wallpaper-pack') %}<p class="ld-pack-quick"><strong>Five files in one download</strong> · Phone, tablet, 4K desktop and a seamless square. <a href="#included-files-title">Check the sizes</a>.</p>{% elif request.path.rstrip('/') ==
+    '/product/dog-dreams-ultimate-wallpaper-bundle-volume-2' %}<p class="ld-pack-quick"><strong>Ten breed designs in one download</strong> · <a href="#bundle-members-title">See all ten and your savings</a>.</p>{% endif %}
+{# LD-STOREFRONT-V1 #}{% if p['slug'] in ['basset-hound-dreams-wallpaper-pack', 'beagle-dreams-wallpaper-pack', 'cane-corso-dreams-wallpaper-pack', 'cavalier-dreams-wallpaper-pack', 'chihuahua-dreams-wallpaper-pack', 'corgi-dreams-wallpaper-pack', 'dachshund-dreams-wallpaper-pack', 'dog-dreams-ultimate-wallpaper-bundle-volume-1', 'dog-dreams-ultimate-wallpaper-bundle-volume-2', 'english-mastiff-dreams-wallpaper-pack', 'frenchie-dreams-wallpaper-pack', 'german-shepherd-dreams-wallpaper-pack', 'golden-retriever-dreams-wallpaper-pack', 'labrador-dreams-wallpaper-pack', 'pigeon-dreams-wallpaper-pack', 'pitbull-dreams-wallpaper-pack', 'pomeranian-dreams-wallpaper-pack', 'poodle-dreams-wallpaper-pack', 'ragdoll-dreams-fluffy-edition', 'shiba-inu-dreams-wallpaper-pack', 'shih-tzu-dreams-wallpaper-pack', 'siberian-husky-dreams-wallpaper-pack', 'single-poodle-wallpaper-pack'] %}<p class="ld-storefront-disclosure">AI-assisted artwork{% if p['slug'] in ['ragdoll-dreams-fluffy-edition', 'cavalier-dreams-wallpaper-pack'] %}, personally reviewed{% endif %}.</p>{% endif %}
+    {% if payhip_outbound_url %}<a class="button primary buy-button" href="{{payhip_direct_checkout|default(payhip_outbound_url)}}" target="_blank" rel="noopener">Buy Now — {{p['price_cents']|money}}</a><div class="purchase-trust" aria-label="Purchase information"><span><strong>Instant digital download</strong>No physical item ships</span><span><strong>3-day guarantee</strong><a href="{{url_for('terms')}}#refunds">View refund policy</a></span><span><strong>Personal use</strong><a href="{{url_for('license_page')}}">View license</a></span></div><p class="checkout-note">Secure checkout and instant file delivery are handled by Payhip.</p>{% else %}<button class="button primary buy-button" disabled>Coming soon</button><p class="checkout-note">This product is being prepared for release.</p>{% endif %}
+  </div>
+  <div class="product-preview">{% if p['preview_filename'] %}{% set preview = responsive_preview(p['preview_filename']) %}<img src="{{preview['src']}}"{% if preview['srcset'] %} srcset="{{preview['srcset']}}" sizes="(max-width:850px) calc(100vw - 48px), 520px"{% endif %} alt="{{product_preview_alts.get(p['slug'], p['title'])}}" width="{{preview['width']}}" height="{{preview['height']}}" loading="eager" fetchpriority="high" decoding="async">{% else %}<div class="image-placeholder">Preview coming soon</div>{% endif %}<div class="preview-note">Artwork preview · {% if includes %}see What's included below for the exact files{% else %}see this listing for the exact download contents{% endif %}</div>
+    {% set pack_preview = wallpaper_pack_preview(p) %}
+    {% if pack_preview %}
+    {% set is_corgi_pack = p['slug'] == 'corgi-dreams-wallpaper-pack' %}
+    <details class="content-card"{% if is_corgi_pack %} id="corgi-pack-preview"{% endif %} open>
+      <summary>{% if is_corgi_pack %}Preview Corgi Dreams on a phone and other screens{% else %}See the artwork on your devices{% endif %}</summary>
+      {% if is_corgi_pack %}
+      <p class="muted-note">The phone preview shows the turquoise Corgi pattern. The ZIP includes two phone JPG sizes. <a href="#included-files-title">Check the listed dimensions</a> before choosing a file.</p>
+      {% endif %}
+      <form class="pack-preview-form" method="get" action="{{ pack_preview['original'] }}">
+        <button class="button" type="submit" aria-label="Open the full-size wallpaper pack preview">Enlarge preview</button>
+      </form>
+      <img src="{{ pack_preview['src'] }}"{% if pack_preview['srcset'] %} srcset="{{ pack_preview['srcset'] }}" sizes="(max-width:850px) calc(100vw - 48px), 520px"{% endif %} alt="{{ p['title'] }} preview showing the desktop, phone, tablet and square artwork" width="{{ pack_preview['width'] }}" height="{{ pack_preview['height'] }}" loading="lazy" decoding="async">
+    </details>
+    {% endif %}
+  </div>
+  <div class="product-body">
+{% if request.path.rstrip('/') == '/product/dog-dreams-ultimate-wallpaper-bundle-volume-2' %}
+
+  <link rel="stylesheet" href="/static/css/laifu-dog-dreams-promo-v1.4a601e7b95e5.min.css">
+  <section class="ld-dog-dreams-promo" id="ld-dog-dreams-promo" aria-labelledby="ld-dog-dreams-promo-title">
+    <div class="ld-dog-dreams-promo__copy">
+      <h2 id="ld-dog-dreams-promo-title"><span aria-hidden="true">🐾</span> See Your Dog Dreams Come to Life!</h2>
+      <p>Watch our dreamy dog wallpapers come to life and discover adorable designs for your favorite screens.</p>
+    </div>
+    <div class="ld-dog-dreams-promo__player">
+      <iframe src="https://www.youtube-nocookie.com/embed/u8SbsxxVBKM?controls=1&amp;playsinline=1" loading="lazy"
+        title="The Cutest Dog Wallpapers You Need Right Now | LaifuDreams"
+        width="640" height="360" referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    </div>
+    <a class="ld-dog-dreams-promo__watch" href="https://www.youtube.com/watch?v=u8SbsxxVBKM">Watch on YouTube <span aria-hidden="true">↗</span></a>
+  </section>
+{% endif %}
+
+    {# Explicit current dog products: unrelated/future collections do not inherit the dog-only offer. #}
+    {% set custom_pet_dog_slugs = ['dachshund-dreams-wallpaper-pack', 'beagle-dreams-wallpaper-pack', 'frenchie-dreams-wallpaper-pack', 'cane-corso-dreams-wallpaper-pack', 'chihuahua-dreams-wallpaper-pack', 'golden-retriever-dreams-wallpaper-pack', 'german-shepherd-dreams-wallpaper-pack', 'english-mastiff-dreams-wallpaper-pack', 'siberian-husky-dreams-wallpaper-pack', 'corgi-dreams-wallpaper-pack', 'basset-hound-dreams-wallpaper-pack', 'pitbull-dreams-wallpaper-pack', 'dog-dreams-ultimate-wallpaper-bundle-volume-1', 'shih-tzu-dreams-wallpaper-pack', 'pomeranian-dreams-wallpaper-pack', 'labrador-dreams-wallpaper-pack', 'poodle-dreams-wallpaper-pack', 'single-poodle-wallpaper-pack'] %}
+    {% if p['slug'] in custom_pet_dog_slugs %}
+    <section class="content-card pet-cross-sell" aria-labelledby="pet-cross-sell-title">
+      <span class="eyebrow">MAKE IT PERSONAL</span>
+      <h2 id="pet-cross-sell-title">{% if p['slug'] == 'dog-dreams-ultimate-wallpaper-bundle-volume-1' %}Love these dogs? Make it your dog.{% else %}Love this breed? Make it your dog.{% endif %}</h2>
+      <p>Turn a photo of your own dog into a wallpaper sized for your phone with Pocket Star. You’ll see a preview before delivery. Explore the other packages if you want matching files for more screens.</p>
+      <a class="button" href="{{ url_for('your_pet_dreams') }}#pocket-star">See Pocket Star →</a>
+      <p class="muted-note">A separate made-to-order purchase. See the custom page for availability, pricing and photo privacy details.</p>
+    </section>
+    {% endif %}
+    {# Disclosure is a separate, explicit provenance decision; future non-AI art is not assumed AI-assisted. #}
+    {% set ai_assisted_product_slugs = ['dachshund-dreams-wallpaper-pack', 'beagle-dreams-wallpaper-pack', 'frenchie-dreams-wallpaper-pack', 'cane-corso-dreams-wallpaper-pack', 'chihuahua-dreams-wallpaper-pack', 'golden-retriever-dreams-wallpaper-pack', 'german-shepherd-dreams-wallpaper-pack', 'english-mastiff-dreams-wallpaper-pack', 'siberian-husky-dreams-wallpaper-pack', 'corgi-dreams-wallpaper-pack', 'basset-hound-dreams-wallpaper-pack', 'pitbull-dreams-wallpaper-pack', 'dog-dreams-ultimate-wallpaper-bundle-volume-1', 'shih-tzu-dreams-wallpaper-pack', 'pomeranian-dreams-wallpaper-pack', 'labrador-dreams-wallpaper-pack', 'poodle-dreams-wallpaper-pack', 'single-poodle-wallpaper-pack', 'pigeon-dreams-wallpaper-pack', 'shiba-inu-dreams-wallpaper-pack'] %}
+    {% if p['slug'] in ai_assisted_product_slugs %}
+    <p class="muted-note artwork-disclosure">AI-assisted artwork by LaifuDreams.</p>
+    {% endif %}
+
+    {% set pack_videos = {
+      'basset-hound-dreams-wallpaper-pack': 'video-hpml_OBcL-Q',
+      'siberian-husky-dreams-wallpaper-pack': 'siberian-husky-dreams-wallpaper-pack-ageh0',
+      'dachshund-dreams-wallpaper-pack': 'october-1-2026-utmpy',
+      'labrador-dreams-wallpaper-pack': 'labrador-dreams-cute-black-lab-wallpapers-wihy8',
+      'ragdoll-dreams-fluffy-edition': 'ragdoll-dreams-fluffy-edition-wallaper-pack-ragdollparcore-cat-pe-vlo3a',
+    } %}
+    {% set pack_video = pack_videos.get(p['slug']) %}
+    {% if pack_video %}
+    <p><a href="{{ url_for('video_hub.detail', slug=pack_video) }}">Watch the {{ p['title'] }} preview →</a></p>
+    {% endif %}
+
+    {% if description_blocks %}
+    <section class="product-story" aria-labelledby="product-story-title">
+      <span class="eyebrow">ABOUT THIS PACK</span>
+      <h2 id="product-story-title">A little more about this design</h2>
+      <div class="product-description">
+        {% for block in description_blocks %}
+          {% if block['type'] == 'list' %}<ul>{% for item in block['items'] %}<li>{{item}}</li>{% endfor %}</ul>{% else %}<p>{{block['text']}}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if p['slug'] == 'ragdoll-dreams-fluffy-edition' and cat_wallpaper_packs() %}
+    <p><a href="{{ url_for('cat_wallpapers') }}">Compare cat wallpaper sizes for PC, laptop and phone</a>.</p>
+    {% endif %}
+    <aside class="resource-help" aria-label="Wallpaper help"><h2>Make it feel at home on your screen</h2><p><a href="{{url_for('wallpaper_guide',slug='wallpaper-setup')}}">Set up your wallpaper</a> · <a href="{{url_for('wallpaper_guide',slug='wallpaper-cropping')}}">Fix the crop</a> · <a href="{{url_for('free_wallpapers')}}">Try a free sample</a></p></aside>
+    {% if p['slug'] == 'corgi-dreams-wallpaper-pack' %}
+    <p class="muted-note">See <a href="/blog/corgi-phone-wallpapers">Corgi phone wallpaper ideas</a> for style and lock-screen layout tips.</p>
+    {% elif p['slug'] in ('beagle-dreams-wallpaper-pack', 'dachshund-dreams-wallpaper-pack') %}
+    <p class="muted-note">See <a href="{{ url_for('wallpaper_guide', slug='bernie-and-jean-pierre') }}">{% if p['slug'] == 'beagle-dreams-wallpaper-pack' %}how Bernie’s Beagle mix markings became wallpaper art{% else %}how Jean Pierre’s Dachshund silhouette became wallpaper art{% endif %}</a>.</p>
+    {% endif %}
+    <div class="product-facts" aria-label="Product details">
+      {% if p['formats'] %}<div><span>File formats</span><strong>{{p['formats']}}</strong></div>{% endif %}
+      {% if 'wallpaper' in p['title']|lower %}<div><span>Delivery</span><strong>ZIP download</strong></div>{% else %}<div><span>Delivery</span><strong>Digital download</strong></div>{% endif %}
+    </div>
+
+    {% if includes %}<section class="content-card included-files" aria-labelledby="included-files-title"><div class="content-card-heading"><span class="card-kicker">YOUR DOWNLOAD</span><h2 id="included-files-title">What's included</h2></div>{% if request.path.rstrip('/') in (
+    '/product/german-shepherd-dreams-wallpaper-pack',
+    '/product/pigeon-dreams-wallpaper-pack') %}<ul class="ld-pack-sizes">
+  <li>Phone wallpaper · 1290 × 2796</li>
+  <li>Tall phone wallpaper · 1440 × 3200</li>
+  <li>Tablet wallpaper · 2048 × 2732</li>
+  <li>4K desktop wallpaper · 3840 × 2160</li>
+  <li>Seamless square pattern · 2508 × 2508</li>
+</ul>{% else %}<ul>{% for item in includes %}<li>{{item}}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+
+    {% if 'wallpaper' in p['title']|lower or p['slug'] == 'ragdoll-dreams-fluffy-edition' %}
+    <section class="content-card wallpaper-steps" aria-labelledby="wallpaper-use-title">
+      <div class="content-card-heading"><span class="card-kicker">QUICK START</span><h2 id="wallpaper-use-title">How to use your wallpapers</h2></div>
+      <ol>
+        <li><span class="step-number">1</span><div><strong>Download the ZIP</strong><p>After checkout, save your LaifuDreams download to your device.</p></div></li>
+        <li><span class="step-number">2</span><div><strong>Open the folder</strong><p>On iPhone or iPad, open the ZIP in Files and tap it once to extract the wallpaper folder.</p></div></li>
+        <li><span class="step-number">3</span><div><strong>Save your favorite</strong><p>Open the wallpaper you want, tap Share, then choose Save Image.</p></div></li>
+        <li><span class="step-number">4</span><div><strong>Set your wallpaper</strong><p>Open the image in Photos and choose Share → Use as Wallpaper.</p></div></li>
+      </ol>
+      <a class="text-link" href="{{url_for('wallpaper_guide',slug='wallpaper-setup')}}">View the full device-by-device wallpaper guide →</a>
+    </section>
+    {% endif %}
+
+    <section class="good-to-know" aria-labelledby="good-to-know-title">
+      <div class="content-card-heading"><span class="card-kicker">GOOD TO KNOW</span><h2 id="good-to-know-title">Made simple</h2></div>
+      <ul>
+        <li><strong>Instant digital download</strong><span>No physical item will be shipped.</span></li>
+        <li><strong>High-resolution files</strong><span>Use the size that best matches your screen or project.</span></li>
+        <li><strong>Personal-use license</strong><span>Please don't resell or redistribute the downloaded files.</span></li>
+      </ul>
+      <a class="text-link" href="{{url_for('license_page')}}">Read the personal-use license →</a>
+    </section>
+
+    {% if bundle_connections is defined and bundle_connections['members'] %}
+    <section class="bundle-connections" aria-labelledby="bundle-members-title">
+      <span class="eyebrow">BUNDLE CONTENTS</span><h2 id="bundle-members-title">Included in this bundle</h2>
+      <p>Explore the {{bundle_connections['member_count']}} {{'pack' if bundle_connections['member_count'] == 1 else 'packs'}} included in {{p['title']}}.</p>
+      <ul class="bundle-member-list">{% for member in bundle_connections['members'] %}<li>{% if member['product'] %}<a href="{{url_for('product',slug=member['product']['slug'])}}">{{member['breed']}}</a>{% else %}<span>{{member['breed']}}</span>{% endif %}</li>{% endfor %}</ul>
+      {% if bundle_connections['savings_cents'] %}<p class="bundle-savings">Save {{bundle_connections['savings_cents']|money}} compared with buying these packs individually at their current listed prices.</p>{% endif %}
+    </section>
+    {% elif bundle_connections is defined and bundle_connections['bundle'] %}
+    <section class="bundle-connections" aria-labelledby="bundle-upgrade-title">
+      <span class="eyebrow">MORE TO EXPLORE</span><h2 id="bundle-upgrade-title">Also included in this bundle</h2>
+      <p>This pack is included in {{bundle_connections['bundle']['title']}}.</p>
+      <a class="button" href="{{url_for('product',slug=bundle_connections['bundle']['slug'])}}">Explore the bundle — {{bundle_connections['bundle']['price_cents']|money}}</a>
+    </section>
+    {% endif %}
+    {% if catalog_lifetime_pack and payhip_outbound_url %}
+    <p class="muted-note" id="catalog-lifetime-pass">Want more designs? The <a href="{{ url_for('lifetime_pass') }}">$99 Lifetime Wallpaper Pass</a> includes this pack and other eligible current and future $3.99 wallpaper packs.</p>
+    {% endif %}
+    
+{% if p['slug'] == 'dachshund-dreams-wallpaper-pack' %}
+<section id="dachshund-phone-wallpaper-guide" class="content-card" aria-labelledby="dachshund-phone-wallpaper-title">
+  <h2 id="dachshund-phone-wallpaper-title">Choose a cute Dachshund wallpaper for your phone</h2>
+  <p>For a lock screen, try a portrait with room above the ears and a simple background behind the clock. For a home screen, a repeating pattern gives you several little Dachshunds to spot between icons. If a portrait crops too tightly, start with the other phone file in the pack and preview both screens before saving.</p>
+  <p>Want to try the style first? <a href="/free-wallpapers">Download a free Jean Pierre sample</a>. His illustrated portrait shows the warm cinnamon tones, long Dachshund silhouette, and blue collar that make him recognizable. <a href="/guides/bernie-and-jean-pierre">See the real dogs and the artwork they inspired</a>.</p>
+  <p>Have a favorite photo of your own Dachshund? <a href="/your-pet-dreams#pocket-star">See Pocket Star for a custom phone wallpaper</a>.</p>
+</section>
+{% elif p['slug'] == 'golden-retriever-dreams-wallpaper-pack' %}
+<p id="golden-puppy-pack-link">Looking for a younger pup? <a href="/product/golden-retriever-puppy-dreams">Preview the Golden Retriever Puppy Wallpaper Pack</a>.</p>
+{% elif p['slug'] == 'golden-retriever-puppy-dreams' %}
+<p id="golden-adult-pack-link">Prefer grown-up Goldens? <a href="/product/golden-retriever-dreams-wallpaper-pack">See the Golden Retriever Dreams Wallpaper Pack</a>.</p>
+<p>Planning a holiday lock screen? Explore <a href="/blog/christmas-golden-retriever-puppy-wallpapers">Christmas Golden Retriever puppy wallpaper ideas</a>.</p>
+{% endif %}
+<section class="share-controls" data-share-controls data-share-url="{{canonical_url}}" data-share-title="{{p['title']}}">
+      <span class="share-label">Share this wallpaper</span>
+      <div class="share-actions">
+        <button type="button" class="share-action" data-share-native>Share…</button>
+        <button type="button" class="share-action" data-share-copy>Copy Link</button>
+        <a class="share-action" data-share-facebook href="https://www.facebook.com/sharer/sharer.php?u={{canonical_url|urlencode}}" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="share-action" data-share-x href="https://x.com/intent/post?url={{canonical_url|urlencode}}&amp;text={{p['title']|urlencode}}" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+      <span class="share-status" data-share-status role="status" aria-live="polite"></span>
+    </section>
+  </div>
+</article>
+<section class="ld-clean-product" aria-labelledby="ld-clean-own-pet">
+  <h2 id="ld-clean-own-pet">Want wallpaper of your own pet?</h2>
+  <p>Turn a favorite photo into a custom wallpaper made for your screen.</p>
+  <a class="button secondary" href="/preview-studio/beta">Try a free watermarked preview</a>
+</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/product-polish-v38.css') }}">{% if payhip_outbound_url %}<div class="ld-sticky-buy" id="ld-sticky-buy" aria-label="Quick purchase"><span class="ld-sticky-title"><strong>{{p['price_cents']|money}}</strong> · Instant download</span><a class="button primary" href="{{payhip_direct_checkout|default(payhip_outbound_url)}}" target="_blank" rel="noopener">Buy Now</a></div><script defer src="{{ url_for('static', filename='ld-sticky-buy-v38.js') }}"></script>{% endif %}
+{% if related %}
+<section class="section-block related-products" aria-labelledby="related-products-title">
+  <div class="section-heading"><div><span class="eyebrow">MORE TO LOVE</span><h2 id="related-products-title">You may also like</h2></div>{% if p['category_name'] and p['category_visible'] %}<a href="{{url_for('category',slug=p['category_slug'])}}">View {{p['category_name']}} →</a>{% else %}<a href="{{url_for('shop')}}">View the shop →</a>{% endif %}</div>
+  {{ product_cards(related) }}
+</section>
+{% endif %}
+{% endblock %}

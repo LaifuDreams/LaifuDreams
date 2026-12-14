@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block body %}
+<script type="application/ld+json">{{ page_schema|tojson }}</script>
+<script type="application/ld+json">{{ breadcrumb_schema|tojson }}</script>
+<article class="vh-wrap ldx-wrap" aria-labelledby="ldx-title">
+<nav class="vh-crumb" aria-label="Breadcrumb"><a href="/videos">← All videos</a><span>Christmas collection</span></nav>
+<header class="ldx-hero">
+  <div class="ldx-flakes" aria-hidden="true">✦　❄　✧　❄　✦</div>
+  <p class="ldx-kicker">A LaifuDreams Christmas</p>
+  <h1 id="ldx-title">Little paws,<br>big Christmas magic.</h1>
+  <p>Four festive pet videos, cozy holiday inspiration and a gift that features the pet they love most.</p>
+  <a class="ldx-button" href="{{ videos[0].watch_url }}">Watch the Christmas special ▶</a>
+</header>
+<section class="ldx-feature" aria-labelledby="ldx-feature-title">
+  <a class="ldx-poster" href="{{ videos[0].watch_url }}"><img src="{{ videos[0].thumbnail }}" alt="A dog sitting beside a decorated Christmas tree and wrapped gifts" width="360" height="640" fetchpriority="high"><span aria-hidden="true">▶</span></a>
+  <div><p class="ldx-kicker">Featured Christmas commercial</p><h2 id="ldx-feature-title">Their favorite pet. Their favorite gift.</h2><p>From the glow of the Christmas tree to a personalized phone screen, this festive short imagines a little everyday reminder of a beloved companion.</p><a class="ldx-button" href="{{ videos[0].watch_url }}">Watch the full video</a>{% include 'christmas_collection/promo.html' %}</div>
+</section>
+<section aria-labelledby="ldx-more"><h2 id="ldx-more">More Christmas magic</h2><p>Each short has its own watch page, with gift ideas and practical tips for creating your own wallpaper.</p><div class="ldx-grid">{% for v in videos[1:] %}<article class="ldx-card"><a href="{{ v.watch_url }}"><img src="{{ v.thumbnail }}" alt="Thumbnail for {{ v.display_title }}" width="480" height="360" loading="lazy" decoding="async"><h3>{{ v.display_title }}</h3></a><p>{{ v.summary }}</p><a class="ldx-link" href="{{ v.watch_url }}">Watch video →</a></article>{% endfor %}</div></section>
+<section class="ldx-info"><h2>Personalized Christmas gifts for pet lovers</h2><p>A phone wallpaper featuring a familiar pet can be a thoughtful digital gift for someone who loves their dog or cat. Start with a favorite photo, choose a custom package and check which phone the recipient uses. A well-lit image with recognizable markings is especially helpful. A winter scene can be fun in December, while a simple background makes the keepsake useful all year.</p><p>Browse <a href="/your-pet-dreams">custom pet wallpapers from your own photo</a> for current options, pricing, preview and delivery details. If you need a present quickly, <a href="/shop">ready-made digital wallpaper packs</a> are another option. These are illustrated breed designs, rather than commissioned portraits of an individual pet.</p><h2>How to choose a pet wallpaper gift</h2><div class="ldx-steps"><div><strong>01 · Pick a photo</strong><p>Find a clear image with the pet’s expression and distinguishing features visible.</p></div><div><strong>02 · Know the screen</strong><p>Check the recipient’s phone model before selecting a package.</p></div><div><strong>03 · Plan delivery</strong><p>Allow time for a custom preview and approval; check the current order page for timing.</p></div></div><p>For help, read our <a href="/guides/pet-photos">pet photo guide</a> or <a href="/blog/turn-your-dogs-photo-into-a-phone-wallpaper">photo-to-wallpaper walkthrough</a>. <a href="/contact">Contact us</a> before ordering if a specific holiday date matters.</p></section>
+</article>{% endblock %}

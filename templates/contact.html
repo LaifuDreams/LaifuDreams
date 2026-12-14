@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block body %}
+<section class="page-head">
+  <span class="eyebrow">CONTACT & REQUESTS</span>
+  <h1>How can we help?</h1>
+  <p>Send a support question or request a wallpaper breed, animal, theme, or style you would love to see from LaifuDreams.</p>
+  <p><a class="button" href="mailto:contact@laifudreams.com">Email contact@laifudreams.com</a></p>
+  <p>We aim to respond within 48 hours.</p>
+  <p><a href="{{url_for('terms')}}#refunds">3-day satisfaction guarantee and refund details</a></p>
+</section>
+
+<section class="section-block">
+  {% include 'partials/contact-form.html' %}
+
+<section id="accessibility-help" aria-labelledby="accessibility-help-title">
+  <h2 id="accessibility-help-title">Accessibility statement</h2>
+  <p>LaifuDreams aims to make its website and digital wallpaper
+  services accessible to as many people as possible. We work to
+  improve readable text, image descriptions, keyboard navigation
+  and mobile usability.</p>
+  <p>We use the WCAG 2.2 AA guidelines as an accessibility goal.
+  We continue to review the website and welcome feedback about
+  barriers you encounter. We do not claim full conformance.</p>
+  <p>If you have trouble browsing a pack, ordering a wallpaper, or using a download,
+  email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>.
+  Tell us which page or file you were using and what you were trying to do.
+  You can include your device or browser if that helps.</p>
+</section>
+</section>
+<section class="section-block" aria-label="What to include in your message"><h2>What to include in your message</h2><p>For a missing purchase, tell us the pack name, approximate purchase date and the email used at checkout. If a ZIP will not open, mention the device and the error you see. For a wallpaper that looks cropped or blurry, include the image dimensions if you know them and whether you are setting the home screen or lock screen.</p><p>For a new breed or theme suggestion, describe the animal, colors or mood you would enjoy. A suggestion is not a paid commission. If you want artwork featuring your own pet, start with <a href="/your-pet-dreams">the custom wallpaper options</a> and review the <a href="/guides/pet-photos">pet photo guide</a> before ordering. You can also consult the <a href="/guides/wallpaper-setup">device setup instructions</a> while waiting for a response.</p></section>
+{% endblock %}

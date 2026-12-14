@@ -1,0 +1,109 @@
+/* LD-DESIGN-STABILITY-V4: shared public shopping components.
+   Scoped to catalog grids, selected CTAs and homepage/shop headings. */
+:is(#main-content,#principal) {
+  --ld4-ink:#302331; --ld4-muted:#625366; --ld4-panel:#fff;
+  --ld4-edge:#e7dce5; --ld4-tint:#f5eff5; --ld4-accent:#8d2b63;
+  --ld4-action:#8d2b63; --ld4-action-hover:#70204e; --ld4-action-ink:#fff;
+  --ld4-radius:18px; --ld4-gap:clamp(12px,2vw,20px);
+  --ld4-shadow:0 5px 18px rgba(55,34,55,.07);
+  --ld4-font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html[data-ld-theme=dark] :is(#main-content,#principal) {
+  --ld4-ink:#fff1fa; --ld4-muted:#e1cfe2; --ld4-panel:#291e30;
+  --ld4-edge:#795d75; --ld4-tint:#38293e; --ld4-accent:#f6bddc;
+  --ld4-action:#f3b6d8; --ld4-action-hover:#ffd1ea; --ld4-action-ink:#321a2c;
+  --ld4-shadow:none;
+}
+/* Do not modify the shared header/footer, slider, or account/checkout forms. */
+:is(#main-content,#principal) .ld-v4-catalog {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--ld4-gap); align-items:stretch; min-width:0;
+}
+#main-content .related-products .ld-v4-catalog {grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(#main-content,#principal) .ld-v4-catalog > :is(.product-card,.card[data-catalog-group]) {
+  box-sizing:border-box; min-width:0; display:flex; flex-direction:column;
+  padding:0; margin:0; overflow:hidden; border:1px solid var(--ld4-edge)!important;
+  border-radius:var(--ld4-radius); background:var(--ld4-panel)!important;
+  color:var(--ld4-ink); box-shadow:var(--ld4-shadow); transform:none;
+  font-family:var(--ld4-font); transition:border-color .15s ease;
+}
+:is(#main-content,#principal) .ld-v4-catalog > [hidden] {display:none!important}
+@media (hover:hover) {
+  :is(#main-content,#principal) .ld-v4-catalog > :is(.product-card,.card[data-catalog-group]):hover {
+    border-color:var(--ld4-accent)!important; transform:none;
+  }
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-image,.es-card-cover) {
+  box-sizing:border-box; position:relative; display:grid; place-items:center;
+  width:100%; height:auto; min-width:0; aspect-ratio:4/5; overflow:hidden;
+  background:var(--ld4-tint)!important; border-radius:0; margin:0; padding:0;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-image,.es-card-cover) img {
+  display:block; width:100%; height:100%; min-width:0; max-width:100%; max-height:100%;
+  object-fit:contain; border-radius:0; margin:0; transform:none!important;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.image-placeholder,.es-cover-placeholder) {
+  background:var(--ld4-tint); color:var(--ld4-muted); text-align:center; padding:.5rem;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-card-body,.card[data-catalog-group] > div) {
+  box-sizing:border-box; display:flex; flex:1; flex-direction:column; align-items:stretch;
+  min-width:0; padding:clamp(12px,2vw,18px); gap:.55rem; background:transparent!important;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-card-body,.card[data-catalog-group] > div) :is(h2,h3) {
+  font:700 clamp(1rem,1.8vw,1.2rem)/1.35 var(--ld4-font); margin:0; letter-spacing:-.015em;
+  overflow-wrap:anywhere; color:var(--ld4-ink)!important;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(h2,h3) a {color:var(--ld4-ink)!important; text-decoration:none}
+:is(#main-content,#principal) .ld-v4-catalog :is(h2,h3) a:hover {text-decoration:underline;text-underline-offset:.16em}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-card-body,.card[data-catalog-group] > div) p {
+  margin:0; font-size:.94rem; line-height:1.5; overflow-wrap:anywhere; color:var(--ld4-muted)!important;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-meta,.card[data-catalog-group] .price) {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .65rem; margin:0;
+}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-meta strong,.card[data-catalog-group] .price) {
+  font-size:1.12rem; line-height:1.35; font-weight:750; color:var(--ld4-accent)!important;
+}
+#principal .ld-v4-catalog .card[data-catalog-group] .price {margin-top:auto;padding-top:.35rem}
+:is(#main-content,#principal) .ld-v4-catalog .ld-storefront-specs {min-width:0; overflow-wrap:anywhere}
+:is(#main-content,#principal) .ld-v4-catalog summary {min-height:44px; padding-block:.65rem;cursor:pointer}
+:is(#main-content,#principal) .ld-v4-catalog a:focus-visible {outline:3px solid var(--ld4-accent)!important;outline-offset:2px}
+:is(#main-content,#principal) .ld-v4-catalog :is(.product-image,.es-card-cover):focus-visible {outline-offset:-4px}
+/* Same hierarchy without changing the approved hero heading or artwork. */
+:is(#main-content,#principal) .ld-home-shared h2,
+#main-content .page-head.shop-head h1,#principal .es-shop-intro h1 {
+  font-family:var(--ld4-font); font-size:clamp(1.7rem,3.4vw,2.65rem);
+  font-weight:750; line-height:1.12; letter-spacing:-.035em; overflow-wrap:break-word;
+}
+#main-content .ld-product-shopping .product-summary h1,#principal .es-product-copy h1 {
+  font-family:var(--ld4-font); font-size:clamp(1.8rem,4vw,3rem); line-height:1.12;
+  font-weight:750; letter-spacing:-.035em; overflow-wrap:break-word;
+}
+/* Only these existing primary actions: free pet preview and pack purchase. */
+#main-content .ldp-actions a.ldp-primary,
+#principal .es-hero-actions a.button[href^="/preview-studio/"],
+#main-content .ld-product-shopping a.buy-button,
+#principal .es-product-purchase a.button {
+  box-sizing:border-box; display:inline-flex; justify-content:center; align-items:center;
+  min-height:46px; max-width:100%; padding:.7rem 1rem; border-radius:999px;
+  border:1px solid var(--ld4-action)!important; background:var(--ld4-action)!important;
+  color:var(--ld4-action-ink)!important; font:700 1rem/1.3 var(--ld4-font);
+  text-align:center; text-decoration:none; white-space:normal; overflow-wrap:anywhere;
+  box-shadow:none; text-shadow:none;
+}
+#main-content .ldp-actions a.ldp-primary:hover,
+#principal .es-hero-actions a.button[href^="/preview-studio/"]:hover,
+#main-content .ld-product-shopping a.buy-button:hover,
+#principal .es-product-purchase a.button:hover {background:var(--ld4-action-hover)!important}
+#main-content .ldp-actions a.ldp-primary:focus-visible,
+#principal .es-hero-actions a.button:focus-visible,
+#main-content .ld-product-shopping a.buy-button:focus-visible,
+#principal .es-product-purchase a.button:focus-visible {outline:3px solid var(--ld4-accent)!important;outline-offset:3px}
+@media(max-width:850px){
+  :is(#main-content,#principal) .ld-v4-catalog,#main-content .related-products .ld-v4-catalog {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  :is(#main-content,#principal) .ld-v4-catalog,#main-content .related-products .ld-v4-catalog {grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){:is(#main-content,#principal) .ld-v4-catalog > * {transition:none}}
+@media(forced-colors:active){:is(#main-content,#principal) .ld-v4-catalog > * {border:1px solid CanvasText!important}}

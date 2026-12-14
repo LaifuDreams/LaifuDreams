@@ -1,0 +1,35 @@
+<section class="split es-gift" aria-labelledby="es-gift-title">
+  <div>
+    <h1 id="es-gift-title">Regala un fondo con su mascota</h1>
+    <p class="lead">Convierte una foto especial en una ilustración para su pantalla de bloqueo. Desde 19,99 USD.</p>
+    <p><a class="button" href="/es/retratos-personalizados-de-mascotas#paquetes">Elegir un paquete</a></p>
+    <p class="note">Entrega digital. Tú apruebas el diseño antes de recibir el fondo terminado.</p>
+  </div>
+  <figure>
+    <img src="/static/brand/bernie-holiday-gift-v1-400.webp"
+         srcset="/static/brand/bernie-holiday-gift-v1-400.webp 400w, /static/brand/bernie-holiday-gift-v1-800.webp 800w"
+         sizes="(max-width: 48rem) calc(100vw - 3rem), 368px"
+         width="400" height="600" fetchpriority="high" decoding="async"
+         alt="La foto original de Bernie junto a su fondo de pantalla azul en una caja de regalo.">
+    <figcaption>La foto original de Bernie y su fondo terminado</figcaption>
+  </figure>
+</section>
+<section class="home-section card padded" aria-labelledby="es-gift-steps">
+  <h2 id="es-gift-steps">Cómo encargar el regalo</h2>
+  <ol>
+    <li><strong>Elige un paquete.</strong> Pocket Star (19,99 USD) incluye un fondo para teléfono. Solo Star (29,99 USD) adapta un retrato a cinco formatos, y Whole Mood (44,99 USD) reúne varias poses de una mascota.</li>
+    <li><strong>Haz el pedido y envía de una a tres fotos.</strong> Usa fotos de la mascota sin personas. Si prefieres que quien reciba el regalo elija las fotos, escríbenos antes de hacer el pedido.</li>
+    <li><strong>Revisa la vista previa.</strong> La recibirás entre tres y cinco días hábiles después de que confirmemos el pago y las fotos. Se incluye una ronda de ajustes menores.</li>
+    <li><strong>Recibe los archivos.</strong> Te enviaremos el fondo terminado en privado en un plazo de dos días hábiles tras tu aprobación.</li>
+  </ol>
+</section>
+<section class="home-section card padded" aria-labelledby="es-gift-date">
+  <h2 id="es-gift-date">¿Tienes una fecha especial?</h2>
+  <p>Haz el pedido con tiempo para revisar el diseño antes de la fecha del regalo.</p>
+  {% if gift_card_available %}
+  <p><a class="button" href="{{ url_for('static', filename='downloads/laifudreams-gift-card.pdf') }}" download>Descargar tarjeta imprimible (PDF en inglés)</a></p>
+  <p class="note">Puedes entregar la tarjeta el día del regalo y enviar el fondo cuando esté listo.</p>
+  {% endif %}
+  <p>Si necesitas un regalo hoy, <a href="/es/tienda">explora los paquetes disponibles para descargar</a> desde 3,99 USD.</p>
+  <p><a href="/es/contacto">Consúltanos antes de hacer el pedido</a> si tienes alguna pregunta.</p>
+</section>

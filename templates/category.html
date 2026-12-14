@@ -1,0 +1,51 @@
+{% set catalog_title = 'Animal & Pet Wallpaper Packs' if category['slug'] == 'animals' else ('Wallpaper Bundles' if category['slug'] == 'bundles' else category['name']) %}
+{% set catalog_description = 'Explore dog and animal wallpaper packs for phones, tablets and desktops. Find your favorite breed and discover animal art from LaifuDreams.' if category['slug'] == 'animals' else ('Browse LaifuDreams wallpaper bundles and compare the included packs. Explore coordinated digital artwork for phones, tablets and desktops.' if category['slug'] == 'bundles' else (category['description'] or ('Explore ' ~ category['name'] ~ ' digital downloads from LaifuDreams.'))) %}
+{% set meta_title = catalog_title ~ (' | Page ' ~ page if page > 1 else '') ~ ' | LaifuDreams' %}
+{% set meta_description = ('Browse page ' ~ page ~ ' of ' ~ catalog_title ~ ' and compare the designs and included screen sizes.' if page > 1 else catalog_description) %}
+{% extends 'base.html' %}{% from '_product_cards.html' import product_cards %}{% block body %}
+<!-- LaifuDreams category ItemList structured data -->
+{% if products %}
+{% set ns = namespace(items=[]) %}
+{% for p in products %}
+{% set ns.items = ns.items + [{
+    '@type': 'ListItem',
+    'position': ((page - 1) * 12) + loop.index,
+    'name': p['title'],
+    'url': public_url('/product/' ~ p['slug'])
+}] %}
+{% endfor %}
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'name': catalog_title,
+    'itemListElement': ns.items
+}|tojson }}</script>
+{% endif %}
+<!-- LaifuDreams S2 category breadcrumb structured data -->
+<script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':public_url('/')},{'@type':'ListItem','position':2,'name':'Shop','item':public_url('/shop')},{'@type':'ListItem','position':3,'name':category['name'],'item':canonical_url}]}|tojson }}</script>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{url_for('home')}}">Home</a></li><li><a href="{{url_for('shop')}}">Shop</a></li><li aria-current="page">{{category['name']}}</li></ol></nav>
+<section class="page-head"><span class="eyebrow">CATEGORY</span><h1>{{category['name']}}</h1><p>{{category['description']}}</p></section>
+{{ product_cards(products) }}
+{% if page == 1 and products and category['slug'] in ('animals', 'bundles') %}
+<section class="page-head" aria-labelledby="category-choosing-title">
+  {% if category['slug'] == 'animals' %}
+  <h2 id="category-choosing-title">Choose an animal wallpaper that fits your screen</h2>
+  <p>Start with an animal or breed you love, then check how the design looks in the device previews. On a phone, look for a face that sits below the clock. On a desktop, a repeating pattern gives you room to place icons between the animals.</p>
+  <p>Check the file list on each pack. The <a href="/blog/phone-tablet-desktop-wallpaper-sizes">wallpaper size guide</a> explains which file to start with. For a design made from your own pet’s photo, see <a href="{{ url_for('your_pet_dreams') }}">Your Pet Dreams</a>.</p>
+  {% else %}
+  <h2 id="category-choosing-title">Compare the designs in each wallpaper bundle</h2>
+  <p>Open a bundle to see the included packs and device sizes. Compare the breed list with the wallpapers you already have, and choose the collection with designs you’ll want to switch between.</p>
+  <p>Want to try a design on your phone first? <a href="{{ url_for('free_wallpapers') }}">Download a free sample</a> to see how it sits behind your clock and icons.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% if category['slug'] == 'animals' %}
+<section class="section-block" aria-label="Explore the animal collection">
+{% if page == 1 %}<h2>Find a design for your favorite animal</h2><p>Compare illustrated portraits and repeating patterns by looking at the product previews. A portrait can make a pet the focus of a lock screen, while a pattern can leave more room for app icons. Check the included file dimensions rather than saving the cover image. If you use several devices, look for a pack that includes the orientations you need.</p>
+{% elif page == 2 %}<h2>Compare more animal wallpaper styles</h2><p>This page continues the animal collection. Open individual packs to compare the artwork, backgrounds and file lists. For a busy home screen, consider a design with enough open space to keep app labels readable. For a lock screen, preview the position of the animal relative to the clock. If you are unsure about the fit, try a free sample before purchasing.</p>
+{% else %}<h2>Explore the rest of the animal collection</h2><p>Continue browsing the available packs or use the breed directory to find a particular dog without paging through the entire catalog. If you cannot find your favorite animal, send a theme suggestion through Contact. For artwork based on your own pet rather than a ready-made design, explore the custom wallpaper options.</p>{% endif %}
+<p><a href="/dog-wallpapers/breeds">Browse by breed</a> · <a href="/free-wallpapers">Try free samples</a> · <a href="/guides/wallpaper-cropping">Wallpaper cropping help</a> · <a href="/contact">Request a theme</a></p></section>
+{% elif category['slug'] == 'bundles' %}<section class="section-block"><h2>Before choosing a bundle</h2><p>Compare the included breed packs rather than choosing by the cover alone. If you already own some individual packs, check for overlap. A bundle is useful when you want a coordinated selection to rotate across devices. Open the product listing for the exact contents and available dimensions; the cover is a preview, not the downloadable file.</p><p>After downloading, extract the archive and choose the image that matches your device orientation. Keep the original files so you can switch designs later. See the <a href="/guides/wallpaper-setup">setup guide</a> for phone, tablet and desktop instructions. If you prefer one breed, <a href="/dog-wallpapers/breeds">browse individual packs</a> instead. For a design featuring your own animal, see <a href="/your-pet-dreams">custom pet wallpapers</a>.</p></section>{% endif %}
+{% if pages > 1 %}<nav class="pagination" aria-label="Category pages">{% if page > 1 %}<a rel="prev" href="{{url_for('category', slug=category['slug'], page=page-1 if page > 2 else None)}}">← Previous</a>{% endif %}<span>Page {{page}} of {{pages}}</span>{% for number in range(1, pages + 1) %}{% if number != page %}<a href="{{ url_for('category', slug=category['slug'], page=number if number > 1 else None) }}" aria-label="Page {{number}}">{{number}}</a>{% endif %}{% endfor %}{% if page < pages %}<a rel="next" href="{{url_for('category', slug=category['slug'], page=page+1)}}">Next →</a>{% endif %}</nav>{% endif %}
+{% if products and category['slug'] == 'animals' %}{% include '_audit_animal_notes.html' %}{% endif %}
+{% endblock %}

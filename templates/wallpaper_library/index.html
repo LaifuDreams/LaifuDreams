@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="prose">
+  <h1>{{ ld_t('My Wallpapers') }}</h1>
+  {% if account.display_name %}<p>{{ ld_t('Welcome, ') }}{{ account.display_name }}.</p>{% endif %}
+  <p>{{ account.email }}</p>
+  {% if has_pass %}<p><strong>{{ ld_t('Lifetime Pass active.') }}</strong> {{ ld_t('New eligible releases appear here as they’re published.') }}</p>{% endif %}
+  <h2>{{ ld_t('Wallpaper packs') }}</h2>
+  {% if packs %}
+  <ul class="wallpaper-grid">
+    {% for pack in packs %}
+      <li class="wallpaper-card">
+        {% if pack.id %}
+          <a class="wallpaper-card-content" href="{{ url_for('wallpaper_library.download', file_id=pack.id) }}"
+             aria-label="{{ ld_t('Download ') }}{{ pack.title }} ZIP">
+        {% else %}
+          <div class="wallpaper-card-content">
+        {% endif %}
+          {% if pack.preview_filename %}
+            {% set cover = responsive_preview(pack.preview_filename) %}
+            <img class="wallpaper-card-cover" src="{{ cover.src }}"{% if cover.srcset %}
+                 srcset="{{ cover.srcset }}" sizes="(max-width: 640px) calc((100vw - 88px) / 2), 228px"{% endif %}
+                 alt="" width="{{ cover.width }}" height="{{ cover.height }}" loading="lazy" decoding="async">
+          {% endif %}
+          <div class="wallpaper-card-caption">
+            <h3>{{ pack.title }}</h3>
+            {% if pack.id %}
+              <span class="wallpaper-card-download">{{ ld_t('Download ZIP') }}</span>
+            {% else %}
+              <p>{{ ld_t('Library download pending. Check your Payhip receipt for the download.') }}</p>
+            {% endif %}
+          </div>
+        {% if pack.id %}</a>{% else %}</div>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>{{ ld_t('There are no ready-made packs in your library yet.') }}</p>{% endif %}
+  {% if custom %}
+    <h2>{{ ld_t('Custom pet orders') }}</h2>
+    {% for (order, title), files in custom.items() %}
+      <h3>{{ title }}</h3>
+      <p>{{ ld_t('Order ') }}{{ order }}</p>
+      {% if files %}
+        <ul>
+          {% for file in files %}<li><a href="{{ url_for('wallpaper_library.download', file_id=file.id) }}">{{ ld_t('Download ') }}{{ file.filename }}</a></li>{% endfor %}
+        </ul>
+      {% else %}<p>{{ ld_t('We’ll add your finished wallpapers here when they’re ready.') }}</p>{% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if pending %}
+    <h2>{{ ld_t('Other purchases') }}</h2>
+    <ul>{% for order in pending %}<li>{{ order.product_name }}</li>{% endfor %}</ul>
+    <p>{{ ld_t('Check your Payhip receipt for delivery or order instructions.') }}</p>
+  {% endif %}
+  <h2>{{ ld_t('Profile') }}</h2>
+  <form class="product-form" action="{{ url_for('wallpaper_library.profile') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="display_name">{{ ld_t('Display name') }}</label>
+    <input id="display_name" name="display_name" maxlength="40" value="{{ account.display_name }}">
+    <button class="button secondary" type="submit">{{ ld_t('Save name') }}</button>
+  </form>
+  <form class="product-form" action="{{ url_for('wallpaper_library.sign_out') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="button secondary" type="submit">{{ ld_t('Sign out') }}</button>
+  </form>
+</section>
+{% endblock %}

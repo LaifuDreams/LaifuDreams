@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="dog-cinema" aria-labelledby="dog-videos-title">
+  <header class="dog-cinema-heading">
+    <span class="eyebrow">THE LAIFUDREAMS WATCH ROOM</span>
+    <h1 id="dog-videos-title">Little paws.<br><em>Big personalities.</em></h1>
+    <p>Watch the dog videos—from wallpaper reveals to wonderfully ridiculous adventures. Settle in for a little LaifuDreams.</p>
+  </header>
+  <div class="dog-cinema-layout">
+    <div class="dog-player-card" id="dog-player-card">
+      <div class="dog-player" id="dog-player" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLDAHxF6XexJw&amp;playsinline=1&amp;rel=0&amp;autoplay=0">
+        <div class="dog-player-placeholder" id="dog-player-placeholder">
+          <span class="dog-play-symbol" aria-hidden="true">▶</span>
+          <h2>Watch the Dog Videos</h2>
+          <p>Our YouTube playlist, right here.</p>
+          <button class="button primary" type="button" id="dog-load-player" hidden>Load YouTube player</button>
+          <p class="dog-player-disclosure">Loading connects to YouTube, which may process device information and use storage under its own privacy policy.</p>
+          <noscript><p><a class="button" href="https://www.youtube.com/playlist?list=PLDAHxF6XexJw" target="_blank" rel="noopener">Watch the playlist on YouTube ↗</a></p></noscript>
+        </div>
+      </div>
+      <div class="dog-player-toolbar">
+        <button class="button" type="button" id="dog-wide-player" aria-pressed="false" hidden>Wide player</button>
+        <a href="https://www.youtube.com/playlist?list=PLDAHxF6XexJw" target="_blank" rel="noopener">Open playlist on YouTube ↗</a>
+      </div>
+      <p class="dog-player-help" id="dog-player-help" role="status">Choose a video using the playlist controls. If playback is unavailable, open the playlist on YouTube.</p>
+      <p><a href="{{ url_for('video_hub.index') }}">Browse individual videos and wallpaper reveals →</a></p>
+    </div>
+    <aside class="dog-cinema-aside" aria-label="More LaifuDreams">
+      <div class="dog-cinema-note">
+        <span class="eyebrow">PAWS TO PIXELS</span>
+        <h2>Same dogs.<br>A whole new screen.</h2>
+        <p>Bernie and Jean Pierre are the real dogs behind LaifuDreams. Their personalities inspire our art—and a few very silly videos.</p>
+        <p><a href="{{url_for('wallpaper_guide',slug='bernie-and-jean-pierre')}}">See the real dogs and their artwork →</a></p>
+        <p class="dog-cinema-small">Our videos include AI-generated scenes and AI-assisted artwork.</p>
+      </div>
+      <div class="dog-cinema-offer">
+        <h2>Your pet could be the wallpaper.</h2>
+        <p>Turn your favorite pet photos into custom illustrated wallpaper. Explore the options, previews and ordering steps.</p>
+        <a class="button primary" href="{{url_for('your_pet_dreams')}}">Create Your Pet Wallpaper →</a>
+        <a class="dog-secondary-link" href="{{url_for('free_wallpapers')}}">Try Bernie &amp; Jean Pierre wallpapers free →</a>
+      </div>
+      <a class="button dog-channel-link" href="https://www.youtube.com/@laifudreams" target="_blank" rel="noopener">Visit LaifuDreams on YouTube ↗</a>
+    </aside>
+  </div>
+</section>
+<section class="section-block" aria-label="Find a design after watching"><h2>Find a design after watching</h2><p>Our watch room brings together short pet adventures and illustrated wallpaper reveals. The videos are entertainment and previews, not downloadable wallpaper files. If a character catches your eye, browse the <a href="/dog-wallpapers/breeds">breed directory</a> to find available artwork. Product pages show the designs and included device sizes, so you can check whether a pack suits your phone, tablet or desktop before buying.</p><p>Prefer to explore one clip at a time? The <a href="/videos">video library</a> provides individual watch pages. If you want to test the artwork on your own device, start with a free sample and follow the <a href="/guides/wallpaper-setup">wallpaper setup guide</a>. For a personal design, the <a href="/guides/pet-photos">photo guide</a> explains how to choose a clear reference picture of your pet.</p></section>
+
+{# LAIFUDREAMS-ITEMLIST-V1 #}
+{% if featured_dog_videos %}
+{% set dog_list = namespace(items=[]) %}
+{% for video in featured_dog_videos %}
+  {% set dog_list.items = dog_list.items + [{
+    '@type': 'ListItem',
+    'position': loop.index,
+    'name': video.display_title,
+    'url': public_url(video.watch_url)
+  }] %}
+{% endfor %}
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': canonical_url,
+  'url': canonical_url,
+  'name': 'Watch the Dog Videos',
+  'mainEntity': {
+    '@type': 'ItemList',
+    '@id': canonical_url ~ '#featured-videos',
+    'name': 'Featured dog videos',
+    'numberOfItems': dog_list.items|length,
+    'itemListElement': dog_list.items
+  }
+}|tojson }}</script>
+<section class="section-block" aria-labelledby="featured-dog-videos">
+  <h2 id="featured-dog-videos">More dog videos to enjoy</h2>
+  <p>Explore individual dog adventures, wallpaper reveals and playful transformations.</p>
+  <ul>
+    {% for video in featured_dog_videos %}
+    <li><a href="{{ video.watch_url }}">{{ video.display_title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ url_for('video_hub.index') }}">Explore the full video library →</a></p>
+</section>
+{% endif %}
+
+{% endblock %}

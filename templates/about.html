@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% set meta_title = 'Meet Jordan, Bernie & Jean Pierre | About LaifuDreams' %}
+{% set meta_description = 'Meet Jordan and the dogs behind LaifuDreams, an independent pet-art business in Titusville, Florida. Explore our story and honest AI-assisted process.' %}
+{% from '_founder_photos.html' import founder_photo %}
+{% block body %}
+<article class="ld-about">
+  <header class="ld-about-header">
+    <span class="eyebrow">MEET JORDAN · FOUNDER OF LAIFUDREAMS</span>
+    <h1>Two dogs, one human, and a love of creating.</h1>
+    <p class="ld-about-lead">Hi, I’m Jordan Kinsley. I run LaifuDreams, a small creative studio in Titusville, Florida, inspired by my dogs Bernie and Jean Pierre. I make ready-made wallpaper packs and turn customers’ pet photos into custom artwork for phones, tablets, and desktops. I use AI to help create the artwork and review each custom preview myself.</p>
+    <p>The “Laifu” in LaifuDreams is a play on “life.” LaifuDreams pet wallpapers bring a little of the joy our pets give us to the screens we use every day.</p>
+  </header>
+  <section class="ld-about-story" aria-labelledby="ld-about-start">
+    <h2 id="ld-about-start">A little happiness, one wallpaper at a time.</h2>
+    <p>I’ve always wanted to build something of my own—a place to turn creative ideas into things people can enjoy. LaifuDreams grew from that dream, a love for animals, and the simple hope of making somebody smile.</p>
+    <p>Bernie and Jean Pierre are at the heart of it. Their expressions and everyday antics inspired me to create artwork that celebrates the pets who make ordinary days better. A wallpaper is a small thing, but it can bring a familiar face and a little joy to a screen you use every day.</p>
+    <p><a href="/blog/why-i-created-laifudreams">Read the longer story of why I created LaifuDreams</a>, including the family inspiration and hopes behind the business.</p>
+  </section>
+  <section class="ld-about-dogs" aria-labelledby="ld-about-dogs-title">
+    <span class="eyebrow">THE DOGS BEHIND THE DREAMS</span>
+    <h2 id="ld-about-dogs-title">Meet Jean Pierre and Bernie.</h2>
+    <div class="ld-about-dog-grid">
+      <div class="ld-about-dog">
+        {{ founder_photo('jean-pierre', 'Jordan & Jean Pierre', 'Jordan smiling beside Jean Pierre, a brown dachshund with a graying muzzle, inside a vehicle.', '(max-width: 700px) calc(100vw - 80px), 450px') }}
+        <h3>Jean Pierre</h3>
+        <p>My little tan dachshund, with floppy ears, short legs and a graying muzzle. He’s one of the real dogs who inspired LaifuDreams and appears in our wallpaper examples.</p>
+      </div>
+      <div class="ld-about-dog">
+        {{ founder_photo('bernie', 'Jordan & Bernie', 'Jordan wearing sunglasses beside Bernie, a black, tan and white Beagle–Basset Hound mix, inside a vehicle.', '(max-width: 700px) calc(100vw - 80px), 450px') }}
+        <h3>Bernie</h3>
+        <p>My Beagle–Basset Hound mix, with floppy ears, tan facial markings and a white muzzle and chest. His distinctive markings help show the small details that make pet-inspired artwork feel personal.</p>
+      </div>
+    </div>
+    <p><a href="{{url_for('wallpaper_guide',slug='bernie-and-jean-pierre')}}">See their reference photos and illustrated wallpapers</a>, or <a href="{{url_for('free_wallpapers')}}">try their free samples</a>.</p>
+  </section>
+  <section class="ld-about-process" aria-labelledby="ld-about-process-title">
+    <span class="eyebrow">AN HONEST LOOK AT THE PROCESS</span>
+    <h2 id="ld-about-process-title">AI-assisted artwork, personally reviewed.</h2>
+    <p>I enjoy experimenting with AI-assisted image generation, exploring visual styles and developing my creative process. ComfyUI is part of that broader experimentation.</p>
+    <p>For custom pet orders, I use ChatGPT by OpenAI to help create an illustration guided by your reference photographs and pet details. I personally review and refine the artwork with those details in mind before sending your preview. The result is an illustrated interpretation of your pet, rather than a promise of an exact photographic likeness.</p>
+    <p>Your current package listing explains preview approval, included revisions, scope and turnaround. Please read our <a href="{{url_for('privacy')}}#pet-photos">photo-handling and AI-processing information</a> before ordering or sending photographs.</p>
+  </section>
+  <section class="ld-about-offer" aria-labelledby="ld-about-offer-title">
+    <h2 id="ld-about-offer-title">A little more personality for your screens.</h2>
+    <ul>
+      <li><strong>Ready-made wallpaper packs:</strong> illustrated pet designs, with exact files and formats listed on each product page.</li>
+      <li><strong>Custom pet artwork:</strong> personalized wallpapers inspired by your own pet photographs.</li>
+      <li><strong>Digital bundles:</strong> collections of ready-made designs brought together in one purchase.</li>
+      <li><strong>Free wallpapers:</strong> a chance to enjoy Bernie and Jean Pierre on your screen before choosing a paid pack.</li>
+    </ul>
+    <p>Everything currently offered is digital. No physical product is shipped. See each listing and our <a href="{{url_for('license_page')}}">personal-use license</a> for the permitted uses.</p>
+  </section>
+  <section class="ld-about-care" aria-labelledby="ld-about-care-title">
+    <h2 id="ld-about-care-title">Clear expectations. A real person to contact.</h2>
+    <p>I want you to understand what you’re ordering, how your artwork is created and what happens next. Custom orders follow the preview-and-approval process described in their listings. Sending photographs for an order does not give permission to publish them; public sharing requires separate, optional permission.</p>
+    <p>For questions about a design, your photographs or an order, email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a> or use the <a href="{{url_for('contact')}}">Contact page</a>. Our <a href="{{url_for('faq')}}">FAQ</a>, <a href="{{url_for('privacy')}}">Privacy page</a> and <a href="{{url_for('terms')}}">Terms &amp; Refunds</a> explain the existing support and purchase policies.</p>
+  </section>
+  <section class="ld-about-explore" aria-labelledby="ld-about-explore-title">
+    <span class="eyebrow">FIND YOUR NEXT HAPPY SCREEN</span>
+    <h2 id="ld-about-explore-title">Explore LaifuDreams.</h2>
+    <div class="hero-actions"><a class="button ld-founder-button" href="{{url_for('your_pet_dreams')}}">Create Your Pet</a><a class="button" href="{{url_for('shop')}}">Browse the Shop</a></div>
+    <nav class="ld-about-links" aria-label="More from LaifuDreams"><a href="{{url_for('free_wallpapers')}}">Free wallpapers</a><a href="/blog">Journal</a><a href="{{url_for('wallpaper_guides')}}">Wallpaper guides</a><a href="{{url_for('contact')}}">Contact Jordan</a></nav>
+  </section>
+</article>
+{% endblock %}

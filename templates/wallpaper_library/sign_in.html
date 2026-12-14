@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="auth-panel">
+  <h1>{{ ld_t('My Wallpapers') }}</h1>
+  {% if error %}<p role="alert">{{ ld_t(error) }}</p>{% endif %}
+  {% if verify %}
+    <p>{{ ld_t('If a purchase is linked to') }} <strong>{{ email }}</strong>{{ ld_t(', we’ll send a sign-in code. Check your spam folder if it doesn’t arrive.') }}</p>
+    <form method="post" action="{{ url_for('wallpaper_library.verify') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="email" value="{{ email }}">
+      <label for="code">{{ ld_t('Email code') }}</label>
+      <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" required>
+      <button class="button primary" type="submit">{{ ld_t('Open My Wallpapers') }}</button>
+    </form>
+    <p><a href="{{ url_for('wallpaper_library.sign_in') }}">{{ ld_t('Try another email or request a new code') }}</a></p>
+  {% else %}
+    <p>{{ ld_t('Use the email address you entered at Payhip checkout to open your downloads.') }}</p>
+    <form method="post" action="{{ url_for('wallpaper_library.sign_in') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="email">{{ ld_t('Checkout email') }}</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+      <button class="button primary" type="submit">{{ ld_t('Email me a sign-in code') }}</button>
+    </form>
+  {% endif %}
+  <p><a href="{{ '/es/contacto' if ld.es else url_for('contact') }}">{{ ld_t('I need help finding an order') }}</a></p>
+</section>
+{% endblock %}

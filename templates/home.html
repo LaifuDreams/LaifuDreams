@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% from '_product_cards.html' import product_cards %}
+{% block body %}
+{# LD-STOREFRONT-V2 #}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pocket-star-home.97b09f2769.min.css') }}">
+<link rel="stylesheet" href="/static/css/homepage-shop-finish.css?v=ruxpin-mobile-2">
+<link rel="stylesheet" href="/static/css/ld-demo-v2.css">
+<!-- LD-HOME-PRESENTATION-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='ld-home-presentation-v1.css') }}">
+<script defer src="{{ url_for('static', filename='ld-home-presentation-v1.js') }}"></script>
+<!-- LD-HOME-SHOPPING-CLARITY-V1 -->
+<!-- LD-STOREFRONT-PRESENTATION-20261211 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-storefront-presentation-20261211.css') }}">
+<!-- LD-HOMEPAGE-FOCUS-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-homepage-focus-v1.css') }}">
+<!-- LD-HOMEPAGE-MOBILE-SPACING-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-homepage-mobile-spacing-v1.css') }}">
+
+<!-- LD-SHOPPING-PRESENTATION-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-shopping-presentation-v1.css') }}">
+<link rel="stylesheet" href="/static/css/ld-home-shared-v3.css">
+<section class="ldp-scope ldp-hero ld-clean-hero ld-focus-hero" aria-labelledby="custom-pet-title">
+  <div class="ldp-copy">
+    <h1 id="custom-pet-title">Your pet. <span class="ld-focus-second">Your lock screen.</span></h1>
+    <p class="ld-clean-intro">Turn a favorite photo into a custom pet wallpaper.</p>
+    <div class="ldp-actions" id="ld-free-preview" aria-labelledby="ld-free-preview-heading">
+      <a class="ldp-button ldp-primary" href="/preview-studio/beta">Preview my pet for free</a>
+      
+    </div>
+    <p id="ld-free-preview-heading" class="ldp-note">Free, private and watermarked. <a id="ld-home-preview-retention" href="/pet-wallpaper-preview#ld-clean-photo-policies">Photo privacy</a></p>
+    <!-- ld-demo-copy-v2 -->
+    
+  </div>
+  <figure class="ldp-stage" data-ldp-comparison>
+    <figcaption>Bernie · From photo to wallpaper</figcaption>
+    <figure class="ldp-reference">
+      <img src="{{ url_for('static', filename='ld-home-presentation-v1-photo.webp') }}" width="560" height="746" alt="Bernie’s original photo with his blue gingham bow tie" decoding="async">
+      <figcaption>Real photo</figcaption>
+    </figure>
+    <div class="ldp-phone">
+      <img src="{{ url_for('static', filename='ld-home-presentation-v1-wall.webp') }}" width="480" height="1040" alt="Bernie’s illustrated blue wallpaper, with his gingham bow tie and tan markings" fetchpriority="high" decoding="async">
+      <img class="ldp-photo-layer" src="{{ url_for('static', filename='ld-home-presentation-v1-photo.webp') }}" width="560" height="746" alt="" decoding="async">
+      <div class="ldp-clock" aria-hidden="true"><small>Lock screen</small>12:25</div>
+    </div>
+    <div class="ldp-compare" hidden>
+      <label for="ldp-reveal">Compare photo and wallpaper</label>
+      <div class="ldp-range"><span aria-hidden="true">Wallpaper</span><input id="ldp-reveal" type="range" min="0" max="100" value="0" aria-valuetext="Wallpaper only"><span aria-hidden="true">Photo</span></div>
+    </div>
+    <p class="ldp-mockup">Simulated lock screen with Bernie’s actual wallpaper</p>
+<div class="ld-below-demo"><span>Secure checkout via Payhip</span><a href="#home-customer-title">See Ruxpin’s before and after</a></div>
+  </figure>
+</section>
+
+{% with ld_home_es=false %}{% include "partials/ld-home-proof.html" %}{% endwith %}
+
+{% with ld_home_es=false %}{% include "partials/ld-home-packages.html" %}{% endwith %}
+
+{% with ld_home_es=false %}{% include "partials/ld-home-check.html" %}{% endwith %}
+
+<!-- LD-V37D-PREVIEW-LAUNCH -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/preview-home-v1.css') }}">
+
+
+{% with species_es=false %}{% include 'partials/ld-species-nav.html' %}{% endwith %}
+
+
+
+
+
+
+
+
+
+<section id="categories" class="section-block" aria-labelledby="home-shop-title">
+  <div class="section-heading">
+    <h2 id="home-shop-title">Featured pet wallpaper packs</h2>
+    <a class="button" href="{{ url_for('shop') }}">Browse packs from $3.99 →</a>
+  </div>
+  <p id="ld-home-gift-delivery"><strong>Need a gift soon?</strong> Ready-made packs are available to download immediately after Payhip checkout. <a href="/contact">Ask about custom delivery before ordering</a> if you need it by Christmas or another specific date.</p>
+
+  {% set ready_made = paw_home_cards() %}
+  {% if ready_made is none %}{% set ready_made = (featured + newest)[:4] %}{% endif %}
+  {# LD-STOREFRONT-V1 #}
+  {% set ready_made = storefront_home_cards(ready_made) %}
+  {% if ready_made %}
+    {{ product_cards(ready_made, clean=true) }}
+    <div class="homepage-catalog-cta">
+      <a class="button" href="{{ url_for('shop') }}">View all pets and breeds <span aria-hidden="true">→</span></a>
+    </div>
+  {% endif %}
+  
+
+  <p id="ld-home-pass-terms"><strong>Lifetime Wallpaper Pass · $99 once.</strong> Get eligible standard $3.99 packs released now and in the future for as long as LaifuDreams operates. Custom orders and separate bundle extras are sold separately. <a href="/lifetime-pass">See what the pass covers</a>.</p>
+</section>
+
+
+{% include '_daily_paw_drop.html' %}
+
+<!-- LD CONVERSION V1 -->
+{% include '_ld_storefront_confidence_v35b.html' %}
+
+
+{% with ld_home_es=false %}{% include "partials/ld-home-cat.html" %}{% endwith %}
+
+{% with ld_home_es=false %}{% include "partials/ld-home-steps.html" %}{% endwith %}
+
+<details class="ld-focus-guide"><summary>Try a free wallpaper</summary>
+<section class="section-block" aria-labelledby="free-sample-heading">
+  <h2 id="free-sample-heading">Try a free pet wallpaper first</h2>
+  <p>Give your lock screen a little personality before choosing a pack. Explore our free wallpapers without signing up, or discover today's Daily Paw Drop.</p>
+  <a href="/free-wallpapers">Explore free wallpapers →</a>
+</section>
+</details>
+
+
+
+<section class="section-block" aria-labelledby="home-explore-more"><h2 id="home-explore-more">Explore more LaifuDreams</h2>
+  <link rel="stylesheet" href="/static/css/laifu-home-discovery-cards-v2.f995a3e6ac.min.css">
+  <div id="laifu-home-discovery-cards" class="laifu-home-discovery-cards">
+    <a class="laifu-discovery-card" href="/free-wallpapers">
+      <span class="laifu-discovery-art laifu-discovery-art--sample" aria-hidden="true"><img src="/static/home-card-thumbnails/Bernie-Phone-332x720-62912cd5571b-250-mobile-f0de2ac130ff.webp" alt="" width="72" height="62" loading="lazy" decoding="async"></span>
+      <span><strong>Try free wallpapers</strong><small>No signup needed</small></span>
+    </a>
+    <a class="laifu-discovery-card" href="/static/pet-lock-screen-quiz.html">
+      <span class="laifu-discovery-art laifu-discovery-art--phone" aria-hidden="true"><img src="/static/home-card-thumbnails/ruxpin-cream-preview-4cca91e3895c-250-mobile-06a0a394549b.webp" alt="" width="72" height="62" loading="lazy" decoding="async"></span>
+      <span><strong>Take the pet wallpaper quiz</strong><small>5 questions · About 1 minute</small></span>
+    </a>
+    <a class="laifu-discovery-card" href="/dog-wallpapers/breeds">
+      <span class="laifu-discovery-art laifu-discovery-art--collage" aria-hidden="true"><img src="/static/home-card-thumbnails/corgi-dreams-wallpaper-pack-68cdfadb-37c22bda8bc8-250-mobile-ae91429830aa.webp" alt="" width="72" height="62" loading="lazy" decoding="async"><img src="/static/home-card-thumbnails/siberian-husky-dreams-wallpaper-pack-c954ac8f-febc9d081bfa-250-mobile-b6e751b1c0da.webp" alt="" width="72" height="62" loading="lazy" decoding="async"><img src="/static/home-card-thumbnails/dachshund-dreams-wallpaper-pack-vol-1-4e409ffd-f87790d87854-250-mobile-37314f2630ee.webp" alt="" width="72" height="62" loading="lazy" decoding="async"></span>
+      <span><strong>Browse dog wallpapers by breed</strong></span>
+    </a>
+    
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<section class="section-block" aria-labelledby="laifu-new-art-guides">
+  <h2 id="laifu-new-art-guides">Pet art and breed guides</h2>
+  <p><a href="/artist-dog-portraits">Compare dog portrait styles</a>, <a href="/bichon-poodle">try a Bichon Poodle wallpaper</a>, or <a href="/blog/puppy-schedule">build a puppy schedule</a>.</p>
+  <p><a href="/pet-art-guides">Explore all breed wallpapers and gift guides</a></p>
+</section>
+
+<section class="section-block" id="home-wallpaper-guide" aria-labelledby="home-guide-title">
+  <h2 id="home-guide-title">Find a pet wallpaper for your screen</h2>
+  <p><a href="/dog-wallpapers/breeds">Browse dog wallpapers by breed</a>{% if cat_wallpaper_packs() %} ·
+     <a href="{{ url_for('cat_wallpapers') }}">Browse cat wallpapers for phone and desktop</a>{% endif %} ·
+     <a href="/blog/animal-background-wallpapers">Compare animal wallpaper styles</a></p>
+
+  <details class="ldp-guide"><summary>Wallpaper sizes, photo tips and delivery</summary>
+<div class="ld-guide-grid"><div class="ld-choice"><h3>Want a design you can use today?</h3>
+  <p>Start with a ready-made pack if you love a particular breed or need a
+  last-minute digital gift. The Corgi and Siberian Husky collections give you
+  two very different looks to start with. Open a pack to see the artwork and
+  exactly which files come with it. After checkout, Payhip gives you access
+  to your download. If you want to see how a design looks behind your clock
+  and notifications first, <a href="/free-wallpapers">try a free wallpaper
+  featuring Bernie or Jean Pierre</a>.</p>
+
+  </div><div class="ld-choice"><h3>Want the face on your screen to be your own pet?</h3>
+  <p>Choose Pocket Star if your favorite part of a photo is one particular
+  expression. For $19.99, you get one illustrated portrait sized for your
+  phone. Bernie’s before-and-after shows how his tan eyebrows and playful
+  expression carry through into the illustration. <a href="/blog/bernie-photo-to-wallpaper">See how Bernie’s photo became a wallpaper</a>.</p>
+  <p>If you switch between a phone, tablet, and computer, Solo Star uses one
+  portrait across five matching files, including a 4K desktop background and
+  a seamless pattern. Whole Mood is for the pet whose personality takes a few
+  poses to capture. It features one pet in at least four poses. For two pets
+  together, ask about a Pet Family design before ordering.
+  <a href="/your-pet-dreams">Compare the custom packages and examples</a>, or see <a href="/blog/turn-your-dogs-photo-into-a-phone-wallpaper">how a dog photo becomes a phone wallpaper</a>.</p>
+
+  </div><div class="ld-choice"><h3>Which photo should you send?</h3>
+  <p>Pick a sharp photo taken in natural light, with the face in focus and
+  both ears in the frame if possible. A second angle is useful when a favorite
+  marking is hard to see head-on. After checkout, send one to three photos and
+  point out the detail you most want to recognize, whether that’s a white paw,
+  an uneven blaze, or the tilt of an ear. For Pocket Star, include your phone
+  model so the finished image fits your screen.</p>
+
+  </div><div class="ld-choice"><h3>When will you see the finished design?</h3>
+  <p>Your custom preview arrives within three to five business days after
+  payment and usable photos are confirmed. You can request one round of minor
+  changes, such as adjusting a collar color. Once you approve the preview,
+  your finished files arrive privately within two business days. If you need
+  help getting a downloaded image onto your lock screen, the
+  <a href="/guides">wallpaper guides</a> are a good place to start.</p>
+</div></div>
+</details>
+</section>
+
+{% include '_dream_list.html' %}
+{% endblock %}

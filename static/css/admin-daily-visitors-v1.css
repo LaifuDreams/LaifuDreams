@@ -1,0 +1,13 @@
+/* Daily GA4 active users. */
+.ld-daily-visitors figure { margin: .75rem 0 1rem; }
+.ld-daily-scroll { overflow-x: auto; padding: .25rem 0; }
+.ld-daily-bars { height: 9rem; display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(10px, 1fr); gap: 2px; align-items: center; }
+.ld-daily-bar { position: relative; height: 100%; min-width: 0; }
+.ld-daily-bar meter { position: absolute; top: 50%; left: 50%;
+  width: 9rem; height: 8px; transform: translate(-50%, -50%) rotate(-90deg); }
+.ld-daily-bar meter::-webkit-meter-optimum-value { background: #aa4583; }
+.ld-daily-bar meter::-moz-meter-bar { background: #aa4583; }
+.ld-daily-axis { display: flex; justify-content: space-between; gap: .5rem; }
+.ld-daily-visitors summary { cursor: pointer; }
+.ld-daily-visitors table { margin-block: .75rem; }

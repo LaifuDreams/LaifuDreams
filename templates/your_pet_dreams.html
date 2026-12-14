@@ -1,0 +1,324 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- LD-YPD-ARTWORK-CARDS-V2 -->
+<link rel="stylesheet" href="/static/css/your-pet-dreams-artwork-v2-photo-fill.css">
+<script defer src="/static/js/your-pet-dreams-artwork-v3.js"></script>
+<div class="ypd ypx">
+  <section class="ypx-hero" aria-labelledby="ypd-title">
+    
+      <figure class="ypx-transformation ypx-transform-warm" data-ypx-compare>
+        <figcaption class="ypx-compare-caption" id="ruxpin-heading">
+          <span>Ruxpin’s transformation</span><a href="/static/ruxpin-spotlight/ruxpin-reveal-preview.jpg">View full size</a>
+        </figcaption>
+        <div class="ypx-stage">
+          <div class="ypx-visual">
+            <div class="ypx-original ypx-cropped"><img src="/static/ruxpin-spotlight/ruxpin-reveal-preview.jpg" width="386" height="500"
+              fetchpriority="high" decoding="async" alt="Ruxpin’s original photo"></div>
+            <span class="ypx-image-label">Before <small>Original photo</small></span>
+          </div>
+          <span class="ypx-direction" aria-hidden="true">→</span>
+          <div class="ypx-visual">
+            <div class="ypx-phone ypx-compare-screen">
+              <img class="ypx-wallpaper" src="/static/ruxpin-spotlight/ruxpin-cream-preview.jpg" width="230" height="500"
+                fetchpriority="high" decoding="async" alt="Ruxpin’s finished illustrated wallpaper">
+              <div class="ypx-reveal-photo" aria-hidden="true">
+                <div class="ypx-original ypx-cropped"><img src="/static/ruxpin-spotlight/ruxpin-reveal-preview.jpg" width="386" height="500" loading="lazy" decoding="async" alt=""></div>
+              </div>
+              <span class="ypx-clock" aria-hidden="true"><small>Lock screen</small><b>9:41</b></span>
+              <span class="ypx-wipe-edge" aria-hidden="true"></span>
+            </div>
+            <span class="ypx-image-label">After <small>Finished wallpaper</small></span>
+          </div>
+        </div>
+        <div class="ypx-compare-control" hidden>
+          <label class="ypx-sr-only" for="ypx-reveal-ruxpin">Compare Ruxpin’s wallpaper and original photo</label>
+          <span aria-hidden="true">Wallpaper</span>
+          <input id="ypx-reveal-ruxpin" type="range" min="0" max="100" value="0" aria-valuetext="Wallpaper only">
+          <span aria-hidden="true">Photo</span>
+        </div>
+      </figure>
+    <div class="ypx-hero-copy">
+      <h1 id="ypd-title">Your pet, illustrated for your lock screen.</h1>
+      <p>See it before you pay. Turn a favorite photo into a custom wallpaper sized for your phone.</p>
+      <div class="ypx-actions">
+        <a class="ypx-primary" href="#pocket-star">Order Pocket Star · $19.99</a>
+        <a class="ypx-text" href="/preview-studio/beta">Try a free preview</a>
+      </div>
+      <p class="ypx-trust">AI-assisted · Personally reviewed</p>
+    </div>
+  </section>
+
+  <aside class="ypx-proof" aria-label="Customer testimonial">
+    <img src="/static/ruxpin-spotlight/both-dogs.webp" width="258" height="560" loading="lazy" decoding="async" alt="Ruxpin and Nigel in their finished shared wallpaper">
+    <div>
+      <blockquote>“These are amazing and I love the one with them together!”</blockquote>
+      <p>Laura J., Ruxpin and Nigel’s owner <span aria-hidden="true">·</span> <a href="/blog/personalized-dog-wallpapers-ruxpin-nigel">See both wallpapers</a></p>
+    </div>
+  </aside>
+
+  <section class="ypx-section" id="choose" aria-labelledby="ld-quick-title">
+    <header class="ypx-heading" id="ld-quick-compare"><h2 id="ld-quick-title">Choose your wallpaper set.</h2><p>One portrait for your phone, or a matching design across your screens.</p></header>
+    <div class="ypx-packages">
+      <article class="ypx-package" id="pocket-star">
+        <div class="ypx-package-art ypx-pocket">
+          <div class="ypx-phone"><img src="/static/ld-home-presentation-v1-wall.webp" width="480" height="1040" loading="lazy" decoding="async" alt="A one-phone wallpaper example featuring Bernie"><span class="ypx-clock" aria-hidden="true"><b>9:41</b></span></div>
+        </div>
+        <h3>Pocket Star</h3><p class="ypx-price">$19.99</p>
+        <p class="ypx-files"><strong>1 file</strong> · A phone wallpaper JPG sized for your phone.</p>
+        <p class="ypx-package-description">One pet · one illustrated pose.</p>
+        <div class="ypx-checkout">{% set pocket_star_reveal = url_for('static', filename='ruxpin-spotlight/ruxpin-reveal-preview.jpg') %}
+{% if phone_checkout %}
+  <p class="muted-note"><strong>Order first, then send your photos and approve your preview before delivery.</strong> Payhip gives you a PDF with ordering instructions. Follow the <a href="#send-photos">photo submission steps</a> to send 1–3 clear photos, your phone model and your order reference{% if pet_photo_intake_enabled() %} by email or private upload if invited{% else %} by email{% endif %}. We’ll email your finished wallpaper after you approve the preview. <a href="#photo-privacy">How we use your photos</a>.</p>
+  <a class="button primary" href="{{phone_checkout}}" target="_blank" rel="noopener" data-pocket-star-checkout>Order Pocket Star on Payhip · $19.99</a>
+  <p data-ypx-redundant class="muted-note"><a href="/blog/custom-pet-wallpapers-before-you-order">What to know before you order</a> · <a href="/gifts">Buying as a gift? See how gifting works.</a></p>
+  <p class="muted-note" data-ypx-redundant><a href="/blog/personalized-dog-wallpapers-ruxpin-nigel#ruxpin-nigel-order-summary">See Ruxpin’s before-and-after and read Laura’s feedback</a>.</p>
+  {% else %}
+  <p class="ypd-status">Enquire before paying · phone-only checkout coming soon</p>
+  <a class="button" href="mailto:contact@laifudreams.com?subject=Your%20Pet%20Dreams%20-%20Pocket%20Star%20%2419.99%20enquiry">Ask about my phone wallpaper · $19.99</a>
+  {% endif %}</div>
+        <details class="ypx-disclosure"><summary>File and order details</summary><p>One illustrated portrait, one background and one phone JPG. Tell us your phone model when you send your photos.</p><p id="pocket-star-before-you-order"><a href="/blog/custom-pet-wallpapers-before-you-order">What to know before ordering</a></p></details>
+      </article>
+      <article class="ypx-package" id="solo-star">
+        <div class="ypx-package-art"><img src="/static/ld-home-presentation-v1-solo.webp" width="720" height="480" loading="lazy" decoding="async" alt="Solo Star with one illustrated pose across multiple devices"></div>
+        <h3>Solo Star</h3><p class="ypx-price">$29.99</p>
+        <p class="ypx-files"><strong>5 files</strong> · Two phone sizes, tablet, 4K desktop and a seamless pattern.</p>
+        <p class="ypx-package-description"><strong>+4 files for $10 more than Pocket Star.</strong> One pet · one pose.</p>
+        <div class="ypx-checkout">{% if single_checkout %}<a class="button primary" href="{{single_checkout}}" target="_blank" rel="noopener">Order Solo Star · $29.99</a>{% else %}<p class="ypd-status">Pilot opening soon</p><a class="button" href="mailto:contact@laifudreams.com?subject=Your%20Pet%20Dreams%20-%20Solo%20Star%20enquiry">Ask about a pilot spot</a>{% endif %}</div>
+        <details class="ypx-disclosure"><summary>File and order details</summary><p>Four wallpaper JPGs and one seamless pattern PNG. Every file uses the same approved portrait and background.</p></details>
+      </article>
+      <article class="ypx-package" id="whole-mood">
+        <div class="ypx-package-art"><img src="/static/ld-home-presentation-v1-whole.webp" width="720" height="480" loading="lazy" decoding="async" alt="Whole Mood showing Bernie in several illustrated poses across multiple devices"></div>
+        <h3>Whole Mood</h3><p class="ypx-price">$44.99</p>
+        <p class="ypx-files"><strong>5 files</strong> · Two phone sizes, tablet, 4K desktop and a seamless pattern.</p>
+        <p class="ypx-package-description">One pet in at least four distinct poses, arranged into a repeating design.</p>
+        <div class="ypx-checkout">{% if multi_checkout %}<a class="button primary" href="{{multi_checkout}}" target="_blank" rel="noopener">Order Whole Mood · $44.99</a>{% else %}<p class="ypd-status">Currently unavailable · enquire before paying</p><a class="button" href="mailto:contact@laifudreams.com?subject=Your%20Pet%20Dreams%20-%20Multi-pose%20enquiry">Ask about multi-pose availability</a>{% endif %}</div>
+        <details class="ypx-disclosure"><summary>File and order details</summary><p>Expect roughly 12–16 illustrations in the full arrangement, including repeated poses. All five files use one background theme.</p></details>
+      </article>
+    </div>
+    <div class="ypx-assurance">
+      <span>Secure Payhip checkout</span><span>Approve the design before delivery</span><span>One round of minor changes</span><a href="/terms#refunds">3-day satisfaction guarantee</a>
+    </div>
+    <div class="ypx-family"><aside class="ypd-pet-family" id="pet-family"><h3>A whole pet family?</h3><p>Two or more pets, of the same or different species—one happy wallpaper for your whole crew. Tell us about your crew and the screens you want to decorate. We'll confirm the design, price and availability before you pay.</p><a class="button" href="mailto:contact@laifudreams.com?subject=Your%20Pet%20Dreams%20-%20Pet%20Family%20Quote">Request a Pet Family Quote →</a><p class="muted-note">Priced separately from our one-pet packs. The Whole Mood features one pet in multiple poses.</p></aside></div>
+  </section>
+
+  <section class="ypx-section ypx-gallery" id="examples" aria-labelledby="ypx-examples-title">
+    <header class="ypx-heading"><h2 id="ypx-examples-title">From their photo to your screen.</h2><p>Compare the original photos with the finished art, then explore the different poses and device sizes.</p></header>
+    <div class="ypx-tabs" hidden aria-label="Artwork examples">
+      <button type="button" id="ypx-tab-single" data-ypx-tab="ypx-gallery-single">Single portrait</button>
+      <button type="button" id="ypx-tab-multi" data-ypx-tab="ypx-gallery-multi">Multi-pose</button>
+      <button type="button" id="ypx-tab-devices" data-ypx-tab="ypx-gallery-devices">Devices</button>
+    </div>
+    <section class="ypx-gallery-panel" id="ypx-gallery-single"><h3>Single portrait</h3>
+      <figure class="ypx-transformation ypx-transform-cool" data-ypx-compare>
+        <figcaption class="ypx-compare-caption">
+          <span>Bernie’s transformation</span><a href="/static/ld-home-presentation-v1-wall.webp">View full size</a>
+        </figcaption>
+        <div class="ypx-stage">
+          <div class="ypx-visual">
+            <div class="ypx-original"><img src="/static/ld-home-presentation-v1-photo.webp" width="560" height="746"
+              loading="lazy" decoding="async" alt="Bernie’s original photo"></div>
+            <span class="ypx-image-label">Before <small>Original photo</small></span>
+          </div>
+          <span class="ypx-direction" aria-hidden="true">→</span>
+          <div class="ypx-visual">
+            <div class="ypx-phone ypx-compare-screen">
+              <img class="ypx-wallpaper" src="/static/ld-home-presentation-v1-wall.webp" width="480" height="1040"
+                loading="lazy" decoding="async" alt="Bernie’s finished illustrated wallpaper">
+              <div class="ypx-reveal-photo" aria-hidden="true">
+                <div class="ypx-original"><img src="/static/ld-home-presentation-v1-photo.webp" width="560" height="746" loading="lazy" decoding="async" alt=""></div>
+              </div>
+              <span class="ypx-clock" aria-hidden="true"><small>Lock screen</small><b>9:41</b></span>
+              <span class="ypx-wipe-edge" aria-hidden="true"></span>
+            </div>
+            <span class="ypx-image-label">After <small>Finished wallpaper</small></span>
+          </div>
+        </div>
+        <div class="ypx-compare-control" hidden>
+          <label class="ypx-sr-only" for="ypx-reveal-bernie">Compare Bernie’s wallpaper and original photo</label>
+          <span aria-hidden="true">Wallpaper</span>
+          <input id="ypx-reveal-bernie" type="range" min="0" max="100" value="0" aria-valuetext="Wallpaper only">
+          <span aria-hidden="true">Photo</span>
+        </div>
+      </figure><div class="ypx-rail" tabindex="0" role="region" aria-label="Scrollable artwork"><figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/jean-photo.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Jean Pierre · Original photo" data-fit="cover">
+        <img src="/static/your-pet-dreams/jean-photo.webp" width="675" height="1200" alt="Jean Pierre · Original photo" loading="lazy" decoding="async"></button></form>
+        <figcaption>Jean Pierre · Original photo</figcaption></figure>
+<figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/jean-single.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Jean Pierre · Single portrait" data-fit="cover">
+        <img src="/static/your-pet-dreams/jean-single.webp" width="1200" height="1200" alt="Jean Pierre · Single portrait" loading="lazy" decoding="async"></button></form>
+        <figcaption>Jean Pierre · Single portrait</figcaption></figure></div></section>
+<section class="ypx-gallery-panel" id="ypx-gallery-multi"><h3>Multi-pose</h3><div class="ypx-rail" tabindex="0" role="region" aria-label="Scrollable artwork"><figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/bernie-multi.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Bernie · Multi-pose artwork" data-fit="cover">
+        <img src="/static/your-pet-dreams/bernie-multi.webp" width="1200" height="1200" alt="Bernie · Multi-pose artwork" loading="lazy" decoding="async"></button></form>
+        <figcaption>Bernie · Multi-pose artwork</figcaption></figure>
+<figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/jean-multi.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Jean Pierre · Multi-pose artwork" data-fit="cover">
+        <img src="/static/your-pet-dreams/jean-multi.webp" width="1200" height="1200" alt="Jean Pierre · Multi-pose artwork" loading="lazy" decoding="async"></button></form>
+        <figcaption>Jean Pierre · Multi-pose artwork</figcaption></figure></div></section>
+<section class="ypx-gallery-panel" id="ypx-gallery-devices"><h3>Devices</h3><div class="ypx-rail" tabindex="0" role="region" aria-label="Scrollable artwork"><figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/bernie-phone-crop.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Bernie · Phone" data-fit="contain">
+        <img src="/static/your-pet-dreams/bernie-phone-crop.webp" width="332" height="720" alt="Bernie · Phone" loading="lazy" decoding="async"></button></form>
+        <figcaption>Bernie · Phone</figcaption></figure>
+<figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/bernie-tall-phone-crop.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Bernie · Tall phone" data-fit="contain">
+        <img src="/static/your-pet-dreams/bernie-tall-phone-crop.webp" width="324" height="720" alt="Bernie · Tall phone" loading="lazy" decoding="async"></button></form>
+        <figcaption>Bernie · Tall phone</figcaption></figure>
+<figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/bernie-tablet-crop.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Bernie · Tablet" data-fit="contain">
+        <img src="/static/your-pet-dreams/bernie-tablet-crop.webp" width="540" height="720" alt="Bernie · Tablet" loading="lazy" decoding="async"></button></form>
+        <figcaption>Bernie · Tablet</figcaption></figure>
+<figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/bernie-desktop-crop.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Bernie · Desktop" data-fit="contain">
+        <img src="/static/your-pet-dreams/bernie-desktop-crop.webp" width="720" height="405" alt="Bernie · Desktop" loading="lazy" decoding="async"></button></form>
+        <figcaption>Bernie · Desktop</figcaption></figure></div></section>
+    <details class="ypx-disclosure" id="fluffy-example">
+      <summary>Fluffy · fictional cat style example</summary>
+      <p>Fluffy is an AI-generated sample. Custom orders start with photos of your own pet.</p>
+      <figure class="ypx-tile">
+        <form method="get" action="/static/your-pet-dreams/fluffy-20261008/phone.webp" data-ypd-preview-form>
+        <button type="submit" class="ypd-enlarge" data-ypd-enlarge aria-label="Enlarge Fluffy · Fictional cat phone wallpaper" data-fit="contain">
+        <img src="/static/your-pet-dreams/fluffy-20261008/phone.webp" width="360" height="780" alt="Fluffy · Fictional cat phone wallpaper" loading="lazy" decoding="async"></button></form>
+        <figcaption>Fluffy · Fictional cat phone wallpaper</figcaption></figure>
+    </details>
+  </section>
+
+  <section class="ypx-section ypx-process" id="quick-order-guide" aria-labelledby="quick-order-title">
+    <header class="ypx-heading"><h2 id="quick-order-title">How it works.</h2></header>
+    <ol class="ypx-steps">
+      <li><strong>Order</strong><p>Choose your set and check out through Payhip. Keep your receipt.</p></li>
+      <li><strong>Send photos</strong><p>Send 1–3 clear photos by private invitation or email.</p></li>
+      <li><strong>Review the design</strong><p>Get a preview in 3–5 business days after we confirm payment and usable photos. One round of minor changes is included.</p></li>
+      <li><strong>Get your wallpaper</strong><p>We deliver your digital files within two business days of approval.</p></li>
+    </ol>
+    <p><a href="#ld-order-help">Already ordered? Find upload and tracking help</a></p>
+  </section>
+
+  <section class="ypx-section ypx-good-to-know" aria-labelledby="ypx-faq-heading">
+    <header class="ypx-heading"><h2 id="ypx-faq-heading">Good to know.</h2></header>
+    <details class="ypx-disclosure" id="photo-privacy"><summary>Photo privacy and AI use</summary>
+      <p>We use ChatGPT by OpenAI to create your illustration from the photos you send. We personally review each design and share customer artwork publicly only with separate permission.</p><details class="ypd-details"><summary>Photo handling and retention</summary><p>We use ChatGPT by OpenAI to help create your pet's illustration, uploading your reference photos and relevant pet details for that process. We personally review and refine the artwork before your preview.</p><p>Our working copies stay in private customer-order folders on our MacBooks, outside the public website. We delete active photos, working files and previews within 30 days after delivery or cancellation, and keep the finished ZIP for resends for up to 90 days after delivery. Email, backups and AI providers have separate retention considerations; see our <a href="{{url_for('privacy')}}#pet-photos">photo privacy and retention policy</a>.</p><p>Public sharing requires your separate, optional permission. Newsletter signup is separate too. Please review this information before ordering or sending photos, and contact us first if you have questions about AI processing.</p></details>
+    </details>
+    <div class="ypx-faq">
+<details class="ypx-disclosure" id="free-preview-before-buying" open>
+  <summary>Can I preview my pet wallpaper before I buy?</summary>
+  <p>Yes. Upload one photo of your dog or cat for a free, watermarked preview. No purchase is required. Your photo and preview stay private and are not posted publicly. A LaifuDreams administrator may view them for quality checks or troubleshooting. Active copies expire after seven days, or you can delete them once processing finishes.</p>
+  <p><a href="/pet-wallpaper-preview">Try the free preview</a>.</p>
+</details>
+<details><summary>What kinds of pets can I order for?</summary><p>All pets are welcome—dogs, cats, rabbits, birds, reptiles, small companions and more. Every one-pet option starts with your own photos. Tell us their species and the features that make them recognizable. For two or more pets together, request a Pet Family Quote.</p></details>
+<p class="resource-help">Choosing your reference photos? <a href="{{url_for('wallpaper_guide',slug='pet-photos')}}">Read our illustrated pet-photo guide</a>. For help choosing a layout for your screen, see <a href="/blog/how-to-choose-pet-wallpaper">how to choose a pet wallpaper</a>.</p>
+<details><summary>What photos work best?</summary><p>Send 1–3 original, sharp photos in natural light: one clear face view and a side or full-body view if possible. Show their distinctive colors, markings and body shape, including details such as ears, wings or tail where applicable. Avoid filters, screenshots, heavy shadows, motion blur and cropped faces. Tell us about anything the photos don't show clearly.</p></details>
+<details><summary>What can I change in the preview?</summary><p>One consolidated round of minor changes is included: a marking, collar color or small facial adjustment. Fixing our mistakes does not use up that round. A different style, new poses, extra pets or a completely new theme are outside this pack's scope.</p></details>
+<details><summary>What if the likeness isn't right?</summary><p>Tell us at the preview stage so we can correct it. If we cannot reach a reasonable likeness, we will offer a refund. You can also request a full refund before artwork starts. Our existing <a href="{{url_for('terms')}}#refunds">3-day satisfaction guarantee</a> still applies.</p></details>
+<details><summary>How long does a custom pet wallpaper take?</summary><p>We send the preview in 3–5 business days after we confirm payment and receive usable photos. Once you approve the preview, we deliver the finished files within two business days.</p></details>
+<details><summary>How will I receive my wallpapers?</summary><p>After you approve the preview, we email your finished ZIP and installation guide to your verified order email. If the ZIP is too large to attach, we send a private download link instead. Save the ZIP and extract it to access your wallpapers. If you would prefer individual files by email, ask us; we can send them in separate messages if needed. Check your spam folder, and email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a> with your order reference if you need help or a resend. We keep a resend copy for up to 90 days after delivery.</p></details>
+<details><summary>How long do you keep my photos and files?</summary><p>We delete our active reference photos, working files and previews within 30 days after delivery or cancellation. The finished ZIP is kept for resends for up to 90 days after delivery. Backups and providers may retain copies longer. You can ask about earlier deletion at <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>. See our <a href="{{url_for('privacy')}}#pet-photos">privacy policy</a> for details.</p></details>
+<details><summary>Will my photos be posted publicly?</summary><p>Submitting photos for an order does not give us permission to advertise with them. We ask separately before sharing customer photos or finished artwork publicly. Newsletter signup is separate, too. See our <a href="{{url_for('privacy')}}">privacy policy</a>.</p></details>
+<details><summary>Can I order more than one pet?</summary><p>Yes—we welcome requests for two or more pets together. <a href="#pet-family">Request a Pet Family Quote</a> before ordering so we can confirm the design, price and availability. Pocket Star, Solo Star and Whole Mood each feature one pet; Whole Mood shows that same pet in multiple poses. Pet Family designs are quoted separately.</p></details>
+<details><summary>Can I use the artwork commercially?</summary><p>These packs are for your own personal use. Please don't resell or distribute the files. Read our <a href="{{url_for('license_page')}}">personal-use license</a>.</p></details>
+</div>
+    <div class="ypx-order-tools">
+      <details class="ypx-disclosure" id="ld-order-help"><summary>Already ordered? Upload and tracking help</summary>
+        
+{% if pet_photo_intake_enabled() %}<p><a href="{{ url_for('pet_photos.start') }}">Open your private photo upload</a> if you already have an invitation.</p>{% endif %}
+<details><summary>Missing, expired or used upload invitation?</summary>
+<p>Check your inbox and spam folder for our invitation. If it is missing or no longer works, email us from the address used at Payhip checkout. Include your order reference and package. We will review your purchase and help you with the next step, including discounted orders.</p>
+<p><a href="mailto:contact@laifudreams.com?subject=Custom%20order%20-%20upload%20invitation%20help&amp;body=Payhip%20order%20reference%3A%20%0APackage%3A%20%0AHow%20can%20we%20help%3F%20%0A%0APlease%20reply%20to%20the%20email%20address%20associated%20with%20my%20order.">Request invitation help by email</a></p></details>
+<details><summary>Need an order update or a delivery resend?</summary>
+<p>If you have already submitted your photos, you do not need to order again. Contact us from your checkout email with your order reference. We can review your order and advise you about preview, approval or delivery.</p>
+<p><a href="mailto:contact@laifudreams.com?subject=Custom%20order%20-%20status%20or%20delivery%20help&amp;body=Payhip%20order%20reference%3A%20%0APackage%3A%20%0AHow%20can%20we%20help%3F%20%0A%0APlease%20reply%20to%20the%20email%20address%20associated%20with%20my%20order.">Ask about my order by email</a></p></details>
+<p>Support: <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>. Never send passwords, access codes or payment card details. No photos are needed for an invitation or status request.</p>
+<p id="ld-my-pet-dream-link"><a href="/my-pet-dream">Track your custom order</a> if you have received a separate tracking code. If you do not have one, contact support from your checkout email. Tracking updates are entered manually; your photo upload invitation is separate.</p>
+
+        <details class="ypx-disclosure" id="send-photos"><summary>Full photo submission instructions</summary>
+          
+  <p><strong>Already paid?</strong> Keep your Payhip receipt handy when sending your photos.</p>
+  {% if pet_photo_intake_enabled() %}
+  <p>If you received a private upload invitation, <a class="button" href="{{ url_for('pet_photos.start') }}">Open private photo upload</a>. Otherwise, use the email option below.</p>
+  {% endif %}
+  <ol class="ypd-steps">
+    <li>
+      <h3>Choose a package</h3>
+      {% if phone_checkout or single_checkout or multi_checkout %}
+      <p>Choose an <a href="#choose">available package</a> and check out through Payhip. Keep your Payhip receipt so you can find your order reference when you send photos.</p>
+      {% else %}
+      <p><a href="#choose">Ask about availability</a> before paying.</p>
+      {% endif %}
+    </li>
+    <li>
+      <h3>Send your photos</h3>
+      {% if pet_photo_intake_enabled() %}
+      <p>For eligible full-price Pocket Star, Solo Star and Whole Mood orders, look for a private upload invitation in your checkout email inbox. Check spam if needed. Open the invitation link or <a href="{{ url_for('pet_photos.start') }}">enter your access code</a>. You can send 1–3 still JPG, PNG or WebP photos, up to 3 MB each.</p>
+      <p>If your invitation does not arrive, or you used a discount or arranged a special order, contact us with your order reference or use the email steps below.</p>
+      {% endif %}
+      <p>After checkout, attach 1–3 clear pet photos. Include your order reference, preferred theme and must-match details. For Pocket Star, include your phone model. Send from the email used at checkout, or tell us if it differs.</p>
+      <p>Need help picking a picture? See <a href="/blog/turn-your-dogs-photo-into-a-phone-wallpaper">which dog photos work best for a custom wallpaper</a>.</p>
+      <p>Read our <a href="{{url_for('privacy')}}#pet-photos">photo and AI processing policy</a> first. Send photos you own or have permission to use.</p>
+      {% set photo_email_body = "Order reference:\r\nPackage:\r\nPet name:\r\nPhone model (Pocket Star):\r\nPreferred theme:\r\nDetails to match:\r\n\r\nBefore sending: attach 1–3 clear photos and, if you agree, confirm that you have permission to use them and agree to their use for this order, including processing through ChatGPT by OpenAI." %}
+      <a class="button" href="mailto:contact@laifudreams.com?subject={{'Your Pet Dreams order photos'|urlencode}}&amp;body={{photo_email_body|urlencode}}">Open photo email draft</a>
+      <p class="muted-note">If your email app does not open, send these details to contact@laifudreams.com.</p>
+    </li>
+    <li>
+      <h3>Review your design</h3>
+      <p>Expect your design review within 3–5 business days after we confirm payment and usable photos. Reply to approve it or send your minor changes together in one message. One round is included.</p>
+    </li>
+    <li>
+      <h3>Get your wallpaper</h3>
+      <p>Within two business days of approval, we email your wallpaper and installation guide or send a private download link. For help or a resend, email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a> with your order reference.</p>
+    </li>
+  </ol>
+
+        </details>
+        <details class="ypx-disclosure" id="pet-details"><summary>Pet details questionnaire</summary><form id="ypd-intake" class="ypd-intake">
+<div class="ypd-intake-grid">
+<label>Pet's name<input name="pet_name" maxlength="80" placeholder="Bernie, Fluffy, Jean Pierre…" required></label>
+<label>Age or approximate age<input name="pet_age" maxlength="60" placeholder="About 10 years old"></label>
+<label>Species, breed or mix, if known<input name="pet_breed" maxlength="100" placeholder="Rabbit, cockatiel, bearded dragon, ragdoll, beagle mix…"></label>
+<label>Which pack interests you?<select name="pack"><option>Phone only — $19.99</option><option>Single portrait set — $29.99</option><option>Multi-pose set — $44.99</option><option>Pet Family — request a quote for two or more pets</option></select></label>
+<label>How should they look?<select name="appearance"><option>Match the attached photos, including age-related markings</option><option>Their current look — these photos are older</option><option>A younger version — I can send younger photos</option><option>Let's discuss before starting</option></select></label>
+<label>Collar or accessory color, if any<input name="collar_color" maxlength="80" placeholder="Royal blue, pink, no collar…"></label>
+<label>Collar style, if applicable<select name="collar_style"><option>No collar / not applicable</option><option>Simple flat collar</option><option>Match the collar in my photos</option><option>Collar with a small tag</option><option>No collar</option><option>Other — explain below</option></select></label>
+<label>Background theme<select name="theme"><option>Cream &amp; Hearts</option><option>Powder Blue &amp; Paws</option><option>Soft Sage &amp; Hearts</option><option>Help me choose</option></select></label>
+</div>
+<label>Features we must get right<textarea name="features" maxlength="1200" rows="3" placeholder="Distinctive colors or markings, feather patterns, scales, ear shape, tail details, or a tiny spot above the eye…"></textarea></label>
+<label>Expression and personality<textarea name="personality" maxlength="700" rows="2" placeholder="Sweet and sleepy, happy grin, serious little face, cute and sassy…"></textarea></label>
+<label>Favorite poses or anything to avoid<textarea name="poses" maxlength="700" rows="2" placeholder="Loves lying with chin on paws; please avoid a tongue-out smile. Multi-pose: sitting, standing, lounging or a playful stretch."></textarea></label>
+<label>Photo notes or other details<textarea name="notes" maxlength="1000" rows="3" placeholder="Which photo best shows their face? Are any mirrored? For a Pet Family quote, name each pet, describe their relative sizes and tell us which screens you want. Small tag lettering is subject to readability review."></textarea></label>
+<p>Before attaching photos, read our <a href="{{url_for('privacy')}}#pet-photos">photo privacy policy</a>. In your email, confirm: “I have permission to use these photos and agree to their use for this order, including processing through ChatGPT by OpenAI.” This permission is for fulfillment; it does not include public sharing or newsletter signup.</p>
+<p class="muted-note">This opens an email draft; it doesn't place an order or upload photos. Nothing is saved or sent by this page. Attach photos yourself in your email app. Only send photos you own or have permission to use. Marketing permission is requested separately.</p>
+<button class="button" type="button">Open email with my pet's details</button><p id="ypd-intake-status" role="status" aria-live="polite"></p>
+<noscript><p>Copy these answers into an email to <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>; the email-draft button needs JavaScript.</p></noscript>
+</form></details>
+      </details>
+    </div>
+  </section>
+
+  <section class="ypx-section ypx-close">
+    <img src="/static/ruxpin-spotlight/nigel-autumn.webp" width="258" height="560" loading="lazy" decoding="async" alt="Nigel's finished Autumn wallpaper">
+    <div>
+      <h2>Your favorite face, every time you unlock.</h2>
+      <div class="ypx-actions"><a class="ypx-primary" href="#choose">Choose your set</a><a class="ypx-text" href="/gifts">Giving it as a gift?</a></div>
+    </div>
+  </section>
+  <nav class="ypx-sticky" aria-label="Custom wallpaper actions">
+    <a class="ypx-primary" href="#pocket-star">Order · $19.99</a><a class="ypx-text" href="/preview-studio/beta">Free preview</a>
+  </nav>
+  <dialog id="ypd-image-dialog" class="ypd-image-dialog" aria-labelledby="ypd-image-caption"><button class="ypd-dialog-close" type="button" aria-label="Close enlarged image">Close ×</button><img id="ypd-image-full" alt=""><p id="ypd-image-caption"></p></dialog>
+</div>
+
+{% include '_ld_storefront_confidence_v35b.html' %}
+<!-- RUXPIN_SPOTLIGHT_START -->
+
+
+
+<!-- RUXPIN_SPOTLIGHT_END -->
+
+
+{% endblock %}

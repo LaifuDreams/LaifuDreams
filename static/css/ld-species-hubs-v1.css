@@ -1,0 +1,36 @@
+.ld-species-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 1.25rem auto;
+}
+#principal .ld-species-links { margin-inline: auto; }
+.ld-species-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.ld-species-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ld-species-page { max-width: 70rem; margin: 2rem auto 3rem; }
+.ld-species-page header { max-width: 42rem; margin: 0 0 1.4rem; }
+.ld-species-page h1 { margin: .7rem 0; }
+.ld-species-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--ld6-edge, currentColor);
+  border-radius: 1rem;
+  background: var(--ld6-panel, transparent);
+}
+.ld-species-card img { display: block; width: 100%; height: auto; }
+.ld-species-copy { padding: clamp(1rem, 4vw, 2.5rem); }
+.ld-species-copy h2 { margin-top: 0; }
+@media (max-width: 45rem) {
+  .ld-species-card { grid-template-columns: minmax(0, 1fr); }
+}

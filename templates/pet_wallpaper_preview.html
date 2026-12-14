@@ -1,0 +1,130 @@
+{# laifudreams:pet-wallpaper-preview v3 #}
+{% extends "base.html" %}
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pet-wallpaper-preview-v1.css', v='bd23bd3202') }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": {{ (canonical_url ~ '#webpage') | tojson }},
+      "url": {{ (canonical_url) | tojson }},
+      "name": "Free Pet Wallpaper Preview From Your Photo | LaifuDreams",
+      "description": "Turn a photo of your dog or cat into illustrated phone wallpaper. Try a free, private preview in the LaifuDreams Preview Studio.",
+      "inLanguage": "en",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": {{ (meta_image) | tojson }}
+      },
+      "breadcrumb": {
+        "@id": {{ (canonical_url ~ '#breadcrumb') | tojson }}
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ (canonical_url ~ '#breadcrumb') | tojson }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ (canonical_url[:-22] ~ '/') | tojson }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pet wallpaper preview",
+          "item": {{ (canonical_url) | tojson }}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<div class="ld-preview-landing">
+  <nav class="ld-preview-crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Pet wallpaper preview</li>
+    </ol>
+  </nav>
+
+  <section class="ld-preview-hero" aria-labelledby="ld-preview-title">
+    <div class="ld-preview-intro">
+      <p class="ld-preview-eyebrow">Free Preview Studio</p>
+      <h1 id="ld-preview-title">Turn your pet photo into illustrated phone wallpaper</h1>
+      <p class="ld-preview-lead">See what your dog or cat could look like as an illustrated lock screen. Start with one favorite photo and get a private, watermarked preview for free.</p>
+      <a class="ld-preview-cta" href="/preview-studio/beta">Create my free preview <span aria-hidden="true">→</span></a>
+      <p class="ld-preview-note">No purchase required. Preview spots are limited during beta.</p>
+    </div>
+    <figure class="ld-preview-example">
+      <img src="{{ url_for('static', filename=example_small) }}"
+           srcset="{{ url_for('static', filename=example_small) }} 420w, {{ url_for('static', filename=example_large) }} 840w"
+           sizes="(min-width: 900px) 420px, (min-width: 721px) 42vw, 92vw"
+           width="420" height="420" fetchpriority="high" decoding="async"
+           alt="Bernie’s original dog photo beside his illustrated portrait on a phone lock screen">
+      <figcaption>Bernie’s original photo and finished Pocket Star wallpaper.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ld-preview-section" aria-labelledby="ld-preview-steps">
+    <h2 id="ld-preview-steps">From favorite photo to lock screen</h2>
+    <ol class="ld-preview-steps">
+      <li><h3>Pick a clear photo</h3><p>Choose a photo that captures the expression you’d love to see on your phone.</p></li>
+      <li><h3>Choose a style</h3><p>Choose an available style, upload your photo and follow its progress in the studio.</p></li>
+      <li><h3>See your preview</h3><p>Review the watermarked artwork. If you love the look, explore a finished wallpaper sized for your phone.</p></li>
+    </ol>
+  </section>
+
+  <section class="ld-preview-section" aria-labelledby="ld-preview-tips">
+    <h2 id="ld-preview-tips">What makes a great pet wallpaper photo</h2>
+    <ul class="ld-preview-tips">
+      <li><strong>Face in focus</strong>Pick a sharp photo where you can see the eyes and any markings you want the illustration to capture.</li>
+      <li><strong>Soft, natural light</strong>Near a window is ideal. Harsh shadows across the face are harder to illustrate well.</li>
+      <li><strong>Eye level</strong>Try taking the photo at your pet’s eye level. Leave a little room around the head and ears for the portrait crop.</li>
+      <li><strong>Keep it natural</strong>Use a natural-looking photo with a clear view of your pet’s face.</li>
+    </ul>
+  </section>
+
+  <!-- LD-STOREFRONT-PRESENTATION-20261211 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-storefront-presentation-20261211.css') }}">
+<section class="ld-preview-section ld-preview-faq" aria-labelledby="ld-preview-questions">
+    <h2 id="ld-preview-questions">Before you upload</h2>
+    <details>
+      <summary>What’s free, and what’s included in a paid wallpaper?</summary>
+      <p>The studio gives you a private, watermarked preview. If you decide to order, Pocket Star starts at $19.99 for a finished phone wallpaper. <a href="/your-pet-dreams#choose">Compare custom wallpaper options</a>.</p>
+    </details>
+    <details>
+      <summary>Can I use a photo of my cat?</summary>
+      <p>Yes. Choose a clear photo of your cat with their face in focus. A favorite pose by a window is a great place to start.</p>
+    </details>
+    <details>
+      <summary>Who can see my photo, and how long is it kept?</summary>
+      <p>Your photo and preview are private. The LaifuDreams administrator may view them for quality checks and troubleshooting. Active copies of your photo and preview expire after seven days. You can delete them in the studio once processing finishes. Temporary processing files are scheduled for cleanup after 30 minutes when the generation queue is idle. Outages can delay cleanup. <a href="/preview-studio/beta">See the studio’s photo and privacy rules</a>.</p>
+    </details>
+    <details>
+      <summary>What kind of photo can I upload?</summary>
+      <p>Use one JPEG, PNG or WebP image up to 25 MiB and 50 megapixels. Choose a photo of your pet only, with no people, documents or sensitive information.</p>
+    </details>
+    <details>
+      <summary>What if today’s preview spots are full?</summary>
+      <p>Free spots reopen on a rolling 24-hour basis, so check back later or <a href="/contact?topic=preview-reopen">ask us to email you when previews reopen</a>. You can also <a href="/your-pet-dreams">see finished pet wallpaper examples</a> while you wait.</p>
+    </details>
+  </section>
+<details class="ld-clean-detail" id="ld-clean-photo-policies">
+  <summary>Photo privacy for free previews and custom orders</summary>
+  <h3>Free watermarked preview</h3>
+  <p>The Studio processes an optimized copy on LaifuDreams computers. The administrator can view uploads and results privately for quality or troubleshooting. Active copies expire after seven days, and you can delete them once processing finishes.</p>
+  <h3>Custom order</h3>
+  <p>LaifuDreams uses ChatGPT by OpenAI to help create your illustration from your photos. Active order files are deleted within 30 days after delivery or cancellation. The finished ZIP is kept for resends for up to 90 days after delivery. Email, backups, and providers have separate retention periods.</p>
+  <p><a href="/privacy">Read the privacy policy</a> · <a href="/your-pet-dreams#photo-privacy">How custom order photos are handled</a></p>
+</details>
+
+  <section class="ld-preview-section ld-preview-final" aria-labelledby="ld-preview-ready">
+    <h2 id="ld-preview-ready">Ready to see your pet illustrated?</h2>
+    <p>Pick a photo that makes you smile. See it as a wallpaper before you decide whether to order.</p>
+    <a class="ld-preview-cta" href="/preview-studio/beta">Create my free preview <span aria-hidden="true">→</span></a>
+  </section>
+</div>
+{% endblock %}

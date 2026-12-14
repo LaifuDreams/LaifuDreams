@@ -1,0 +1,42 @@
+{% extends 'base.html' %}{% block body %}
+<!-- LAIFUDREAMS-CHRISTMAS-COLLECTION-V1 -->
+{% if ld_christmas_featured is defined %}
+{% set native_videos = videos|rejectattr('id','equalto',ld_christmas_featured.id)|list %}
+{% set videos = ([ld_christmas_featured] + native_videos) if ld_christmas_active else (native_videos + [ld_christmas_featured]) %}
+{% endif %}
+
+{% if videos %}
+{% set video_list = namespace(items=[]) %}
+{% for video in videos %}
+  {% set video_list.items = video_list.items + [{
+    '@type': 'ListItem', 'position': loop.index, 'name': video.display_title,
+    'url': public_url(video.watch_url)
+  }] %}
+{% endfor %}
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org', '@type': 'ItemList',
+  'name': 'LaifuDreams Video Library', 'itemListElement': video_list.items
+}|tojson }}</script>
+{% endif %}
+
+
+<section class="vh-wrap" aria-labelledby="vh-title">
+<header class="vh-heading"><div><p class="vh-eyebrow">THE LAIFUDREAMS VIDEO LIBRARY</p><h1 id="vh-title">Little paws.<br>Big screen energy.</h1><p class="vh-lead">Pet adventures, dreamy transformations, and a little personality for your day.</p></div><a class="vh-text-link" href="https://www.youtube.com/@LaifuDreams" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a></header>
+{% include "christmas_collection/hub_banner.html" %}
+{% if videos %}{% set featured = videos[0] %}
+<a class="vh-feature" href="{{featured.watch_url}}"><div class="vh-feature-image"><img src="{{featured.thumbnail}}" width="480" height="360" fetchpriority="high" alt="{{featured.display_title}}"><span class="vh-play-icon" aria-hidden="true">▶</span></div><div class="vh-feature-copy"><p class="vh-eyebrow">IN THE SPOTLIGHT</p><span class="vh-chip">{{featured.category}}</span><h2>{{featured.display_title}}</h2><p>Settle in for a little LaifuDreams.</p><span class="vh-primary">Watch now <span aria-hidden="true">▶</span></span></div></a>
+<div class="vh-section-heading"><h2>Find your next favorite</h2><p>{{videos|length}} videos to explore</p></div>
+<div class="vh-toolbar"><div class="vh-filters" role="group" aria-label="Video categories"><button class="vh-filter is-active" type="button" data-filter="all" aria-pressed="true">All videos</button>{% for c in categories %}<button class="vh-filter" type="button" data-filter="{{c}}" aria-pressed="false">{{c}}</button>{% endfor %}</div><label class="vh-search-label">Search videos<input id="vh-search" type="search" placeholder="Try Golden, Corgi, or custom…" autocomplete="off"></label></div>
+<p class="vh-results" role="status" aria-live="polite">{{videos|length}} videos</p>
+<div class="vh-grid" id="vh-grid">{% for v in videos %}{% include 'video_hub/_card.html' %}{% endfor %}</div>
+<p class="vh-no-results" hidden>No matching videos. Try another search or category.</p><div class="vh-more-wrap"><button class="vh-primary vh-more" type="button" hidden>Load more videos</button></div>
+<noscript><p>All videos are shown. Open any thumbnail to watch.</p></noscript>
+{% else %}<p class="vh-empty">New videos are on their way.</p>{% endif %}
+<p><a class="vh-text-link" href="{{ url_for('dog_videos') }}">Watch the dog video playlist →</a></p>
+<section class="vh-copy" aria-labelledby="laifu-audit-hub-note">
+<h2 id="laifu-audit-hub-note">Find a clip to match what you’re looking for</h2>
+<p>Start with <a href="/videos/which-dog-breed-are-you-part-1">the first dog-breed quiz</a> if you want to guess from silhouettes. Pick a personality before the reveal, then see whether your friend picks the same answer for you. If you’re choosing pet art for a phone or computer, start with <a href="/videos/cute-dog-wallpapers-for-every-screen-laifudreams-wallpaper-dogs-zxwxi">the phone and desktop wallpaper preview</a>, which shows how the dogs are arranged on different displays.</p>
+<p>If you’re starting with a real pet photo, <a href="/videos/i-turned-my-dog-into-a-custom-phone-wallpaper-nw30s">watch Bernie’s photo-to-wallpaper example</a>. He makes it easy to see which details carry over to illustrated art. If you already have a photo in mind, look at how much of Bernie’s head and ears are visible in his reference. That makes it easier to judge if your photo has enough detail before you send it. The <a href="/guides/pet-photos">pet photo guide</a> explains what to look for if you want to try the same thing with your own companion.</p>
+</section>
+<aside class="vh-about"><div><p class="vh-eyebrow">FROM OUR SCREEN TO YOURS</p><h2>A little more LaifuDreams</h2><p>Discover pet-inspired wallpapers, meet the faces behind the artwork, or give your own companion the spotlight.</p></div><div class="vh-actions"><a href="/your-pet-dreams">Your Pet Dreams →</a><a href="/free-wallpapers">Free wallpapers →</a><a href="/blog">Read the journal →</a></div></aside>
+</section>{% endblock %}

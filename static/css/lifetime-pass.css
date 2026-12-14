@@ -1,0 +1,212 @@
+.lifetime-page {
+  max-width: 1100px;
+  margin: 24px auto 48px;
+}
+
+.lifetime-breadcrumb {
+  margin-bottom: 18px;
+}
+
+.lifetime-breadcrumb a,
+.lifetime-owned a,
+.lifetime-details a {
+  color: #813b63;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.lifetime-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 60px);
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #ead7e4;
+  border-radius: 28px;
+  background: linear-gradient(140deg, #fff6fc, #fffdf8);
+}
+
+.lifetime-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 16px 36px rgba(110, 50, 86, .15);
+}
+
+.lifetime-offer h1 {
+  margin: 0 0 14px;
+  color: #4c1e3b;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+.lifetime-intro {
+  margin: 0;
+  color: #5c4b57;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.55;
+}
+
+.lifetime-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 22px 0 16px;
+  color: #552345;
+}
+
+.lifetime-price strong {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.lifetime-buy {
+  min-height: 52px;
+  text-align: center;
+}
+
+.lifetime-owned {
+  margin: 14px 0 0;
+  color: #5c4b57;
+}
+
+.lifetime-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.lifetime-details section {
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  line-height: 1.55;
+}
+
+.lifetime-details h2,
+.lifetime-shop h2 {
+  margin: 0;
+  color: #4c1e3b;
+  font-size: 1.25rem;
+}
+
+.lifetime-details ul,
+.lifetime-details ol {
+  padding-inline-start: 1.25em;
+}
+
+.lifetime-details li + li {
+  margin-top: 6px;
+}
+
+.lifetime-details p:last-child {
+  margin-bottom: 0;
+}
+
+.lifetime-shop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding: 18px 22px;
+  margin: 0 0 22px;
+  border: 1px solid #ead7e4;
+  border-radius: 18px;
+  background: #fff6fc;
+}
+
+.lifetime-shop p {
+  margin: 5px 0 0;
+  color: #5c4b57;
+}
+
+@media (max-width: 720px) {
+  .lifetime-hero,
+  .lifetime-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lifetime-buy {
+    width: 100%;
+  }
+}
+
+.lifetime-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(148px, 228px);
+  align-items: center;
+  gap: clamp(18px, 4.5vw, 56px);
+  margin: 24px 0 32px;
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid #e8cce0;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #fff5fb 15%, #f6e5fc);
+}
+
+.lifetime-home-copy h2 {
+  margin: 0 0 8px;
+  color: #4c1e3b;
+  font-size: clamp(1.65rem, 4vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.lifetime-home-copy p {
+  margin: 0 0 12px;
+  max-width: 47ch;
+  color: #5c4b57;
+  line-height: 1.5;
+}
+
+.lifetime-home-copy .lifetime-home-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: #552345;
+}
+
+.lifetime-home-price strong {
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.lifetime-home-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(110, 50, 86, .18);
+}
+
+@media (max-width: 540px) {
+  .lifetime-home {
+    grid-template-columns: minmax(0, 1fr) minmax(90px, 34%);
+    align-items: start;
+    gap: 14px;
+  }
+
+  .lifetime-home-copy h2 {
+    font-size: 1.5rem;
+  }
+
+  .lifetime-home-copy .button {
+    text-align: center;
+  }
+}
+
+@media (max-width: 350px) {
+  .lifetime-home {
+    grid-template-columns: 1fr;
+  }
+
+  .lifetime-home-cover {
+    width: min(100%, 180px);
+  }
+}

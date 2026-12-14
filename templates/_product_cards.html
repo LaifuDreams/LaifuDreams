@@ -1,0 +1,25 @@
+{% macro product_cards(products, clean=false) %}
+<div class="product-grid ld-v4-catalog">
+  {% for p in products %}
+  <article class="product-card" data-ld-item-id="{{ p['id'] }}" data-ld-item-price="{{ '%.2f'|format(p['price_cents'] / 100) }}">
+    <a class="product-image" href="{{url_for('product',slug=p['slug'])}}">
+      {% if p['preview_filename'] %}{% set preview = responsive_preview(p['preview_filename']) %}<img src="{{preview['src']}}"{% if preview['srcset'] %} srcset="{{preview['srcset']}}" sizes="(max-width:850px) calc((100vw - 66px)/2), (max-width:1260px) calc((100vw - 84px)/3), 392px"{% endif %} alt="{{p['title']}}" width="{{preview['width']}}" height="{{preview['height']}}" loading="lazy" decoding="async">{% else %}<div class="image-placeholder">Preview coming soon</div>{% endif %}
+      {% if not clean and p['featured'] %}<span class="featured-badge">Featured</span>{% endif %}
+      {% if not clean and is_new_product(p['created_at']) %}<span class="new-badge">New</span>{% endif %}
+    </a>
+    <div class="product-card-body">
+      {% if not clean and p['category_name'] and p['category_visible'] %}<a class="eyebrow" href="{{url_for('category',slug=p['category_slug'])}}">{{p['category_name']}}</a>{% endif %}
+      <h{{3 if clean else 2}}><a href="{{url_for('product',slug=p['slug'])}}">{{p['title']}}</a></h{{3 if clean else 2}}>
+      <div class="product-meta"><strong>{{p['price_cents']|money}}</strong>{% if not clean %}<span>{{ 'Instant download' if p['payhip_url'] else 'Coming soon' }}</span>{% elif not p['payhip_url'] %}<span>Coming soon</span>{% endif %}</div>{% if p['slug'] in ['basset-hound-dreams-wallpaper-pack', 'beagle-dreams-wallpaper-pack', 'cane-corso-dreams-wallpaper-pack', 'cavalier-dreams-wallpaper-pack', 'chihuahua-dreams-wallpaper-pack', 'corgi-dreams-wallpaper-pack', 'dachshund-dreams-wallpaper-pack', 'dog-dreams-ultimate-wallpaper-bundle-volume-1', 'dog-dreams-ultimate-wallpaper-bundle-volume-2', 'english-mastiff-dreams-wallpaper-pack', 'frenchie-dreams-wallpaper-pack', 'german-shepherd-dreams-wallpaper-pack', 'golden-retriever-dreams-wallpaper-pack', 'labrador-dreams-wallpaper-pack', 'pigeon-dreams-wallpaper-pack', 'pitbull-dreams-wallpaper-pack', 'pomeranian-dreams-wallpaper-pack', 'poodle-dreams-wallpaper-pack', 'ragdoll-dreams-fluffy-edition', 'shiba-inu-dreams-wallpaper-pack', 'shih-tzu-dreams-wallpaper-pack', 'siberian-husky-dreams-wallpaper-pack', 'single-poodle-wallpaper-pack'] %}<p class="ld-storefront-disclosure">AI-assisted artwork{% if p['slug'] in ['ragdoll-dreams-fluffy-edition', 'cavalier-dreams-wallpaper-pack'] %}, personally reviewed{% endif %}.</p>{% endif %}
+      {# LD-STOREFRONT-V1 #}
+      <div class="ld-storefront-specs">
+        <p>{{ p['formats']|default('', true) or 'See listing for file formats' }} · Digital download · <a href="{{ url_for('license_page') }}">Personal use</a></p>
+        {% set lines = storefront_spec_lines(p['includes_text']|default('', true)) %}
+        {% if lines %}<details><summary>{% if p['category_slug'] == 'bundles' %}Included collections{% else %}Included files &amp; sizes{% endif %}</summary><ul>{% for line in lines %}{% if line.strip() %}<li>{{line}}</li>{% endif %}{% endfor %}</ul></details>{% endif %}
+      </div>
+
+    </div>
+  </article>
+  {% else %}<div class="empty">No products here yet — more dreams are on the way.</div>{% endfor %}
+</div>
+{% endmacro %}

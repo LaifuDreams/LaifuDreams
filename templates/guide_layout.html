@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block body %}
+<!-- LD article schema V1 -->
+{% set ld_dates = {"/guides/bernie-and-jean-pierre": "2026-10-28", "/guides/pet-photos": "2026-10-28", "/guides/print-your-pet-wallpapers": "2026-12-01", "/guides/wallpaper-cropping": "2026-10-28", "/guides/wallpaper-setup": "2026-10-28"} %}
+{% set ld_date = ld_dates.get(request.path) %}
+{% set ld_article = {'@context':'https://schema.org','@type':'Article','headline':guide['title'],'description':guide['summary'],'mainEntityOfPage':canonical_url,'author':{'@type':'Organization','name':'LaifuDreams','url':public_url('/about' if guide_slug == 'wallpaper-setup' else '/')},'publisher':{'@id':public_url('/#organization')}} %}
+{% if ld_date %}{% set ld_article = dict(ld_article, datePublished=ld_date) %}{% endif %}
+<script type="application/ld+json">{{ ld_article|tojson }}</script>
+<script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':public_url('/')},{'@type':'ListItem','position':2,'name':'Guides','item':public_url('/guides')},{'@type':'ListItem','position':3,'name':guide['title'],'item':canonical_url}]}|tojson }}</script>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{url_for('home')}}">Home</a></li><li><a href="{{url_for('wallpaper_guides')}}">Guides</a></li><li aria-current="page">{{guide['title']}}</li></ol></nav>
+<article class="resource-article">
+<header class="resource-heading"><span class="eyebrow">{{guide['label']}}</span><h1>{{guide['title']}}</h1><p class="resource-lead">{{guide['summary']}}</p><p class="resource-byline">{% if guide_slug == 'wallpaper-setup' %}By <a href="{{ url_for('about') }}">LaifuDreams</a>{% else %}LaifuDreams{% endif %} · {{guide['minutes']}} read{% if ld_date %} · Published <time datetime="{{ ld_date }}">{{ ld_date }}</time>{% endif %}</p></header>
+<div class="resource-body">{% block guide_content %}{% endblock %}</div>
+<footer class="resource-next"><h2>Keep exploring</h2><div class="resource-next-links">{% for slug,item in guides.items() %}{% if slug != guide_slug %}<a href="{{url_for('wallpaper_guide',slug=slug)}}">{{item['title']}} →</a>{% endif %}{% endfor %}<a href="{{url_for('free_wallpapers')}}">Try free wallpaper samples →</a></div></footer>
+</article>
+{% endblock %}

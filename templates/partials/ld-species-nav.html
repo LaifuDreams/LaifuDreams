@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-species-hubs-v1.css') }}">
+<nav class="ld-pet-discovery ld-species-links" aria-label="{{ 'Fondos por tipo de mascota' if species_es else 'Browse wallpapers by pet' }}">
+  <strong>{{ 'Encuentra tu mascota favorita:' if species_es else 'Find your favorite pet:' }}</strong>
+  <a href="{{ '/es/fondos-de-perros/razas' if species_es else '/dog-wallpapers/breeds' }}">{{ 'Perros' if species_es else 'Dogs' }}</a>
+  {% if species_es or cat_wallpaper_packs() %}
+  <a href="{{ '/es/fondos-de-gatos' if species_es else '/cat-wallpapers' }}">{{ 'Gatos' if species_es else 'Cats' }}</a>
+  {% endif %}
+  <a href="{{ '/es/fondos-de-aves' if species_es else '/bird-wallpapers' }}">{{ 'Aves' if species_es else 'Birds' }}</a>
+  <a href="{{ '/es/fondos-de-peces' if species_es else '/fish-wallpapers' }}">{{ 'Peces' if species_es else 'Fish' }}</a>
+</nav>

@@ -1,0 +1,13 @@
+#categories .homepage-catalog-cta {
+  display: flex;
+  justify-content: center;
+  margin-block-start: clamp(16px, 3vw, 24px);
+}
+#categories .homepage-catalog-cta .button {
+  min-block-size: 44px;
+}
+@media (max-width: 760px) {
+  #main-content .pocket-star-home .pocket-star-reveal {
+    width: min(100%, 420px);
+  }
+}

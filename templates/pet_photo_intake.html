@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{ 'es' if ld.es else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Securely submit your pet photos for your personalized LaifuDreams wallpaper. Use your private access code to upload photos for your paid custom order.">
+  <title>{% if ld.es %}Subir fotos · LaifuDreams{% else %}Send your pet photos | LaifuDreams{% endif %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pet-photo-intake.css', v='photo-final-v1') }}">
+  {% if stage == 'access' %}<script defer src="{{ url_for('static', filename='js/pet-photo-intake.js') }}"></script>{% endif %}
+
+  <link rel="icon" type="image/x-icon" href="/static/brand/puppy-heart-round-v1/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/brand/puppy-heart-round-v1/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/puppy-heart-round-v1/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/brand/puppy-heart-round-v1/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/brand/puppy-heart-round-v1/favicon-64x64.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/brand/puppy-heart-round-v1/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/static/brand/puppy-heart-v1/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/static/brand/puppy-heart-v1/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/static/brand/puppy-heart-v1/apple-touch-icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/puppy-heart-v1/apple-touch-icon.png">
+  <link rel="mask-icon" href="/static/brand/puppy-heart-v1/safari-pinned-tab.svg" color="#B82359">
+  <link rel="manifest" href="/static/brand/puppy-heart-v1/site.webmanifest">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/portal-brand-v1.css') }}"><script src="/static/js/ld-theme-1.js"></script><link rel="stylesheet" href="/static/css/ld-global-1.css?v=design-stability-v2">
+<script defer src="/static/js/ld-global-1.js"></script>
+</head>
+<body class="ld-portal"><a class="ld-skip" href="#ld-intake">{{ ld_t('Skip to content') }}</a>{% include "partials/laifudreams-public-header.html" %}
+<main id="ld-intake">
+  <!-- LAIFUDREAMS-PHOTO-FINAL-V1 -->
+  
+  {% if stage == 'received' %}
+  <h1>{{ ld_t('We received your pet photos.') }}</h1>
+  <p>{{ ld_t('We’ll check that the photos are usable for your order. Your preview arrives within 3–5 business days after we confirm payment and usable photos. Look for our reply at the email used on your Payhip order.') }}</p>
+  {% elif stage == 'upload' %}
+  <h1>{{ ld_t('Send your pet photos') }}</h1>
+  {% if message %}<p class="intake-error" role="alert">{{ ld_t(message) }}</p>{% endif %}
+  <form method="post" action="{{ url_for('pet_photos.upload') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="pet-photos">{{ ld_t('Choose 1–3 clear photos') }}</label>
+    <p id="photo-requirements">{{ ld_t('Still JPG, PNG or WebP, up to 3 MB and 26 megapixels each. Pick photos that show your pet’s face and markings. On iPhone, choose photos from your library. If they’re HEIC, export a JPG or contact us for help.') }}</p>
+    <input id="pet-photos" name="photos" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="photo-requirements" multiple required>
+    <label for="phone-model">{{ ld_t('Phone model (for Pocket Star)') }}</label>
+    <input id="phone-model" name="phone_model" type="text" maxlength="80" aria-describedby="phone-help">
+    <p id="phone-help">{{ ld_t('For example, iPhone 15 Pro Max. Skip this for other packages.') }}</p>
+    <label for="photo-notes">{{ ld_t('Pet name, preferred theme or features to match (optional)') }}</label>
+    <textarea id="photo-notes" name="notes" maxlength="600" rows="3"></textarea>
+    <p>{{ ld_t('Read our ') }}<a href="{{ '/es/privacidad' if ld.es else url_for('privacy') + '#pet-photos' }}">{{ ld_t('photo privacy and AI processing policy') }}</a>.</p>
+    <label class="intake-permission"><input type="checkbox" name="photo_permission" value="yes" required><span>{{ ld_t('I have permission to use these photos and agree to their use for this order, including processing through ChatGPT by OpenAI.') }}</span></label>
+    <button type="submit">{{ ld_t('Send my photos') }}</button>
+  </form>
+  {% elif stage == 'access' %}
+  <h1>{{ ld_t('Open your private upload') }}</h1>
+  <p>{{ ld_t('Use the access code from the email we sent about your paid custom order.') }}</p>
+  {% if message %}<p class="intake-error" role="alert">{{ ld_t(message) }}</p>{% endif %}
+  <form method="post" action="{{ url_for('pet_photos.access') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="upload-code">{{ ld_t('Access code') }}</label>
+    <input id="upload-code" name="code" type="password" maxlength="43" autocomplete="off" spellcheck="false" required>
+    <button type="submit">{{ ld_t('Continue to upload') }}</button>
+  </form>
+  {% else %}
+  <h1>{{ ld_t('Photo upload help') }}</h1>
+  <p class="intake-error" role="alert">{{ ld_t(message) }}</p>
+  {% endif %}
+  <p class="intake-support">{{ ld_t('Need help? Email ') }}<a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>{{ ld_t(' with your Payhip order reference.') }}</p>
+
+{# LD-GROWTH-V3-4A #}
+<section id="ld-intake-order-help" aria-labelledby="ld-intake-order-help-title">
+<h2 id="ld-intake-order-help-title">{{ ld_t("Already ordered? We're here to help.") }}</h2>
+
+<details><summary>{{ ld_t('Missing, expired or used upload invitation?') }}</summary>
+<p>{{ ld_t('Check your inbox and spam folder for our invitation. If it is missing or no longer works, email us from the address used at Payhip checkout. Include your order reference and package. We will review your purchase and help you with the next step, including discounted orders.') }}</p>
+<p><a href="mailto:contact@laifudreams.com?subject=Custom%20order%20-%20upload%20invitation%20help&amp;body=Payhip%20order%20reference%3A%20%0APackage%3A%20%0AHow%20can%20we%20help%3F%20%0A%0APlease%20reply%20to%20the%20email%20address%20associated%20with%20my%20order.">{{ ld_t('Request invitation help by email') }}</a></p></details>
+<details><summary>{{ ld_t('Need an order update or a delivery resend?') }}</summary>
+<p>{{ ld_t('If you have already submitted your photos, you do not need to order again. Contact us from your checkout email with your order reference. We can review your order and advise you about preview, approval or delivery.') }}</p>
+<p><a href="mailto:contact@laifudreams.com?subject=Custom%20order%20-%20status%20or%20delivery%20help&amp;body=Payhip%20order%20reference%3A%20%0APackage%3A%20%0AHow%20can%20we%20help%3F%20%0A%0APlease%20reply%20to%20the%20email%20address%20associated%20with%20my%20order.">{{ ld_t('Ask about my order by email') }}</a></p></details>
+<p>{{ ld_t('Support: ') }}<a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>{{ ld_t('. Never send passwords, access codes or payment card details. No photos are needed for an invitation or status request.') }}</p>
+<p id="ld-my-pet-dream-link"><a href="{{ url_for('my_pet_dream_v34b.status') }}" >{{ ld_t('My Pet Dream — view your order status') }}</a>{{ ld_t(' if you have received a separate tracking code. If you do not have one, contact support from your checkout email. Tracking updates are entered manually; your photo upload invitation is separate.') }}</p>
+</section>
+
+</main>
+
+<!-- LAIFUDREAMS-PHOTO-NAV-V2 -->
+
+
+{% include "partials/ld-footer.html" %}</body>
+</html>

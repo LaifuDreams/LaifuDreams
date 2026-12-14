@@ -1,0 +1,73 @@
+{% extends 'base.html' %}{% block body %}
+{% if message is defined %}
+<section class="admin-head">
+  <div><span class="eyebrow">ADMIN · {{'READ' if message['is_read'] else 'UNREAD'}}</span><h1>{{message['subject']}}</h1></div>
+  <a class="button" href="{{url_for('admin_requests',status=status_filter,type=type_filter)}}">← Back to requests</a>
+</section>
+<section class="prose">
+  <h2>{{'Wallpaper request' if message['request_type']=='wallpaper' else 'Support message'}}</h2>
+  <p><strong>From:</strong> {{message['name'] or 'Anonymous'}}<br><strong>Email:</strong> {{message['email'] or 'No email supplied'}}<br><strong>Received:</strong> {{message['created_at']}}</p>
+  {% if message['breed_theme'] %}<p><strong>Breed or theme:</strong> {{message['breed_theme']}}</p>{% endif %}
+  <h2>Message</h2>
+  <div class="refresh-current-description">{{message['message']}}</div>
+  <p class="muted-note">Opening a message leaves its status unchanged. Mark it read when you have reviewed it.</p>
+  <div class="admin-actions">
+    <form method="post" action="{{url_for('admin_request_action',request_id=message['id'],action='unread' if message['is_read'] else 'read')}}">
+      <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+      <input type="hidden" name="next" value="{{url_for('admin_request_detail',request_id=message['id'],status=status_filter,type=type_filter)}}">
+      <button class="button" type="submit">Mark {{'unread' if message['is_read'] else 'read'}}</button>
+    </form>
+    <form method="post" action="{{url_for('admin_request_action',request_id=message['id'],action='delete')}}" data-confirm-message="Delete this contact request? This cannot be undone.">
+      <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+      <input type="hidden" name="next" value="{{url_for('admin_requests',status=status_filter,type=type_filter)}}">
+      <button class="button" type="submit">Delete</button>
+    </form>
+  </div>
+</section>
+{% else %}
+
+<section class="admin-head">
+  <div><span class="eyebrow">ADMIN</span><h1>Contact & Requests</h1><p class="muted-note">{{unread_count}} unread request{{'' if unread_count==1 else 's'}}.</p></div>
+  <div class="admin-actions">
+    <a class="button" href="{{url_for('admin')}}">Products</a>
+    <a class="button" href="{{url_for('admin_categories')}}">Categories</a>
+    
+    <a class="button primary" href="{{url_for('admin_requests')}}">Requests</a>
+    <form action="{{url_for('admin_logout')}}" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="button" type="submit">Log out</button></form>
+  </div>
+</section>
+
+<nav class="filter-row" aria-label="Request status">
+  <a class="{{'active' if status_filter=='unread' else ''}}" href="{{url_for('admin_requests',status='unread',type=type_filter)}}">Unread</a>
+  <a class="{{'active' if status_filter=='read' else ''}}" href="{{url_for('admin_requests',status='read',type=type_filter)}}">Read</a>
+  <a class="{{'active' if status_filter=='all' else ''}}" href="{{url_for('admin_requests',status='all',type=type_filter)}}">All</a>
+</nav>
+<nav class="filter-row" aria-label="Request type">
+  <a class="{{'active' if type_filter=='all' else ''}}" href="{{url_for('admin_requests',status=status_filter,type='all')}}">All types</a>
+  <a class="{{'active' if type_filter=='support' else ''}}" href="{{url_for('admin_requests',status=status_filter,type='support')}}">Support</a>
+  <a class="{{'active' if type_filter=='wallpaper' else ''}}" href="{{url_for('admin_requests',status=status_filter,type='wallpaper')}}">Wallpaper requests</a>
+</nav>
+
+<div class="admin-table-wrap"><table class="admin-table mobile-readable-table" role="table"><thead><tr><th>Status</th><th>Received</th><th>Type</th><th>From</th><th>Request</th><th>Message</th><th>Actions</th></tr></thead><tbody>
+{% for r in requests %}
+<tr>
+  <td data-label="Status"><strong>{{'Read' if r['is_read'] else 'Unread'}}</strong></td>
+  <td data-label="Received (UTC)">{{r['created_at']}}</td>
+  <td data-label="Type">{{'Wallpaper request' if r['request_type']=='wallpaper' else 'Support'}}</td>
+  <td data-label="From"><strong>{{r['name'] or 'Anonymous'}}</strong><small>{{r['email'] or 'No email supplied'}}</small></td>
+  <td data-label="Request"><strong><a href="{{url_for('admin_request_detail',request_id=r['id'],status=status_filter,type=type_filter)}}">{{r['subject']}}</a></strong>{% if r['breed_theme'] %}<small>Breed/theme: {{r['breed_theme']}}</small>{% endif %}</td>
+  <td data-label="Message"><span class="request-snippet">{{r['message']|truncate(140)}}</span> <a class="request-read-link" href="{{url_for('admin_request_detail',request_id=r['id'],status=status_filter,type=type_filter)}}">Read message</a></td>
+  <td class="row-actions" data-label="Actions">
+    {% if r['is_read'] %}
+    <form method="post" action="{{url_for('admin_request_action',request_id=r['id'],action='unread')}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input type="hidden" name="next" value="{{url_for('admin_requests',status=status_filter,type=type_filter)}}"><button type="submit">Unread</button></form>
+    {% else %}
+    <form method="post" action="{{url_for('admin_request_action',request_id=r['id'],action='read')}}"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input type="hidden" name="next" value="{{url_for('admin_requests',status=status_filter,type=type_filter)}}"><button type="submit">Read</button></form>
+    {% endif %}
+    <form method="post" action="{{url_for('admin_request_action',request_id=r['id'],action='delete')}}" data-confirm-message="Delete this contact request? This cannot be undone."><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input type="hidden" name="next" value="{{url_for('admin_requests',status=status_filter,type=type_filter)}}"><button type="submit">Delete</button></form>
+  </td>
+</tr>
+{% else %}<tr><td colspan="7">No requests match these filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+<script src="{{url_for('static',filename='js/admin.js',v='1')}}" defer></script>
+{% endblock %}

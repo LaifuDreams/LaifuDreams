@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block body %}
+<link rel="stylesheet" href="/static/css/laifu-gap-guides-v1.css">
+{% if gap_page %}
+<!-- LaifuDreams keyword guide structured data V1 -->
+{% set guide_url = canonical_url|default(public_url(request.path), true) %}
+{% set guide_schema = {'@context':'https://schema.org','@type':'WebPage','@id':guide_url,'url':guide_url,'name':gap_page.title,'description':gap_page.intro,'isPartOf':{'@id':public_url('/#website')}} %}
+{% if gap_page.image %}
+{% set image_url = gap_page.image.preview if gap_page.image.preview.startswith('https://') else public_url(gap_page.image.preview) %}
+{% set guide_schema = dict(guide_schema, primaryImageOfPage={'@type':'ImageObject','contentUrl':image_url,'caption':gap_page.image.alt}) %}
+{% endif %}
+<script type="application/ld+json">{{ guide_schema|tojson }}</script>
+
+<!-- LD wallpaper guide schema V2 -->
+{% if request.path in ['/bichon-frise-poodle-mix', '/poochon-white'] %}
+{% set wallpaper_article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': guide_url ~ '#article',
+    'headline': gap_page.title,
+    'description': gap_page.intro,
+    'mainEntityOfPage': {'@id': guide_url},
+    'publisher': {'@id': public_url('/#organization')},
+    'inLanguage': 'en-US'
+} %}
+{% if gap_page.image %}
+{% set wallpaper_article = dict(wallpaper_article, image=image_url) %}
+{% endif %}
+<script type="application/ld+json">{{ wallpaper_article|tojson }}</script>
+{% endif %}
+
+<!-- LD article schema V1 -->
+{% set ld_dates = {"/artist-dog-portraits": "2026-12-06", "/bichon-poodle": "2026-12-06", "/dog-breed-bichon-poodle-cross": "2026-12-06", "/dog-painted-portraits": "2026-12-06", "/gift-for-someone-who-lost-a-dog": "2026-12-06", "/gifts-for-person-whose-dog-died": "2026-12-06", "/what-is-a-cavoodle-dog": "2026-12-06", "/what-is-a-spoodle": "2026-12-06"} %}
+{% set ld_date = ld_dates.get(request.path) %}
+{% if request.path in ['/dog-breed-bichon-poodle-cross', '/artist-dog-portraits', '/bichon-poodle', '/gift-for-someone-who-lost-a-dog', '/what-is-a-cavoodle-dog', '/what-is-a-spoodle', '/gifts-for-person-whose-dog-died', '/dog-painted-portraits'] %}
+{% set ld_article = {"@context":"https://schema.org","@type":"Article","headline":gap_page.title,"description":gap_page.intro,"mainEntityOfPage":canonical_url,"publisher":{"@id":public_url("/#organization")}} %}
+{% if ld_date %}{% set ld_article = dict(ld_article, datePublished=ld_date) %}{% endif %}
+<script type="application/ld+json">{{ ld_article|tojson }}</script>
+{% endif %}
+<article class="gap-guide">
+  <p class="gap-crumb"><a href="/pet-art-guides">← Pet art &amp; breed guides</a></p>
+  <header><h1>{{ gap_page.title }}</h1><p>{{ gap_page.intro }}</p>{% if ld_date and request.path in ['/dog-breed-bichon-poodle-cross', '/artist-dog-portraits', '/bichon-poodle', '/gift-for-someone-who-lost-a-dog', '/what-is-a-cavoodle-dog', '/what-is-a-spoodle', '/gifts-for-person-whose-dog-died', '/dog-painted-portraits'] %}<p>Published <time datetime="{{ ld_date }}">{{ ld_date }}</time></p>{% endif %}</header>
+  {% if gap_page.image %}
+  <figure class="gap-wallpaper">
+    <img src="{{ gap_page.image.preview }}" width="360" height="640" alt="{{ gap_page.image.alt }}" decoding="async">
+    <figcaption><a class="button" href="{{ gap_page.image.full }}" download>Download this wallpaper</a>
+      <span>1080 × 1920 WebP · Personal use</span></figcaption>
+  </figure>
+  {% endif %}
+  {% for heading, copy in gap_page.sections %}
+  <section><h2>{{ heading }}</h2><p>{{ copy }}</p></section>
+  {% endfor %}
+  <nav aria-label="Related guides">
+    <h2>Keep exploring</h2>
+    <ul>{% for label, href in gap_page.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+  </nav>
+</article>
+{% else %}
+{% set ld_items = namespace(items=[]) %}
+{% for heading, pages in gap_groups.items() %}{% for page in pages %}
+{% set ld_items.items = ld_items.items + [{'@type':'ListItem','position':ld_items.items|length + 1,'url':public_url(page.path),'name':page.title}] %}
+{% endfor %}{% endfor %}
+<script type="application/ld+json">{{ {'@context':'https://schema.org','@type':'CollectionPage','name':'Dog wallpaper, pet art and gift guides','url':canonical_url,'mainEntity':{'@type':'ItemList','itemListElement':ld_items.items}}|tojson }}</script>
+<section class="gap-guide" aria-labelledby="gap-hub-title">
+  <header><h1 id="gap-hub-title">Dog wallpaper, pet art and gift guides</h1>
+{% if request.path.rstrip('/') in ['/pet-art-guides'] %}
+
+<link rel="stylesheet" href="/static/keyword-gap/breed-guides-v2-readable-v4.css"><section class="ldbg-v2 ldbg-hub" data-ld-breed-v2="hub" aria-label="Illustrated breed wallpaper library"><img class="ldbg-hero" src="/static/keyword-gap/breed-guides-hero-v2.webp" srcset="/static/keyword-gap/breed-guides-hero-v2-small.webp 720w, /static/keyword-gap/breed-guides-hero-v2.webp 1440w" sizes="(max-width: 760px) 100vw, 1080px" width="1440" height="810" alt="Four cheerful illustrated dogs with curly coats, pastel hearts, bones and paw prints" decoding="async" fetchpriority="high"><p class="ldbg-eyebrow">LAIFUDREAMS BREED LIBRARY</p><h2>Find a little more joy for your screen</h2><p>Meet popular Poodle mixes, compare their names and discover six free illustrated phone wallpapers. Each guide explains the breed or mix and includes its own downloadable design.</p><div class="ldbg-grid"><a class="ldbg-card" href="/bichon-poodle"><img src="/static/keyword-gap/bichon-poodle-wallpaper-preview.webp" width="360" height="640" loading="lazy" decoding="async" alt="Cream Poochon with a blue collar on a peach patterned background"><span class="ldbg-card-copy"><span class="ldbg-tag">Free phone wallpaper</span><span class="ldbg-card-title">Bichon Poodle (Poochon)</span><span class="ldbg-desc">Cream curls on peach</span><span class="ldbg-action">Explore guide &rarr;</span></span></a><a class="ldbg-card" href="/bichon-frise-poodle-mix"><img src="/static/keyword-gap/bichon-frise-poodle-mix-wallpaper-preview.webp" width="360" height="640" loading="lazy" decoding="async" alt="Apricot Poochon on dusty rose with hearts and paw prints"><span class="ldbg-card-copy"><span class="ldbg-tag">Free phone wallpaper</span><span class="ldbg-card-title">Bichon Frise Poodle Mix</span><span class="ldbg-desc">Apricot curls on dusty rose</span><span class="ldbg-action">Explore guide &rarr;</span></span></a><a class="ldbg-card" href="/dog-breed-bichon-poodle-cross"><img src="/static/keyword-gap/dog-breed-bichon-poodle-cross-wallpaper-preview.webp" width="360" height="640" loading="lazy" decoding="async" alt="Cream Poochon on pastel blue with bones and flowers"><span class="ldbg-card-copy"><span class="ldbg-tag">Free phone wallpaper</span><span class="ldbg-card-title">Bichon Poodle Cross</span><span class="ldbg-desc">Meet the mix and explore its names</span><span class="ldbg-action">Explore guide &rarr;</span></span></a><a class="ldbg-card" href="/poochon-white"><img src="/static/keyword-gap/poochon-white-wallpaper-preview.webp" width="360" height="640" loading="lazy" decoding="async" alt="White Poochon with a pink collar on soft lilac"><span class="ldbg-card-copy"><span class="ldbg-tag">Free phone wallpaper</span><span class="ldbg-card-title">White Poochon</span><span class="ldbg-desc">Fluffy white curls on lilac</span><span class="ldbg-action">Explore guide &rarr;</span></span></a><a class="ldbg-card" href="/what-is-a-spoodle"><img src="/static/keyword-gap/spoodle-wallpaper-preview.webp" width="360" height="640" loading="lazy" decoding="async" alt="Apricot Cockapoo on peach and blue with hearts and paws"><span class="ldbg-card-copy"><span class="ldbg-tag">Free phone wallpaper</span><span class="ldbg-card-title">Spoodle (Cockapoo)</span><span class="ldbg-desc">Cocker Spaniel and Poodle cross</span><span class="ldbg-action">Explore guide &rarr;</span></span></a><a class="ldbg-card" href="/what-is-a-cavoodle-dog"><img src="/static/keyword-gap/cavoodle-dog-wallpaper-preview.webp" width="360" height="640" loading="lazy" decoding="async" alt="Chestnut and white Cavapoo on pink with paw prints and flowers"><span class="ldbg-card-copy"><span class="ldbg-tag">Free phone wallpaper</span><span class="ldbg-card-title">Cavoodle (Cavapoo)</span><span class="ldbg-desc">Cavalier King Charles Spaniel and Poodle cross</span><span class="ldbg-action">Explore guide &rarr;</span></span></a></div><div class="ldbg-promos"><section><h2>More dog wallpaper packs</h2><p>Explore ready-made designs for phones, tablets and desktops, including Poodle Dreams.</p><a class="ldbg-readable-link" href="/shop">Browse wallpaper packs &rarr;</a></section><section><h2>Make it your own pet</h2><p>Turn a favorite photo into a personalized illustrated wallpaper, made for your screen.</p><a class="ldbg-readable-link" href="/your-pet-dreams">Explore custom pet art &rarr;</a></section></div><p class="ldbg-more"><a href="/blog/do-poodles-shed">Do Poodles shed? Read our coat-care guide</a> &middot; <a href="/blog">Explore the Journal</a></p></section>
+
+{% endif %}
+
+  <p>Find a wallpaper by breed, see how a dog’s photo becomes a portrait, or choose a thoughtful way to remember someone’s pet.</p></header>
+  {% for heading, pages in gap_groups.items() %}
+  <section><h2>{{ heading }}</h2><ul>
+    {% for page in pages %}<li><a href="{{ page.path }}">{{ page.title }}</a></li>{% endfor %}
+  </ul></section>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+<section class="ld-home-shared section-block ld-order-steps"
+         aria-labelledby="ld-steps-title">
+  <h2 id="ld-steps-title">{% if ld_home_es %}Cómo se hace un pedido personalizado{% else %}How custom orders work{% endif %}</h2>
+  <details class="ld-clean-detail"><summary>{% if ld_home_es %}Del pago al fondo terminado{% else %}From checkout to finished wallpaper{% endif %}</summary>
+  <ol class="ld-clean-flow">
+  <li>{% if ld_home_es %}Elige un paquete y paga mediante Payhip.{% else %}Choose a package and pay through Payhip.{% endif %}</li>
+  <li>{% if ld_home_es %}Envía de una a tres fotos nítidas de tu mascota.{% else %}Send one to three clear pet photos.{% endif %}</li>
+  <li>{% if ld_home_es %}Revisa el diseño incluido en tu pedido.{% else %}Review the design included with your order.{% endif %}</li>
+  <li>{% if ld_home_es %}Recibe los archivos de tu fondo terminado.{% else %}Get your finished wallpaper files.{% endif %}</li>
+</ol>
+  <p><a href="{% if ld_home_es %}/es/retratos-personalizados-de-mascotas{% else %}/your-pet-dreams#send-photos{% endif %}">{% if ld_home_es %}Instrucciones del pedido y las fotos{% else %}Order and photo instructions{% endif %}</a>{% if ld_home_es %} · <a href="/es/entrega">Consultar los plazos y la entrega</a>{% endif %}</p></details>
+</section>
+
+

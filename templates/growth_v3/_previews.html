@@ -1,0 +1,16 @@
+<div class="product-grid">
+  {% for pack in hub_packs %}
+  <article class="product-card">
+    <a class="product-image" href="{{ url_for('product', slug=pack.slug) }}">
+      <img src="{{ pack.preview.src }}"{% if pack.preview.srcset %}
+           srcset="{{ pack.preview.srcset }}" sizes="(max-width:850px) calc((100vw - 66px)/2), 392px"{% endif %}
+           width="{{ pack.preview.width }}" height="{{ pack.preview.height }}"
+           alt="{{ pack.alt }}" loading="lazy" decoding="async">
+    </a>
+    <div class="product-card-body">
+      <h3><a href="{{ url_for('product', slug=pack.slug) }}">{{ pack.title }}</a></h3>
+      <p>{{ pack.price_cents|money }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</div>

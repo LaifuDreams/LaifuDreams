@@ -1,0 +1,60 @@
+    {% if request.path == '/' %}
+    <div class="laifu-directory-badges{% if request.path == '/' %} ld-home-footer-badge{% endif %}" aria-label="Featured directories">
+    <a href="https://builtbyindies.com/products/laifudreams?utm_source=badge&amp;utm_medium=embed&amp;utm_campaign=live" target="_blank" rel="noopener sponsored">
+      <img src="https://builtbyindies.com/badge/6d608a38-55ba-4665-9165-8fba92c60c94.svg" alt="LaifuDreams on BuiltByIndies" width="250" height="60">
+    </a>
+
+      
+      
+    </div>
+    {% endif %}
+
+{# laifudreams-breed-discovery-v1 #}
+{% if request.path in ('/shop', '/guides') or
+    (request.path.startswith('/product/') and laifu_breed_for_slug(request.path.rsplit('/', 1)[-1])) %}
+  <p><a href="/dog-wallpapers/breeds">Browse dog wallpapers by breed</a></p>
+{% endif %}
+
+{# SitePatent homepage only #}
+{% if request.path == '/' %}
+<div class="sitepatent-directory-badge{% if request.path == '/' %} ld-home-footer-badge{% endif %}">
+  <a href="https://sitepatent.com/?utm_source=laifudreams.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer">
+    <img src="https://sitepatent.com/api/badge?style=classic" alt="Member of the SitePatent directory" height="54" />
+  </a>
+</div>
+{% if request.path == '/' %}
+
+<div class="codetrendy-directory-badge{% if request.path == '/' %} ld-home-footer-badge{% endif %}">
+  <a href="https://codetrendy.com/?utm_source=laifudreams.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer">
+    <img src="https://codetrendy.com/api/badge?style=classic" alt="Member of the CodeTrendy directory" height="54" />
+  </a>
+</div>
+{% endif %}
+
+{% endif %}
+
+{# MediaProNet homepage only #}
+{% if request.path == '/' %}
+<div class="mediapronet-directory-badge{% if request.path == '/' %} ld-home-footer-badge{% endif %}">
+  <a href="https://mediapronet.com/?utm_source=laifudreams.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer">
+    <img src="https://mediapronet.com/api/badge?style=classic" alt="Member of the MediaProNet directory" height="54" />
+  </a>
+</div>
+{% endif %}
+{% if request.path == '/' %}
+    <!-- LaifuDreams homepage footer V1 -->
+    <div class="ld-home-footer-badge ld-home-domain-rating">
+      <a href="https://domainrating.app/laifudreams.com#v=53aa5e379f" target="_blank" rel="noopener noreferrer">
+        <img src="https://domainrating.app/badge/laifudreams.com.svg" alt="Domain Rating of laifudreams.com" width="256" height="56" decoding="async">
+      </a>
+    </div>
+{% endif %}
+
+{% if request.path == '/' %}
+<!-- LaifuDreams homepage ShipScroll badge -->
+<div class="ld-home-footer-badge">
+  <a href="https://shipscroll.com/products/laifudreams" target="_blank" rel="noopener">
+    <img src="{{ url_for('static', filename='brand/shipscroll-laifudreams.png') }}" alt="LaifuDreams on ShipScroll" width="250" height="54" loading="lazy" decoding="async">
+  </a>
+</div>
+{% endif %}

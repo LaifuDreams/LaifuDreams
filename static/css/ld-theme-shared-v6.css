@@ -1,0 +1,68 @@
+/* LD-DESIGN-STABILITY-V6 — shared public theme colors and controls.
+   Color-only alignment; no geometry, artwork, checkout or consent logic changes. */
+:root {
+  color-scheme:light;
+  --ld6-panel:#fff; --ld6-ink:#302331; --ld6-muted:#625366;
+  --ld6-field:#fff; --ld6-edge:#98788e; --ld6-accent:#8d2b63;
+  --ld6-action:#8d2b63; --ld6-action-ink:#fff; --ld6-tint:#f5eff5;
+}
+:root[data-ld-theme=dark] {
+  color-scheme:dark;
+  --ld6-panel:#291e30; --ld6-ink:#fff1fa; --ld6-muted:#e1cfe2;
+  --ld6-field:#35243e; --ld6-edge:#a78aa4; --ld6-accent:#f6bddc;
+  --ld6-action:#f3b6d8; --ld6-action-ink:#321a2c; --ld6-tint:#38293e;
+}
+/* Spanish pilot colors use the same palette as shared shopping components. */
+:root[lang=es] {
+  --panel:var(--ld6-panel); --ink:var(--ld6-ink); --muted:var(--ld6-muted);
+  --link:var(--ld6-accent); --button:var(--ld6-action); --button-text:var(--ld6-action-ink);
+}
+:root[lang=es][data-ld-theme=dark] {
+  --panel:var(--ld6-panel); --ink:var(--ld6-ink); --muted:var(--ld6-muted);
+  --link:var(--ld6-accent); --button:var(--ld6-action); --button-text:var(--ld6-action-ink);
+}
+/* Keep V2 header dimensions, and neutralize English legacy theme overrides. */
+html[data-ld-theme] #ld-mast .ld-theme-picker select {
+  color:var(--text)!important; background:var(--tint)!important; border-color:var(--edge)!important;
+}
+html[data-ld-theme] #ld-mast,
+html[data-ld-theme] #ld-mast .ld-sub[open]>div,
+html[data-ld-theme] #ld-mast .ld-small[open]>nav {
+  background:var(--paper)!important; color:var(--text)!important; border-color:var(--edge)!important;
+}
+html[data-ld-theme] #ld-mast :is(a,summary) {color:var(--text)!important}
+html[data-ld-theme] #ld-mast :is(a,summary):is(:hover,[aria-current],.ld-switch) {color:var(--accent)!important}
+/* Only known public form families; never style hidden fields, sliders or artwork. */
+html :is(#main-content,#principal) :is(.product-form,.es-shop-filters,.catalog-tools,.newsletter-section) :is(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file],[type=submit],[type=button],[type=reset],[type=image],[type=color]),select,textarea) {
+  background:var(--ld6-field)!important; color:var(--ld6-ink)!important; border-color:var(--ld6-edge)!important;
+}
+html :is(#main-content,#principal) :is(.product-form,.es-shop-filters,.catalog-tools,.newsletter-section) :is(input,textarea)::placeholder {
+  color:var(--ld6-muted)!important; opacity:1;
+}
+html :is(#main-content,#principal) :is(.product-form,.es-shop-filters,.catalog-tools,.newsletter-section) :is(label,.hint,.entry__label) {color:var(--ld6-ink)!important}
+html :is(#main-content,#principal) :is(.product-form,.es-shop-filters,.catalog-tools,.newsletter-section) :is(input,select,textarea,button,a):focus-visible {
+  outline:2px solid var(--ld6-accent)!important; outline-offset:3px;
+}
+html :is(#main-content,#principal) :is(.product-form,.newsletter-section) button[type=submit] {
+  color:var(--ld6-action-ink)!important; background:var(--ld6-action)!important; border-color:var(--ld6-action)!important;
+  text-shadow:none;
+}
+html :is(#main-content,#principal) :is(.product-form,.newsletter-section) button[type=submit] :is(span,strong,small) {color:inherit!important}
+/* Consent follows the selected theme instead of the OS preference alone.
+   Accept and reject retain equal visual prominence. */
+html[data-ld-theme] body #dreams-consent {
+  --dc-bg:var(--ld6-panel); --dc-fg:var(--ld6-ink); --dc-line:var(--ld6-edge);
+  --dc-button:var(--ld6-tint); --dc-link:var(--ld6-accent);
+  background:var(--dc-bg)!important; color:var(--dc-fg)!important; border-color:var(--dc-line)!important;
+}
+html[data-ld-theme] body #dreams-consent :is(p,strong,h2,label,small) {color:var(--dc-fg)!important}
+html[data-ld-theme] body #dreams-consent a {color:var(--dc-link)!important}
+html[data-ld-theme] body #dreams-consent button:not(.dreams-customize) {
+  background:var(--dc-button)!important; color:var(--dc-fg)!important; border-color:var(--dc-line)!important;
+}
+html[data-ld-theme] body #dreams-consent .dreams-customize {background:transparent!important;color:var(--dc-link)!important;border-color:transparent!important}
+html[data-ld-theme] body #dreams-consent :is(a,button,input):focus-visible {outline:2px solid var(--dc-link)!important;outline-offset:3px}
+@media (forced-colors:active) {
+  html :is(#main-content,#principal) :is(.product-form,.es-shop-filters,.catalog-tools,.newsletter-section) :is(input,select,textarea,button,a):focus-visible,
+  html[data-ld-theme] body #dreams-consent :is(a,button,input):focus-visible {outline-color:Highlight!important}
+}

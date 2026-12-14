@@ -1,0 +1,12 @@
+{% if ld_christmas_active %}
+<section class="ldx-offer" aria-label="Christmas and New Year offer">
+  <p class="ldx-kicker">Christmas &amp; New Year special</p>
+  <h2>50% off eligible products</h2>
+  <p>Use code <strong class="ldx-code">DREAM50</strong> at checkout. Offer expires {{ ld_christmas_expiry }}.</p>
+  <div class="ldx-actions"><button class="ldx-button ldx-secondary" type="button" data-ldx-copy="DREAM50" hidden>Copy DREAM50</button><a class="ldx-button" data-ldx-order href="/your-pet-dreams">Create your pet wallpaper</a></div>
+  <p class="ldx-small">Check eligibility at checkout. Coupon expiry is not a Christmas delivery guarantee.</p>
+  <p class="ldx-small ldx-copy-status" role="status" aria-live="polite"></p>
+</section>
+{% else %}
+<section class="ldx-offer" aria-label="Personalized pet wallpapers"><h2>Make it personal, any time of year</h2><p>Turn a favorite pet photo into artwork for your phone.</p><a class="ldx-button" data-ldx-order href="/your-pet-dreams">Create your pet wallpaper</a></section>
+{% endif %}

@@ -1,0 +1,7 @@
+.ld-sticky-buy{display:none}
+.product-detail .product-preview .preview-note{font-size:.85rem;line-height:1.4}
+@media (max-width:850px){
+.ld-sticky-buy.is-visible{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(0,0,0,.12);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.ld-sticky-buy .button{white-space:nowrap}
+.related-products{margin-bottom:4.5rem}
+}

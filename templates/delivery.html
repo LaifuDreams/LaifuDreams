@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block body %}
+<section class="prose legal-page">
+  <div class="legal-hero"><span class="eyebrow">DELIVERY &amp; FILES</span><h1>When you get your wallpaper</h1><p class="legal-intro">Everything is digital, so nothing ships. Ready-made packs download right after checkout. Custom pet wallpapers follow a short preview-and-approve process.</p>
+  <p class="legal-updated">Updated December 11, 2026</p></div>
+  <nav class="legal-jump" aria-label="On this page"><a href="#ready-made">Ready-made packs</a><a href="#custom">Custom orders</a><a href="#my-wallpapers">My Wallpapers</a><a href="#gifts">Gifts</a><a href="#trouble">Download trouble</a></nav>
+  <h2 id="ready-made">Ready-made packs: instant</h2>
+  <p>After checkout, Payhip gives you a download page and emails you a receipt with the same link. Download the ZIP, extract it, and you will find phone, tablet and desktop files, with sizes listed on each product page.</p>
+  <h2 id="custom">Custom pet wallpapers: 4 steps</h2>
+  <ol class="ld-steps">
+    <li><strong>Choose a package and pay</strong>Pocket Star, Solo Star, Whole Mood, or a quote for Pet Family.</li>
+    <li><strong>Send one to three photos</strong>Sharp, natural light, face in focus. Point out any marking you want to recognize.</li>
+    <li><strong>Review your preview</strong>It arrives within 3&ndash;5 business days after we confirm payment and usable photos. One round of minor changes is included.</li>
+    <li><strong>Approve and download</strong>Finished files arrive privately within two business days of your approval.</li>
+  </ol>
+  <h2 id="my-wallpapers">Lost your link? Use My Wallpapers</h2>
+  <p>Ready-made packs are saved to a private library, so you do not have to dig through old emails. Sign in with the email address you used at Payhip checkout.</p>
+  <ol class="ld-steps">
+    <li><strong>Enter your checkout email</strong>Use the same address you entered at Payhip.</li>
+    <li><strong>Get an 8-digit code</strong>We email it right away. It expires in 10 minutes, and you can request one new code per minute. Check spam if it does not arrive.</li>
+    <li><strong>Open your library</strong>Download your ready-made packs as ZIP files. Lifetime Pass releases appear as they are published, and finished custom wallpapers appear here when they are ready.</li>
+  </ol>
+  <p><a class="ld-cta" href="{{url_for('wallpaper_library.sign_in')}}">Open My Wallpapers</a></p>
+  <p>If a pack says its library download is pending, use the download link in your Payhip receipt. Custom order with a tracking code? Follow it on <a href="/my-pet-dream">My Pet Dream</a>. The tracking code is separate from the library sign-in code.</p>
+  <h2 id="gifts">Giving one as a gift?</h2>
+  <p>Ready-made packs work for last-minute gifts. For custom artwork needed by a specific date, ask first on the <a href="{{url_for('gifts')}}">gifts page</a>.</p>
+  <h2 id="trouble">Download trouble?</h2>
+  <p>Check your Payhip receipt and spam folder first, then read the <a href="{{url_for('faq')}}">FAQ</a>. If a file is missing or will not open, email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a> with the pack name and checkout email. Refund details are in our <a href="{{url_for('terms')}}#refunds">3-day satisfaction guarantee</a>.</p>
+  <p><a class="ld-cta" href="{{url_for('shop')}}">Browse packs</a><a class="ld-cta alt" href="{{url_for('your_pet_dreams')}}">Custom pet wallpapers</a></p>
+  <div class="legal-related"><strong>Related policies</strong><div><a href="{{url_for('terms')}}#checkout">Checkout &amp; delivery terms</a><a href="{{url_for('license_page')}}">License</a><a href="{{url_for('privacy')}}">Privacy</a></div></div>
+</section>{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin-growth-v3.css') }}">
+<section class="ld-growth-v3" aria-labelledby="growth-title">
+  <header><p class="lg-eyebrow">LAIFUDREAMS STUDIO · BUSINESS</p><h1 id="growth-title">Growth &amp; Conversions</h1><p>Recorded sales and visitor measurement, clearly separated.</p></header>
+  
+  {# LD-ADMIN-ANALYTICS-NAV-V3 #}
+  <nav class="lg-jump" aria-label="Analytics sections">
+    <a href="#ld-ga4-v32b">Traffic</a>
+    <a href="#ld-analytics-sales">Payhip sales</a>
+    <a href="#ld-analytics-products">Products</a>
+  </nav>
+  <nav class="lg-ranges" aria-label="Sales reporting period">
+  {% for key, option in growth.ranges.items() %}<a href="{{ url_for('admin_growth_v3', range=key) }}"{% if key == growth.selected %} aria-current="page"{% endif %}>{{ option[0] }}</a>{% endfor %}
+  </nav>
+  <section class="lg-panel" id="ld-analytics-sales" tabindex="-1"><h2>Payhip sales · {{ growth.label }}</h2>
+  <p>Source: existing Payhip webhook records. Counts may include free or test transactions; compare with your Payhip account. Not a profit or payout report.</p>
+  <p>Webhook configuration: {{ 'Present' if growth.configured else 'Not detected' }}. Latest recorded event: {{ growth.last or 'None recorded' }}.</p>
+  {% for row in growth.totals %}
+  <h3>{{ row.currency }}</h3><div class="lg-grid">
+  <div class="lg-metric"><small>Orders with paid event</small><strong>{{ row.orders }} ({{ row.charged_orders }} charged · {{ row.zero_dollar_orders }} zero-dollar)</strong></div>
+  <div class="lg-metric"><small>Gross recorded order value</small><strong>{{ row.currency }} {{ '%.2f'|format((row.gross or 0)/100) }}</strong></div>
+  <div class="lg-metric"><small>Known refunds</small><strong>{{ row.currency }} {{ '%.2f'|format((row.refunds or 0)/100) }}</strong></div>
+  <div class="lg-metric"><small>Resolved value after refunds</small><strong>{{ row.currency }} {{ '%.2f'|format((row.resolved_sales or 0)/100) }}</strong></div>
+  </div><p>Orders requiring refund review: {{ row.needs_review or 0 }}. Resolved value excludes unresolved refund cases; fees and taxes are not reconciled here.</p>
+  {% else %}<p>No orders with a recorded paid event in this period.</p>{% endfor %}
+  <p><a href="{{ url_for('admin_sales', range=growth.selected) }}">Open detailed sales report</a></p></section>
+  <section class="lg-panel" id="ld-analytics-products" tabindex="-1"><h2>Products in recorded paid orders</h2><p>Orders are grouped by the total charged at checkout, before refunds. A charged order may include discounted or free items.</p>
+  {% if growth.units %}<div class="lg-table"><table><thead><tr><th scope="col">Product</th><th scope="col">Units by order amount</th></tr></thead><tbody>{% for item in growth.units %}<tr><td>{{ item.product_name }}</td><td>{{ item.charged_units }} charged · {{ item.zero_dollar_units }} zero-dollar</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No product units recorded in this period.</p>{% endif %}</section>
+  <section class="lg-panel" id="ld-ga4-v32b" tabindex="-1"><h2>Visitor behavior · Google Analytics 4</h2>
+  {% if ga4.state == 'ready' %}
+  <!-- LD-ADMIN-DAILY-VISITORS-V1 -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-daily-visitors-v1.css') }}">
+  <section class="ld-daily-visitors" aria-labelledby="ld-daily-visitors-title">
+    <h3 id="ld-daily-visitors-title">Daily visitors</h3>
+    {% set daily = ga4.get('daily_visitors') %}
+    {% if daily and daily.state == 'ready' %}
+      <p>GA4 active users per day, through the last completed day in {{ daily.timezone }}.</p>
+      {% set peak = daily.days | map(attribute='users') | max %}
+      <figure>
+        <figcaption>Daily active users · scale 0–{{ [1, peak] | max }}</figcaption>
+        <div class="ld-daily-scroll" tabindex="0" role="region" aria-label="Scrollable daily visitor chart">
+          <div class="ld-daily-bars" aria-hidden="true">
+          {% for day in daily.days %}
+            <div class="ld-daily-bar" title="{{ day.date }} · {{ day.users }} active users">
+              <meter min="0" max="{{ [1, peak] | max }}" value="{{ day.users }}"></meter>
+            </div>
+          {% endfor %}
+          </div>
+        </div>
+        <div class="ld-daily-axis"><span>{{ daily.days[0].date }}</span><span>{{ daily.days[-1].date }}</span></div>
+      </figure>
+      <details><summary>View daily counts</summary><div class="lg-table">
+      <table><thead><tr><th scope="col">Date</th><th scope="col">Active users</th></tr></thead>
+      <tbody>{% for day in daily.days %}<tr><td>{{ day.date }}</td><td>{{ day.users }}</td></tr>{% endfor %}</tbody></table>
+      </div></details>
+    {% elif daily and daily.state == 'limited' %}
+      <p>GA4 withheld or limited the daily report for this refresh.</p>
+    {% elif daily %}
+      <p>The daily report was unavailable at the last refresh.</p>
+    {% else %}
+      <p>Daily counts will appear after the next successful GA4 refresh.</p>
+    {% endif %}
+  </section>
+
+  <p>Source: GA4 Data API, last {{ growth.selected }} completed calendar days through yesterday in your property time zone. Snapshot refreshed {{ ga4.refreshed }}.{% if ga4.stale %} <strong>Snapshot is older than 36 hours; refresh before making decisions.</strong>{% endif %}</p>
+  <div class="lg-grid">{% for key,title in [('activeUsers','Active users'),('sessions','Sessions'),('engagedSessions','Engaged sessions'),('screenPageViews','Page / screen views'),('view_item','Product view events'),('begin_checkout','Checkout-start events')] %}<div class="lg-metric"><small>{{ title }}</small><strong>{{ ga4["values"][key] if ga4["values"][key] is not none else '—' }}</strong>{% if ga4["values"][key] is none %}<small>Report limited or withheld</small>{% endif %}</div>{% endfor %}</div>
+  <p>Event counts are not unique people or confirmed orders. Analytics may be delayed, limited by consent or affected by reporting thresholds. Sales periods may differ; no cross-system conversion rate is calculated.</p>
+  <h3>Storefront content language</h3>
+  <p>Sessions and visitors may appear under both languages. Reports cover events tagged after the custom dimension starts collecting. “Unavailable” indicates missing or restricted data.</p>
+  {% for lang, label in [('en', 'English'), ('es', 'Spanish')] %}
+  {% set report = ga4.languages.get(lang) if ga4.languages else none %}
+  <h4>{{ label }}</h4>
+  {% if report and report.counts %}
+  <dl>
+    {% for key, title in [('activeUsers','Active users'), ('sessions','Sessions'), ('screenPageViews','Page views')] %}
+    <dt>{{ title }}</dt><dd>{{ report.counts[key] }}</dd>{% endfor %}
+    <dt>Engagement rate</dt><dd>{{ (report.engagement_rate|string + '%') if report.engagement_rate is not none else 'Unavailable' }}</dd>
+    <dt>Average engagement per session</dt><dd>{{ report.get('average_engagement_seconds') ~ ' s' if report.get('average_engagement_seconds') is not none else 'Unavailable' }}</dd>
+    {% for key, title in [('view_item','Product views'), ('begin_checkout','Checkout initiations'), ('purchase','Reported purchase events'), ('preview_studio_open','Preview Studio link clicks'), ('free_wallpaper_download_click','Free download clicks'), ('newsletter_submit','Newsletter form submissions')] %}
+    <dt>{{ title }}</dt><dd>{{ report.events[key] if report.events and report.events.get(key) is not none else 'Unavailable' }}</dd>{% endfor %}
+    {% set revenue = report.get('revenue_in_property_currency') %}
+    <dt>GA4 purchase revenue</dt><dd>{{ revenue.value ~ ' ' ~ revenue.currency if revenue else 'Unavailable' }}</dd>
+    <dt>Sessions with a GA4 purchase key event</dt><dd>{{ report.get('purchase_session_rate') ~ '%' if report.get('purchase_session_rate') is not none else 'Unavailable' }}</dd>
+  </dl>
+  {% else %}<p>Language totals unavailable.</p>{% endif %}
+  {% for key, title in [('landing','Top landing pages'), ('source','Top session sources / mediums'), ('country','Top countries by sessions')] %}
+  <h5>{{ title }}</h5>
+  {% if report and report.get(key) is not none %}
+    {% if report[key] %}<ul>{% for value, count in report[key] %}<li>{{ value }} · {{ count }} sessions</li>{% endfor %}</ul>
+    {% else %}<p>No rows returned.</p>{% endif %}
+  {% else %}<p>Unavailable.</p>{% endif %}
+  {% endfor %}
+  {% endfor %}
+  {% elif ga4.state == 'unsupported' %}<p>Choose 7, 30 or 90 days for GA4 reporting. All-time analytics are not included.</p>
+  {% else %}<p>GA4 snapshot {{ 'not refreshed yet' if ga4.state == 'missing' else 'unavailable' }}. Unavailable metrics are not zero. Run the local analytics refresh command to connect reporting.</p>{% endif %}
+  <p><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Open Google Analytics</a></p>
+  <p>No tracking or consent changes. Confirm sales with Payhip; checkout events are not purchases.</p></section>
+</section>
+{% endblock %}

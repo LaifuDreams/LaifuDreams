@@ -1,0 +1,113 @@
+
+/* LaifuDreams conversion and readability V1 */
+.ld-customer-proof,
+.ld-wallpaper-choices,
+.ld-order-steps,
+.ld-community-reaction {
+  color: #302a31;
+}
+.ld-conversion-eyebrow {
+  color: #713456;
+  font-size: .85rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+.ld-proof-grid,
+.ld-choice-grid,
+.ld-guide-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ld-guide-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ld-proof-grid figure {
+  margin: 0;
+  min-width: 0;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e3d4df;
+  border-radius: 16px;
+  padding: .75rem;
+}
+.ld-proof-grid img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+.ld-proof-grid figcaption {
+  margin-top: .65rem;
+  color: #51444f;
+  font-size: .9rem;
+}
+.ld-choice, .ld-review {
+  background: #fff;
+  color: #302a31;
+  border: 1px solid #e3d4df;
+  border-radius: 16px;
+  padding: 1.15rem;
+  min-width: 0;
+}
+.ld-choice-featured {
+  border: 2px solid #a72d70;
+  background: #fff5fa;
+}
+.ld-choice h3 {
+  color: #302a31;
+  margin-top: .4rem;
+}
+.ld-choice > span {
+  font-size: 1.6rem;
+}
+.ld-choice a:not(.button),
+.ld-customer-proof a:not(.button),
+.ld-order-steps a:not(.button) {
+  color: #84265e;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.ld-review {
+  margin: 1rem 0;
+}
+.ld-review blockquote {
+  font-size: 1.15rem;
+  margin: 0 0 .6rem;
+}
+.ld-order-steps ol {
+  padding-left: 1.4rem;
+}
+#daily-paw-drop .ld-paw-secondary {
+  background: #fff;
+  color: #603865;
+  border: 1px solid #603865;
+  font-weight: 600;
+}
+#daily-paw-drop .ld-paw-secondary:hover {
+  background: #f3e5f2;
+}
+#accessibility-help {
+  color: #302a31;
+}
+.ld-choice :focus-visible,
+.ld-customer-proof :focus-visible,
+#accessibility-help :focus-visible {
+  outline: 3px solid #84265e;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .ld-choice-grid,
+  .ld-guide-grid {
+    grid-template-columns: 1fr;
+  }
+  .ld-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ld-proof-grid figure:first-child {
+    grid-column: 1 / -1;
+  }
+  .ld-proof-grid img {
+    height: 180px;
+  }
+}

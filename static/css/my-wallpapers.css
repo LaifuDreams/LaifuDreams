@@ -1,0 +1,89 @@
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.wallpaper-card {
+  min-width: 0;
+}
+
+.wallpaper-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: #39323a;
+  text-decoration: none;
+}
+
+a.wallpaper-card-content:hover,
+a.wallpaper-card-content:focus-visible {
+  border-color: #9b4f7c;
+  box-shadow: 0 4px 16px rgba(117, 62, 93, .14);
+}
+
+a.wallpaper-card-content:focus-visible {
+  outline: 2px solid #854069;
+  outline-offset: 3px;
+}
+
+.wallpaper-card-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--surface-soft);
+}
+
+.wallpaper-card-caption {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  flex: 1;
+  padding: 12px;
+}
+
+.wallpaper-card-caption h3,
+.wallpaper-card-caption p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.wallpaper-card-caption h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.wallpaper-card-caption p {
+  color: #665d68;
+  font-size: .875rem;
+}
+
+.wallpaper-card-download {
+  color: #854069;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+@media (max-width: 640px) {
+  .wallpaper-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .wallpaper-grid {
+    grid-template-columns: 1fr;
+  }
+}

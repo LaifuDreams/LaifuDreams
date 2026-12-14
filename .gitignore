@@ -1,0 +1,53 @@
+# I7 source/export hygiene
+# Runtime environments and caches
+/.venv/
+/venv/
+**/__pycache__/
+*.py[cod]
+.DS_Store
+
+# Live databases, logs, runtime data, backups, and recovery
+/data/
+/logs/
+/recovery/
+/backups/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.out
+*.err
+
+# Public/generated media is deliberately excluded from source bundles
+/static/images/
+/static/thumbs/
+/static/products/
+/uploads/
+/media/
+
+# Historical source copies/checkpoints
+/*.backup*/
+/.*backup*/
+/*checkpoint*/
+/*recovery*/
+/*rollback*/
+*.pre-*
+*.backup-*
+*.before-*
+*.bak
+*.old
+*.orig
+*~
+
+# Credential-bearing filenames
+**/SECRET_KEY
+**/ANALYTICS_HMAC_KEY
+**/EMAIL_INGEST_KEY
+**/GALLERY_API_KEY
+**/INITIAL_ADMIN_PASSWORD.txt
+**/admin_password_hash.txt
+**/PATREON_OAUTH.json
+**/TURNSTILE.json
+**/*TOKEN*
+**/*PASSWORD*
+**/*PRIVATE_KEY*

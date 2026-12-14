@@ -1,0 +1,25 @@
+/* The paw-print script can retain its dark label class when the theme changes. */
+html[data-ld-theme="light"] .vh-wrap .ld-paw-text,
+html:not([data-ld-theme]) .vh-wrap .ld-paw-text {
+  background-color: #fffafc;
+  box-shadow: 0 0 0 2px #fffafc;
+  color: inherit;
+}
+
+html[data-ld-theme="light"] .vh-wrap :is(.vh-feature-image, .vh-thumb) {
+  background-color: #f4eff3;
+}
+
+html[data-ld-theme="light"] .vh-wrap :is(.vh-card, .vh-feature, .vh-watch-stage) {
+  border-color: #e8dce3;
+}
+
+html[data-ld-theme="light"] .vh-wrap .vh-filter:not([aria-pressed="true"]),
+html[data-ld-theme="light"] .vh-wrap .vh-search-label input {
+  border-color: #d8c7d1;
+}
+
+html[data-ld-theme="light"] .vh-wrap .vh-search-label input::placeholder {
+  color: #6a5c6b;
+  opacity: 1;
+}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% block body %}
+<section class="admin-head">
+  <div><span class="eyebrow">ADMIN</span><h1>Categories</h1><p class="muted-note">Create, rename, order or hide storefront categories. Renaming keeps the existing public URL slug stable.</p></div>
+  <div class="admin-actions">
+    <a class="button" href="{{url_for('admin')}}">Products</a>
+    <a class="button primary" href="{{url_for('admin_categories')}}">Categories</a>
+    
+    <a class="button" href="{{url_for('admin_requests')}}">Requests</a>
+    <form action="{{url_for('admin_logout')}}" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button class="button" type="submit">Log out</button></form>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">{{'EDIT' if edit_category else 'NEW'}}</span><h2>{{'Edit category' if edit_category else 'Add category'}}</h2></div>{% if edit_category %}<a href="{{url_for('admin_categories')}}">Cancel edit →</a>{% endif %}</div>
+  <form class="product-form" method="post" action="{{url_for('admin_categories',edit=edit_category['id']) if edit_category else url_for('admin_categories')}}">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    {% if edit_category %}<input type="hidden" name="category_id" value="{{edit_category['id']}}">{% endif %}
+    <div class="form-grid">
+      <label>Name<input name="name" maxlength="80" value="{{edit_category['name'] if edit_category else ''}}" required>{% if edit_category %}<small>Public URL stays /category/{{edit_category['slug']}} when the name changes.</small>{% endif %}</label>
+      <label>Sort order<input name="sort_order" type="number" min="0" max="9999" step="1" value="{{edit_category['sort_order'] if edit_category else 100}}" required><small>Lower numbers appear first.</small></label>
+    </div>
+    <label>Description<textarea name="description" rows="3" maxlength="500">{{edit_category['description'] if edit_category else ''}}</textarea></label>
+    <div class="check-row"><label><input type="checkbox" name="visible" {{'checked' if (not edit_category or edit_category['visible']) else ''}}> Visible on storefront</label></div>
+    <button class="button primary" type="submit">{{'Save category' if edit_category else 'Create category'}}</button>
+  </form>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">CATALOG</span><h2>Category order & visibility</h2></div></div>
+  <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Category</th><th>Slug</th><th>Visibility</th><th>Products</th><th>Actions</th></tr></thead><tbody>
+  {% for c in categories %}
+  <tr>
+    <td>{{c['sort_order']}}</td>
+    <td><strong>{{c['name']}}</strong><small>{{c['description'] or 'No description'}}</small></td>
+    <td>/category/{{c['slug']}}</td>
+    <td>{{'Visible' if c['visible'] else 'Hidden'}}</td>
+    <td>{{c['product_count']}} total<small>{{c['published_count']}} published</small></td>
+    <td class="row-actions">
+      <a href="{{url_for('admin_categories',edit=c['id'])}}">Edit</a>
+      <form method="post" action="{{url_for('admin_category_delete',category_id=c['id'])}}" data-confirm-message="Delete this empty category? This cannot be undone."><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button type="submit" {{'disabled' if c['product_count'] else ''}}>Delete</button></form>
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="6">No categories yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<script src="{{url_for('static',filename='js/admin.js',v='1')}}" defer></script>
+{% endblock %}

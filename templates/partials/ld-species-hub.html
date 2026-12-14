@@ -1,0 +1,59 @@
+{% set fish = species_kind == 'fish-wallpapers' %}
+{% set pack = species_wallpaper_pack(species_kind) %}
+{% set shop = '/es/tienda' if species_es else '/shop' %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ld-species-hubs-v1.css') }}">
+<section class="ld-species-page" aria-labelledby="ld-species-title">
+  <header>
+    <a href="{{ shop }}">{{ 'Explorar la tienda' if species_es else 'Browse the shop' }}</a>
+    <h1 id="ld-species-title">{{ ('Fondos de pantalla de peces' if fish else 'Fondos de pantalla de aves') if species_es else ('Fish wallpapers' if fish else 'Bird wallpapers') }}</h1>
+    <p>{% if fish %}{{ 'Descubre nuestro primer diseño de peces. Un betta coral con aletas tornasoladas y un patrón a juego para tus pantallas.' if species_es else 'Meet the first Fish Dreams design. A coral halfmoon betta with flowing fins and a matching pattern for your screens.' }}{% else %}{{ 'Fondos ilustrados para quienes disfrutan de las aves, empezando por la colección Pigeon Dreams.' if species_es else 'Illustrated wallpapers for bird lovers, starting with the Pigeon Dreams collection.' }}{% endif %}</p>
+  </header>
+  {% if fish or pack %}
+  <article class="ld-species-card">
+    {% if fish and pack and pack.set_preview %}
+    <img src="{{ pack.set_preview.src }}" loading="lazy"
+      alt="{{ 'Vista del paquete Coral Bloom en varios dispositivos' if species_es else 'Coral Bloom wallpaper set preview across devices' }}">
+    {% elif fish %}
+    <picture>
+      <source media="(max-width: 45rem)" srcset="{{ url_for('static', filename='fish-dreams/coral-bloom-phone-v1.webp') }}" width="620" height="1140">
+      <img src="{{ url_for('static', filename='fish-dreams/coral-bloom-set-v1.webp') }}" width="1280" height="880"
+        alt="{{ 'Ilustración de un pez betta coral con aletas rosadas y detalles turquesa' if species_es else 'Coral betta illustration with flowing pink fins and turquoise accents' }}">
+    </picture>
+    {% else %}
+    <img src="{{ pack.preview.src }}" width="600" height="450" loading="lazy"
+      alt="{{ 'Ilustración del paquete Pigeon Dreams' if species_es else pack.alt }}">
+    {% endif %}
+    <div class="ld-species-copy">
+      <h2>{{ 'Betta Dreams — Coral Bloom' if fish else 'Pigeon Dreams' }}</h2>
+      {% if fish %}
+      <p>{{ 'Incluye dos tamaños para teléfono, un fondo para tablet, un fondo 4K para computadora y un mosaico cuadrado continuo.' if species_es else 'Includes two phone sizes, a tablet wallpaper, a 4K desktop wallpaper, and a seamless square tile.' }}</p>
+      {% if not pack %}<p>{{ 'Vista previa de la colección. Todavía no está a la venta.' if species_es else 'Collection preview. This pack is coming soon.' }}</p>{% endif %}
+      {% endif %}
+      {% if pack %}
+      {% set product_path = url_for('product', slug=pack.slug) %}
+      {% if species_es and not fish %}{% set product_path = '/es/producto/fondos-palomas' %}{% endif %}
+      {% if species_es and fish and pack.slug == 'betta-dreams-wallpaper-pack-coral-bloom-edition' %}
+        {% set product_path = '/es/producto/fondos-pez-betta-coral-bloom' %}
+      {% endif %}
+      {# LD-AHREFS-SPECIES-LISTS-V2 #}
+      {% if fish %}
+        {% set list_name = 'Fondos de pantalla de peces' if species_es else 'Fish wallpapers' %}
+        {% set product_name = 'Betta Dreams — Coral Bloom' %}
+      {% else %}
+        {% set list_name = 'Fondos de pantalla de aves' if species_es else 'Bird wallpapers' %}
+        {% set product_name = 'Pigeon Dreams' %}
+      {% endif %}
+      <script type="application/ld+json">{{ {
+        '@context': 'https://schema.org', '@type': 'ItemList',
+        'name': list_name,
+        'inLanguage': 'es' if species_es else 'en',
+        'itemListElement': [
+          {'@type': 'ListItem', 'position': 1, 'name': product_name, 'url': public_url(product_path)}
+        ]
+      }|tojson }}</script>
+      <a class="button primary" href="{{ product_path }}">{{ 'Ver el paquete' if species_es else 'View the wallpaper pack' }}</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endif %}
+</section>

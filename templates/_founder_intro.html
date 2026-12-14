@@ -1,0 +1,14 @@
+{% from '_founder_photos.html' import founder_photo %}
+<section class="ld-founder ld-founder-home" aria-labelledby="ld-founder-title">
+  <div class="ld-founder-copy">
+    <span class="eyebrow">JORDAN · FOUNDER OF LAIFUDREAMS</span>
+    <h2 id="ld-founder-title">Meet the human behind LaifuDreams.</h2>
+    <p>Hi, I’m Jordan. I started LaifuDreams with a love of animals, an interest in digital art, and two very good sources of inspiration: Bernie, my Beagle–Basset Hound mix, and Jean Pierre, my little dachshund.</p>
+    <p>Their expressions and everyday antics remind me how much personality a pet brings into our lives. Through LaifuDreams, I want to help you celebrate the companion who makes your days brighter—with artwork you can enjoy on your everyday screens.</p>
+    <a class="button ld-founder-button" href="{{url_for('about')}}">Read Our Story</a>
+  </div>
+  <div class="ld-founder-photos">
+    {{ founder_photo('jean-pierre', 'Jordan & Jean Pierre', 'Jordan smiling beside Jean Pierre, a brown dachshund with a graying muzzle, inside a vehicle.', '(max-width: 700px) calc(100vw - 80px), (max-width: 1000px) calc((100vw - 112px) / 2), 260px') }}
+    {{ founder_photo('bernie', 'Jordan & Bernie', 'Jordan wearing sunglasses beside Bernie, a black, tan and white Beagle–Basset Hound mix, inside a vehicle.', '(max-width: 700px) calc(100vw - 80px), (max-width: 1000px) calc((100vw - 112px) / 2), 260px') }}
+  </div>
+</section>

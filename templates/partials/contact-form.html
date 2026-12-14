@@ -1,0 +1,39 @@
+  <form class="product-form" method="post" action="{{ url_for('laifudreams_spanish_pilot.contact' if ld.es else 'contact') }}">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <input type="hidden" name="form_guard" value="{{form_guard}}">
+    <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="form-grid">
+      <label>{{ "¿Sobre qué quieres escribirnos?" if ld.es else "What is this about?" }}
+        <select name="request_type" required>
+          <option value="support" {{'selected' if request.form.get('request_type','support')=='support' else ''}}>{{ "Ayuda con una compra" if ld.es else "Support / purchase question" }}</option>
+          <option value="wallpaper" {{'selected' if request.form.get('request_type')=='wallpaper' else ''}}>{{ "Sugerencia de fondo, raza o tema" if ld.es else "Wallpaper / breed / theme request" }}</option>
+        </select>
+      </label>
+      <label>{{ "Tu nombre" if ld.es else "Your name" }}
+        <input name="name" maxlength="80" value="{{request.form.get('name','')}}" autocomplete="name">
+      </label>
+      <label>{{ "Correo electrónico" if ld.es else "Email" }} <span class="hint">{{ "(obligatorio para pedir ayuda, opcional para sugerencias)" if ld.es else "(required for support; optional for wallpaper requests)" }}</span>
+        <input type="email" name="email" maxlength="254" value="{{request.form.get('email','')}}" autocomplete="email"{% if prefill_notify is defined and prefill_notify %} required{% endif %}>
+      </label>
+      <label>{{ "Asunto" if ld.es else "Subject" }}
+        <input name="subject" maxlength="120" value="{{request.form.get('subject','') or (('Avísame cuando vuelvan las vistas previas gratis' if ld.es else 'Notify me when free previews reopen') if prefill_notify is defined and prefill_notify else '')}}" required>
+      </label>
+    </div>
+
+    <label>{{ "Raza o tema" if ld.es else "Breed or theme" }} <span class="hint">{{ "(obligatorio para sugerencias)" if ld.es else "(required for wallpaper requests)" }}</span>
+      <input name="breed_theme" maxlength="120" value="{{request.form.get('breed_theme','')}}" placeholder="{{ 'Por ejemplo: mastín inglés, palomas u otoño' if ld.es else 'Example: English Mastiff, pigeons, cozy autumn' }}">
+    </label>
+    <label>{{ "Mensaje" if ld.es else "Message" }}
+      <textarea name="message" rows="8" maxlength="4000" required>{{request.form.get('message','') or (('Por favor, avísame por correo cuando vuelva a haber cupos en el Estudio de vista previa.' if ld.es else 'Please email me when free Preview Studio spots reopen.') if prefill_notify is defined and prefill_notify else '')}}</textarea>
+    </label>
+
+    {% if ld.es %}
+    <p>¿No encuentras tu descarga? Revisa el recibo de Payhip y el correo no deseado o consulta las <a href="/es/preguntas-frecuentes">preguntas frecuentes</a>.</p>
+    <p>Para pedir ayuda con un pedido, incluye la información necesaria para localizarlo. Evita enviar contraseñas, códigos privados y datos de tarjetas.</p>
+    {% else %}
+    <p class="muted-note">Missing a download? Check your Payhip receipt and spam folder first, or read our <a href="{{url_for('faq')}}">download FAQ</a>.</p>
+    <p class="muted-note">Support questions need a valid email address so we can reply. For wallpaper requests, add an email only if you would like a response. For order help, include useful order context but never send payment-card numbers, passwords, or other sensitive credentials.</p>
+    {% endif %}
+    <button class="button primary" type="submit">{{ "Enviar mensaje" if ld.es else "Send message" }}</button>
+  </form>

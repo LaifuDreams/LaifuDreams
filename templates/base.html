@@ -1,0 +1,215 @@
+{% set laifu_brand_title = {"/about": "Meet Jordan, Bernie & Jean Pierre | LaifuDreams pet wallpapers", "/shop": "Dog & Animal Packs | LaifuDreams pet wallpapers", "/your-pet-dreams": "Custom Pet Wallpaper From Your Photo | LaifuDreams"}.get(request.path) %}
+<!-- LAIFUDREAMS-CONSENT-V1 -->
+<!doctype html>
+<html lang="{{ 'es' if ld.es else 'en' }}">
+<head>
+{% if (request.path.split('/')[1] not in ['admin', 'api', 'my-wallpapers', 'my-pet-dream', 'my-pet-dreams', 'studio'] and not request.path.startswith('/your-pet-dreams/photos')) or request.path.split('/')[1] == 'my-wallpapers' %}<script src="/static/js/ld-theme-1.js"></script>{% endif %}
+{# LaifuDreams November audit metadata #}
+{% set audit_desc = {"/product/rottweiler-dreams-wallpaper-pack": "Black-and-tan Rottweiler puppies stretch out on cream among orange hearts and lavender paw prints. Download wallpapers for phone, tablet and 4K desktop.", "/product/shih-tzu-dreams-wallpaper-pack": "Golden-and-white Shih Tzus play among paw prints and gold sparkles. Get matching phone, tablet and desktop wallpapers plus a seamless square pattern.", "/product/siberian-husky-dreams-wallpaper-pack": "Red, gray and black Huskies share a snowy blue backdrop. Download the illustrated pack for phone, tablet and 4K desktop, plus a matching seamless pattern."}.get(request.path) %}
+{% set audit_title = {"/category/animals": "Dog & Animal Wallpapers for Every Screen | LaifuDreams", "/category/bundles": "Dog Wallpaper Bundles for Phone & Desktop | LaifuDreams"}.get(request.path) if not request.query_string else none %}
+
+{# LAIFUDREAMS-AHREFS-META-V1 #}
+{% set ahrefs_meta = {"/dog-wallpapers/breeds": "Browse cute dog wallpapers by breed, from Corgis to Golden Retrievers and Huskies. Find illustrated wallpaper packs for your phone, tablet or desktop.", "/videos/would-your-dog-recognize-himself": "Would your dog recognize himself on your phone? Watch this playful pet wallpaper video and explore how to turn your own dog into custom digital art.", "/videos/dear-santa-put-my-pup-on-my-phone-turn-your-pet-into-a-custom-wallpaper": "Put your pup on your Christmas wish list with this festive video. Discover how a favorite pet photo can become a personalized phone wallpaper.", "/videos/what-if-your-dog-starred-in-a-christmas-card": "Imagine your dog as the star of a Christmas card. Watch this festive pet video and discover illustrated dog wallpapers and personalized pet art.", "/videos/which-dog-breed-are-you-part-1": "Which dog breed matches your personality? Play part one of the LaifuDreams dog breed quiz, pick your favorite and explore cute dog wallpapers.", "/videos/which-dog-breed-are-you-part-2": "Find your canine personality match in part two of the LaifuDreams dog breed quiz. Choose your answer and discover illustrated dog wallpaper packs.", "/videos/which-dog-breed-are-you-part-3": "Take part three of the LaifuDreams dog breed personality quiz. Pick the dog that feels most like you and browse playful illustrated pet wallpapers.", "/videos/bernie-saw-himself-on-my-phone-and-had-to-tell-the-whole-neighborhood": "Meet Bernie in this playful custom dog wallpaper video. See the fun of putting your pet on your phone and explore personalized wallpaper ideas.", "/videos/bernie-called-shotgun-and-ended-up-as-my-lock-screen-want-one-of-your-pet": "Bernie calls shotgun and becomes a phone lock screen star. Watch his playful video and discover how to personalize your phone with your own pet.", "/videos/dog-wallpaper-just-solved-world-peace": "Enjoy a lighthearted dog wallpaper comedy video from LaifuDreams. Explore cute illustrated pet backgrounds and ideas for personalizing your phone.", "/videos/this-dachshund-found-his-own-wallpaper": "Watch a Dachshund discover his own wallpaper in this playful dog video. Explore cute Dachshund artwork and personalized pet backgrounds for phones.", "/category/animals?page=2": "Explore page 2 of the animal and pet wallpaper collection. Compare illustrated designs and included screen sizes to find your next digital wallpaper.", "/category/animals?page=3": "Discover more illustrated animal and pet wallpaper packs on page 3. Browse the available designs and compare screen sizes before choosing a pack."} %}
+{% set ahrefs_key = request.path %}
+{% if request.path == "/category/animals" and request.args.get("page") in ["2", "3"] %}
+{% set ahrefs_key = request.path ~ "?page=" ~ request.args.get("page") %}
+{% endif %}
+{% set audit_desc = ahrefs_meta.get(ahrefs_key, audit_desc) %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% if code is defined and ld.es %}<title>Error {{ code }} | LaifuDreams</title>{% elif laifu_brand_title and not request.query_string %}<title>{{ laifu_brand_title }}</title>{% else %}<title>{% if audit_title %}{{ audit_title }}{% else %}{{ meta_title|default('LaifuDreams | Pet Wallpapers & Custom Pet Art', true) }}{% endif %}</title>{% endif %}
+  <meta name="description" content="{% if audit_desc %}{{ audit_desc }}{% else %}{{ meta_description|default('Turn your pet into a phone wallpaper. Preview for free, or browse illustrated pet wallpaper packs from $3.99.', true) }}{% endif %}">
+  {% if code is defined %}<meta name="robots" content="noindex, nofollow">{% elif robots_content is defined %}<meta name="robots" content="{{robots_content}}">{% endif %}
+  {% if canonical_url is defined %}<link rel="canonical" href="{{canonical_url}}">{% endif %}
+  <!-- LaifuDreams S1 SEO identity -->
+  {% set share_title = meta_title|default('LaifuDreams | Pet Wallpapers & Custom Pet Art', true) %}
+  {% set share_description = meta_description|default('Turn your pet into a phone wallpaper. Preview for free, or browse illustrated pet wallpaper packs from $3.99.', true) %}
+  {% set share_image = meta_image if meta_image is defined and meta_image else public_url('/static/brand/laifudreams-social-preview-v2.jpg') %}
+  {% set ld_home_share_logo = request.endpoint == 'home' and request.path == '/' and code is not defined %}
+  {% if ld_home_share_logo %}{% set share_image = public_url('/static/brand/laifudreams-home-share-logo-v1.jpg') %}{% endif %}
+  <meta property="og:type" content="{{og_type|default('website')}}">
+  {% if og_type is defined and og_type == 'product' %}
+  <meta property="product:price:amount" content="{{product_price}}">
+  <meta property="product:price:currency" content="USD">
+  <meta property="og:availability" content="{{'instock' if product_available else 'out of stock'}}">
+  {% endif %}
+  <meta property="og:site_name" content="LaifuDreams">
+{% if ld_home_share_logo %}<meta property="og:title" content="LaifuDreams">{% elif laifu_brand_title and not request.query_string %}<meta property="og:title" content="{{ laifu_brand_title }}">{% else %}  <meta property="og:title" content="{% if audit_title %}{{ audit_title }}{% else %}{{ share_title }}{% endif %}">{% endif %}
+  <meta property="og:description" content="{% if audit_desc %}{{ audit_desc }}{% else %}{{ share_description }}{% endif %}">
+  {% if canonical_url is defined %}<meta property="og:url" content="{{canonical_url}}">{% endif %}
+  <meta property="og:image" content="{{share_image}}">
+  {% if ld_home_share_logo %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% elif share_image is string and share_image.endswith('/static/brand/laifudreams-social-preview-v2.jpg') %}
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  {% endif %}
+  <meta property="og:image:alt" content="{{ 'LaifuDreams puppy-heart logo' if ld_home_share_logo else share_title }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@LaifuDreams">
+{% if ld_home_share_logo %}<meta name="twitter:title" content="LaifuDreams">{% elif laifu_brand_title and not request.query_string %}<meta name="twitter:title" content="{{ laifu_brand_title }}">{% else %}  <meta name="twitter:title" content="{% if audit_title %}{{ audit_title }}{% else %}{{ share_title }}{% endif %}">{% endif %}
+  <meta name="twitter:description" content="{% if audit_desc %}{{ audit_desc }}{% else %}{{ share_description }}{% endif %}">
+  <meta name="twitter:image" content="{{share_image}}">
+  <meta name="twitter:image:alt" content="{{ 'LaifuDreams puppy-heart logo' if ld_home_share_logo else share_title }}">
+  <link rel="icon" type="image/x-icon" href="/static/brand/puppy-heart-round-v1/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/brand/puppy-heart-round-v1/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/brand/puppy-heart-round-v1/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/static/brand/puppy-heart-round-v1/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/brand/puppy-heart-round-v1/favicon-64x64.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/static/brand/puppy-heart-round-v1/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/static/brand/puppy-heart-v1/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/static/brand/puppy-heart-v1/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/static/brand/puppy-heart-v1/apple-touch-icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/brand/puppy-heart-v1/apple-touch-icon.png">
+  <link rel="mask-icon" href="/static/brand/puppy-heart-v1/safari-pinned-tab.svg" color="#B82359">
+  <link rel="manifest" href="/static/brand/puppy-heart-v1/site.webmanifest">
+  <meta name="theme-color" content="#ffffff">
+  <script type="application/ld+json">{% set laifu_original_jsonld %}{{ {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {'@type':'WebSite','@id':public_url('/#website'),'url':public_url('/'),'name':'LaifuDreams','publisher':{'@id':public_url('/#organization')}},
+      {'@type':'Organization','@id':public_url('/#organization'),'name':'LaifuDreams','url':public_url('/'),'logo':public_url('/static/brand/apple-touch-icon.png'),'sameAs':['https://www.facebook.com/LaifuDreams', 'https://payhip.com/LaifuDreams', 'https://www.instagram.com/laifudreams/', 'https://x.com/LaifuDreams', 'https://www.tiktok.com/@laifudreams', 'https://www.pinterest.com/laifudreams/', 'https://www.youtube.com/@laifudreams', 'https://www.linkedin.com/company/laifudreams/', 'https://www.tumblr.com/laifudreams']}
+    ]
+  }|tojson }}{% endset %}{% if 'https://laifudreams.com/#organization' in laifu_original_jsonld and '"@type": "Organization",' in laifu_original_jsonld %}{% if '"slogan"' not in laifu_original_jsonld %}{% set laifu_original_jsonld = laifu_original_jsonld | replace('"@type": "Organization",' | safe, '"@type": "Organization", "slogan": "Dreams for Life",' | safe, 1) %}{% endif %}{% set laifu_original_jsonld = laifu_original_jsonld | replace('https://www.facebook.com/LaifuDreams', 'https://www.facebook.com/profile.php?id=61594501394125') %}{% endif %}{{ laifu_original_jsonld | safe }}</script>
+  <link rel="stylesheet" href="{{url_for('static',filename='css/store.css',v='design-stability-v1')}}">
+{% if request.endpoint == 'your_pet_dreams' %}<link rel="stylesheet" href="{{url_for('static',filename='css/your-pet-dreams.audit.dd4403573837.min.css',v='tier-artwork-v2')}}">{% endif %}
+<!-- LAIFUDREAMS-I3-DEPLOYMENT-WRAPPER -->
+<!-- LAIFUDREAMS-ADSENSE-VERIFICATION-V1 -->
+<meta name="google-adsense-account" content="ca-pub-5642738886257906">
+<link rel="stylesheet" href="{{url_for('static',filename='css/privacy.css',v='20261015-v2')}}">
+<link rel="stylesheet" href="{{url_for('static',filename='css/video-hub.css',v='2.1')}}">
+<script defer src="{{url_for('static',filename='js/video-hub.5af61013ce.min.js',v='2.1')}}"></script>
+<!-- LAIFUDREAMS-DOG-VIDEOS-V1 -->
+{% if request.endpoint == 'dog_videos' %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/dog-videos.css',v='20261024-v1')}}">
+<script src="{{url_for('static',filename='js/dog-videos.911f0acc29d1.min.js')}}" defer></script>
+{% endif %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/resources.css',v='20261024-v1')}}">
+<!-- LAIFUDREAMS-FOUNDER-PHASE1 -->
+{% if request.endpoint in ('home', 'about') %}<link rel="stylesheet" href="{{url_for('static',filename='css/founder-phase1.css',v='1.0')}}">{% endif %}
+{% if request.path.startswith('/admin') and request.path != '/admin/login' %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/admin-studio-v2.css',v='2.4.0')}}">
+<script defer src="{{url_for('static',filename='js/admin-studio-v2.js',v='2.0.0')}}"></script>
+{% endif %}
+
+<!-- LD_ROSE_STUDIO_2_3 -->
+{% if request.path.startswith('/admin') and request.path != '/admin/login' %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/rose-studio-v2-3.css', v='2.3.0') }}">
+{% endif %}
+{% if request.endpoint == 'wallpaper_library.library' %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/my-wallpapers.css') }}">
+{% endif %}
+{% if request.endpoint == 'home' %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home-customer-spotlight.css') }}">
+{% endif %}
+{% if request.endpoint in ('home', 'shop', 'lifetime_pass') %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lifetime-pass.64490a7775.min.css', v='home-1') }}">
+{% endif %}
+  <link rel="stylesheet" href="/static/css/laifu-footer-csp-v1.css">
+{% if request.path.split('/')[1] not in ('admin', 'api', 'account', 'my-wallpapers', 'checkout', 'login', 'register', 'downloads', 'journal-admin') and request.path.split('/')[:3] not in [['', 'blog', 'admin'], ['', 'blog', 'studio']] %}
+  <link rel="stylesheet" href="/static/css/laifu-scattered-paws-v2.css">
+<link rel="stylesheet" href="/static/css/laifu-conversion-v1.css">
+  <script defer src="/static/js/laifu-scattered-paws-v1.41629d8698.min.js"></script>
+{% endif %}
+<!-- LAIFUDREAMS-CHRISTMAS-COLLECTION-V1 -->
+{% if request.path.startswith('/videos') %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/laifu-christmas-v1.css') }}">
+<script defer src="{{ url_for('static', filename='js/laifu-christmas-v1.js') }}"></script>
+{% endif %}
+<!-- LD-STOREFRONT-V1 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/storefront-upgrade-v1.css') }}">
+
+{# LD-ADMIN-ANALYTICS-NAV-V3 #}
+{% if request.endpoint in ('admin', 'admin_growth_v3') %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-analytics-navigation-v3.css') }}">
+{% endif %}
+  {% if request.path == '/' %}
+  <meta name="business-profile-verification" content="cmJErCBbXFOHpBqfaN-6aZ6zBtSGHEwyBRTo664kOzw">
+  {% endif %}
+{# LD-PREVIEW-RESULTS-AND-GIFTS-V1 #}
+{% if request.path.rstrip('/') == '/gifts' or request.endpoint == 'preview_beta.admin' %}
+<link rel="stylesheet" href="/static/css/ld-preview-results-and-gifts-v1.css?v=design-stability-v8">
+{% endif %}
+{% if (request.path.split('/')[1] not in ['admin', 'api', 'my-wallpapers', 'my-pet-dream', 'my-pet-dreams', 'studio'] and not request.path.startswith('/your-pet-dreams/photos')) or request.path.split('/')[1] == 'my-wallpapers' %}<link rel="stylesheet" href="/static/css/laifudreams-theme-v4.css?v=design-stability-v2">{% endif %}
+<!-- LaifuDreams Spanish language alternates -->
+{% for locale, alternate_url in laifu_es_alternates | default(()) %}
+  <link rel="alternate" hreflang="{{ locale }}" href="{{ alternate_url }}">
+{% endfor %}
+{% if request.path in ('/videos', '/dog-videos') or request.path.startswith('/videos/') %}<link rel="stylesheet" href="/static/css/laifudreams-video-light-v1.css">{% endif %}
+<link rel="stylesheet" href="/static/css/ld-global-1.css?v=design-stability-v2">
+<script defer src="/static/js/ld-global-1.js"></script>
+<link rel="stylesheet" href="/static/css/ld-shopping-shared-v4.css">
+{% if request.endpoint == 'home' %}<link rel="stylesheet" href="/static/css/ld-home-polish-v5.css">{% endif %}
+{% if (request.path.split('/')[1] not in ['admin', 'api', 'my-wallpapers', 'my-pet-dream', 'my-pet-dreams', 'studio'] and not request.path.startswith('/your-pet-dreams/photos')) or request.path.split('/')[1] == 'my-wallpapers' %}<link rel="stylesheet" href="/static/css/ld-theme-shared-v6.css">{% endif %}
+{% if request.path.startswith('/product/') or request.path.startswith('/category/') %}<link rel="stylesheet" href="/static/css/ld-catalog-dark-v9.css?v=design-stability-v9">{% endif %}
+{% if request.path in ('/', '/daily-paw-drop', '/free-wallpapers', '/delivery', '/terms', '/privacy', '/reviews', '/dog-videos', '/videos') or request.path.startswith('/videos/') %}<link rel="stylesheet" href="/static/css/ld-public-readability-v1.css">{% endif %}
+</head>
+<body{% if request.endpoint == 'home' %} data-ld-home-polish="v5"{% endif %}{% if dreams_privacy.enabled %} class="dreams-privacy-page"{% endif %}>
+  <!-- LaifuDreams U7 footer + current navigation -->
+  {% set current_endpoint = request.endpoint or '' %}
+  {% set current_category = request.view_args.get('slug') if request.view_args else '' %}
+  <a class="resource-skip" href="#main-content">{{ 'Saltar al contenido' if ld.es else 'Skip to content' }}</a>
+  {% include "partials/laifudreams-public-header.html" %}
+
+  <main id="main-content">
+<!-- LD-ADMIN-2-SHELL-START -->
+{% set ld_admin_shell = request.path.startswith('/admin') and request.path != '/admin/login' %}
+{% if ld_admin_shell %}
+<div class="ld-admin-app" id="ld-admin-app">
+  <aside class="ld-admin-sidebar" id="ld-admin-sidebar" aria-label="Administration navigation">
+    <a class="ld-admin-logo" href="/admin"><span class="ld-logo-mark">✦</span><span>Laifu<span class="ld-logo-accent">Dreams</span><small>ADMIN STUDIO</small></span></a>
+    <div class="ld-nav-label">WORKSPACE</div>
+    <nav class="ld-admin-nav" aria-label="Admin sections">
+      <a href="/admin" {% if request.path == '/admin' %}aria-current="page"{% endif %}><span>▦</span> Products <small>Catalog</small></a>
+      <a href="/admin/pack-workflow?step=start"><span>✦</span> Create pack</a>
+      <a href="/admin/product-assistant"><span>✧</span> Pack assistant</a>
+      <a href="/admin/bundles" {% if request.path.startswith('/admin/bundles') %}aria-current="page"{% endif %}><span>▣</span> Bundles</a>
+      <a href="/admin/categories" {% if request.path.startswith('/admin/categories') %}aria-current="page"{% endif %}><span>☷</span> Categories</a>
+      <div class="ld-nav-label">CONTENT</div>
+      <a href="/admin/journal" {% if request.path.startswith('/admin/journal') %}aria-current="page"{% endif %}><span>✎</span> Journal</a>
+      <a href="/admin/videos" {% if request.path.startswith('/admin/videos') %}aria-current="page"{% endif %}><span>▷</span> Video studio</a>
+      <div class="ld-nav-label">BUSINESS</div>
+      {% if wallpaper_library_enabled %}<a href="{{ url_for('wallpaper_library.admin') }}"><span>▤</span> Wallpaper library</a>{% endif %}
+      <a href="/admin/requests" {% if request.path.startswith('/admin/requests') %}aria-current="page"{% endif %}><span>✉</span> Requests</a>
+      {# LD-GROWTH-V3-2A #}
+      <a href="{{ url_for('admin_growth_v3') }}" {% if request.path == '/admin/growth' %}aria-current="page"{% endif %}><span>↗</span> Analytics</a>
+      <!-- LD-GROWTH-V3-7A -->
+      <a href="/admin/preview-studio" {% if request.path.startswith('/admin/preview-studio') %}aria-current="page"{% endif %}><span>✦</span> Preview Studio</a>
+      <a href="/admin/sales" {% if request.path.startswith('/admin/sales') %}aria-current="page"{% endif %}><span>↗</span> Sales</a>
+      <a href="/admin/seo" {% if request.path.startswith('/admin/seo') %}aria-current="page"{% endif %}><span>◎</span> SEO health</a>
+      <a href="/admin/wallpaper-builder" {% if request.path.startswith('/admin/wallpaper-builder') %}aria-current="page"{% endif %}><span>▤</span> Wallpaper builder</a>
+    <a href="{{ url_for('preview_beta.admin') }}" {% if request.endpoint == "preview_beta.admin" %}aria-current="page"{% endif %}><span aria-hidden="true">▧</span> Preview Results</a>
+    </nav>
+    <div class="ld-sidebar-bottom"><a href="/" target="_blank" rel="noopener">↗ View storefront</a><form method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><button type="submit">Sign out ↗</button></form></div>
+  </aside>
+  <div class="ld-admin-workspace">
+    <div class="ld-admin-topbar"><button class="ld-menu-button" type="button" id="ld-menu-toggle" aria-controls="ld-admin-sidebar" aria-expanded="false" aria-label="Toggle admin menu">☰</button><span class="ld-topbar-title">LaifuDreams <b>Studio</b></span><span class="ld-topbar-spacer"></span><button type="button" class="ld-theme-button" id="ld-theme-toggle" aria-label="Toggle light and dark mode">◐ <span>Appearance</span></button><a class="ld-topbar-store" href="/" target="_blank" rel="noopener">Store ↗</a></div>
+    <div class="ld-admin-content">
+{% endif %}
+<!-- LD-ADMIN-2-SHELL-END -->
+    {% with messages=get_flashed_messages() %}
+      {% for message in messages %}<div class="flash">{{ ld_t(message) if ld_t is defined else message }}</div>{% endfor %}
+    {% endwith %}
+    
+
+{% block body %}{% endblock %}
+{% if request.path.rstrip('/') in ['/bichon-poodle', '/bichon-frise-poodle-mix', '/dog-breed-bichon-poodle-cross', '/poochon-white', '/what-is-a-spoodle', '/what-is-a-cavoodle-dog'] %}
+<link rel="stylesheet" href="/static/keyword-gap/breed-guides-v2-readable-v4.css"><section class="ldbg-v2 ldbg-related" data-ld-breed-v2="related" aria-label="Related breed guides"><h2>More breeds and free wallpapers</h2><p>Discover another illustrated design or explore the full breed library.</p><ul>{% if request.path.rstrip('/') != '/bichon-poodle' %}<li><a href="/bichon-poodle">Bichon Poodle (Poochon)</a></li>{% endif %}{% if request.path.rstrip('/') != '/bichon-frise-poodle-mix' %}<li><a href="/bichon-frise-poodle-mix">Bichon Frise Poodle Mix</a></li>{% endif %}{% if request.path.rstrip('/') != '/dog-breed-bichon-poodle-cross' %}<li><a href="/dog-breed-bichon-poodle-cross">Bichon Poodle Cross</a></li>{% endif %}{% if request.path.rstrip('/') != '/poochon-white' %}<li><a href="/poochon-white">White Poochon</a></li>{% endif %}{% if request.path.rstrip('/') != '/what-is-a-spoodle' %}<li><a href="/what-is-a-spoodle">Spoodle (Cockapoo)</a></li>{% endif %}{% if request.path.rstrip('/') != '/what-is-a-cavoodle-dog' %}<li><a href="/what-is-a-cavoodle-dog">Cavoodle (Cavapoo)</a></li>{% endif %}</ul><p><a class="ldbg-readable-link" href="/pet-art-guides">Explore all breed guides &rarr;</a> <a class="ldbg-secondary" href="/your-pet-dreams">Make a wallpaper of your own pet</a></p></section>
+{% endif %}
+
+<!-- LD-ADMIN-2-CLOSE-START -->
+{% if ld_admin_shell %}</div></div></div><div class="ld-menu-backdrop" id="ld-menu-backdrop" hidden></div>{% endif %}
+<!-- LD-ADMIN-2-CLOSE-END -->
+  </main>
+
+  {% set ld_store_extras = true %}{% include "partials/ld-footer.html" %}
+<script src="{{url_for('static',filename='js/share.a7d3ee8f9b.min.js',v='facebook-fallback-v1-20261012')}}" defer></script>
+
+{% if current_endpoint == 'your_pet_dreams' %}<script src="{{url_for('static',filename='js/your-pet-dreams.audit.08363594e268.min.js')}}" defer></script>{% endif %}
+{% set ld_tracking = request.method in ('GET', 'HEAD') and code is not defined and request.endpoint and (current_endpoint != 'product' or p is defined) and current_endpoint not in ('not_found','server_error') and request.blueprint not in ('wallpaper_library', 'pet_photos', 'preview_beta', 'my_pet_dream_v34b') and request.path.split('/')[1] not in ('admin','api','account','my-wallpapers','my-pet-dream','my-pet-dreams','studio','preview-studio','checkout','login','register','download','go') and not request.path.startswith('/your-pet-dreams/photos') %}
+{% set ld_marketing = true %}
+{% set ld_product = {'id': p.id, 'price': product_price} if current_endpoint == 'product' and p is defined and product_price is defined else none %}
+{% include "partials/ld-consent.html" %}
+</body>
+</html>

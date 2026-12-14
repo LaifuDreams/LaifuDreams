@@ -1,0 +1,9 @@
+.home-customer-spotlight blockquote { margin: 0.6rem 0; }
+.home-customer-spotlight img {
+  display: block;
+  width: 130px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.home-customer-spotlight .button { margin-top: 0.65rem; }

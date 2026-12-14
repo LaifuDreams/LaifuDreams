@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/daily-paw-drop.7bcee454de.min.css') }}">
+<section class="admin-head"><div><h1>Daily Paw Drop</h1><p>{{ unique_pets }} eligible pets · {{ today_count }} download requests today</p></div><a class="button" href="{{ url_for('admin') }}">Back to Products</a></section>
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+<section class="paw-admin-panel" aria-labelledby="paw-controls">
+  <h2 id="paw-controls">Rotation</h2>
+  {# LD-STOREFRONT-V2 #}
+  <p>Weekly preference: Mon/Wed/Fri dogs · Tue/Sat cats · Thu birds or other pets · Sun surprise pet. If the preferred species has no suitable prepared edition, another eligible pet appears instead. Today’s existing selection and manual override stay in place.</p>
+  <div class="paw-admin-actions">
+    <form method="post">{{ csrf() }}<input type="hidden" name="action" value="enable">
+      <label><input type="checkbox" name="enabled" value="1"{% if enabled %} checked{% endif %}> Show on homepage</label>
+      <button class="button" type="submit">Save visibility</button>
+    </form>
+    <form method="post">{{ csrf() }}<button class="button" name="action" value="discover">Scan for published packs</button></form>
+    {% if available %}
+    <form method="post">{{ csrf() }}
+      <label>Feature today <select name="product" required>
+        {% for p in available %}<option value="{{ p.id }}"{% if schedule and schedule[0][1].id == p.id %} selected{% endif %}>{{ p.pet_name }} · {{ p.title }}</option>{% endfor %}
+      </select></label>
+      <button class="button" name="action" value="override">Override today</button>
+    </form>
+    {% endif %}
+  </div>
+  <p>Only published packs with a prepared edition and checkout link can appear. Unseen pets are preferred within the day’s species, then the least recently featured pet; admin priority breaks ties.</p>
+  {% if schedule %}
+  <details><summary>Preview the next 14 drops</summary>
+    <ol>{% for day,p in schedule %}<li><time datetime="{{ day.isoformat() }}">{{ day.strftime('%a, %b %d') }}</time> · {{ p.pet_name }} · {{ {"dog":"Dog", "cat":"Cat", "other":"Bird or other pet", "unknown":"Unclassified pet"}.get(p.species, "Unclassified pet") }}{% if loop.first %} (today){% endif %}</li>{% endfor %}</ol>
+  </details>
+  {% elif enabled %}<p>Prepare a free edition to start the schedule.</p>{% endif %}
+</section>
+{% if captions %}
+<section class="paw-admin-panel" aria-labelledby="paw-captions">
+  <h2 id="paw-captions">Today’s captions · {{ schedule[0][1].pet_name }}</h2>
+  <p><a class="button" href="{{ url_for('daily_paw_admin_art', pid=schedule[0][1].id, kind='promo') }}">Download 1080 × 1350 promotional image</a></p>
+  <div class="paw-caption-grid">
+    {% for platform,caption in captions.items() %}
+    <div><label for="caption-{{ loop.index }}">{{ platform }}</label>
+      <textarea id="caption-{{ loop.index }}" rows="5" readonly>{{ caption }}</textarea>
+      <button class="button" type="button" data-copy-caption="caption-{{ loop.index }}" hidden>Copy {{ platform }} caption</button>
+    </div>
+    {% endfor %}
+  </div>
+  <p aria-live="polite" data-caption-status></p>
+</section>
+{% endif %}
+{% if chosen %}
+<section id="paw-editor" class="paw-admin-panel" aria-labelledby="paw-edit-title">
+  {% set edition = editions.get(chosen.id) %}
+  <h2 id="paw-edit-title">Artwork for {{ chosen.title }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    {{ csrf() }}
+    <input type="hidden" name="product" value="{{ chosen.id }}">
+    <input type="hidden" name="revision" value="{{ edition.revision if edition else '' }}">
+    <p><label>Existing artwork <select name="source">
+      <option value="">{{ 'Use last selected artwork' if edition else 'Choose an artwork file' }}</option>
+      {% for key,label in choices %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select></label></p>
+    <p><label>Or upload replacement art <input type="file" name="artwork" accept="image/jpeg,image/png,image/webp"></label></p>
+    <p>Use a display-ready image with at least 850 px on its short side. For a close phone fit, pick portrait artwork around 1080 × 2340.</p>
+    <button class="button primary" name="action" value="prepare">{{ 'Regenerate free edition' if edition else 'Prepare free edition' }}</button>
+  </form>
+</section>
+{% endif %}
+<section class="paw-admin-panel" aria-labelledby="paw-products">
+  <h2 id="paw-products">Published wallpaper packs</h2>
+  <p>Download totals count requests, including repeat downloads. They are aggregate counts without names or device identifiers.</p>
+  <div class="paw-admin-grid">
+    {% for p in products %}
+    {% set edition = editions.get(p.id) %}
+    <article class="paw-admin-item">
+      {% if edition %}<a href="{{ url_for('daily_paw_admin_art', pid=p.id, kind='preview') }}"><img width="320" height="694" loading="lazy" decoding="async" src="{{ url_for('daily_paw_admin_art', pid=p.id, kind='preview') }}" alt="Preview free {{ p.pet_name }} edition"></a>{% endif %}
+      <div><h3>{{ p.pet_name }}</h3><p>{{ p.title }} · {{ {"dog":"Dog", "cat":"Cat", "other":"Bird or other pet", "unknown":"Unclassified pet"}.get(p.species, "Unclassified pet") }}</p>
+      <p>{{ 'Excluded' if edition and edition.excluded else 'Edition prepared' if edition else 'Needs artwork' }} · {{ totals.get(p.id, 0) }} downloads</p>
+      <a href="{{ url_for('daily_paw_admin', product=p.id) }}#paw-editor">Choose or regenerate artwork</a>
+      {% if edition %}
+      <form method="post">{{ csrf() }}<input type="hidden" name="product" value="{{ p.id }}">
+        <label>Priority <input type="number" name="rank" min="0" max="9999" value="{{ edition.rank }}" required></label>
+        <label><input type="checkbox" name="excluded" value="1"{% if edition.excluded %} checked{% endif %}> Exclude</label>
+        <button class="button" name="action" value="settings">Save</button>
+      </form>
+      {% endif %}
+      </div>
+    </article>
+    {% else %}<p>No published individual wallpaper packs with a checkout link were found.</p>{% endfor %}
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/daily-paw-drop.e8d71623ac.min.js') }}" defer></script>
+{% endblock %}

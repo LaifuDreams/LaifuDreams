@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/video-admin.css',v='1')}}">
+<section class="ve-wrap"><header class="ve-header"><div><p class="ve-eyebrow">LAIFUDREAMS ADMIN</p><h1>Your video library</h1><p>Edit the titles, descriptions and categories that visitors see on your website.</p></div><div class="ve-actions"><a class="button primary" href="{{url_for('video_admin.edit')}}">+ Add video</a><a class="button" href="/admin">Back to admin</a></div></header>
+<p>{{videos|length}} videos · <a href="/videos">View public hub →</a></p>
+<div class="ve-list">{% for v in videos %}<article class="ve-row"><img src="{{v.thumbnail}}" loading="lazy" width="160" height="120" alt=""><div><span class="ve-chip">{{v.category}}</span><h2>{{v.display_title}}</h2><p>{{'Description added' if v.has_description else 'Needs a description'}}</p></div><div class="ve-actions"><a class="button" href="{{url_for('video_admin.edit',video_id=v.id)}}">Edit video</a><a href="{{v.watch_url}}">View page →</a></div></article>{% endfor %}</div></section>
+{% endblock %}

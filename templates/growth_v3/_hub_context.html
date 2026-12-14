@@ -1,0 +1,15 @@
+{% set hub_breadcrumbs = [
+  {'@type':'ListItem','position':1,'name':'Home','item':public_url('/')},
+  {'@type':'ListItem','position':2,'name':'Shop','item':public_url('/shop')},
+  {'@type':'ListItem','position':3,'name':hub_title,'item':canonical_url}
+] %}
+<script type="application/ld+json">{{ {
+  '@context':'https://schema.org','@graph':[
+    {'@type':'CollectionPage','@id':canonical_url,'url':canonical_url,'name':hub_title,
+     'breadcrumb':{'@id':canonical_url ~ '#breadcrumbs'}},
+    {'@type':'BreadcrumbList','@id':canonical_url ~ '#breadcrumbs','itemListElement':hub_breadcrumbs}
+  ]
+}|tojson }}</script>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol><li><a href="{{ url_for('home') }}">Home</a></li><li><a href="{{ url_for('shop') }}">Shop</a></li><li aria-current="page">{{ hub_title }}</li></ol>
+</nav>

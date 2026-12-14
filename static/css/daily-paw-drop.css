@@ -1,0 +1,44 @@
+.paw-drop {
+  color: #37283e;
+  background: linear-gradient(135deg, #f8edf9, #fff5eb);
+  border: 1px solid #e6cee5;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: minmax(96px, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: clamp(1rem, 3vw, 2rem) auto;
+  max-inline-size: 61rem;
+}
+.paw-drop-art { inline-size: 100%; block-size: auto; border-radius: 15px; border: 3px solid #fff; box-shadow: 0 4px 14px #57396024; }
+.paw-drop-copy h2 { margin: .28em 0 .3em; color: #37283e; font-size: clamp(1.35rem, 4.5vw, 2.2rem); line-height: 1.12; }
+.paw-drop-copy p { margin: 0 0 .65rem; }
+.paw-drop-copy .paw-drop-brand { color: #663f70; font-weight: 800; margin-bottom: .2rem; }
+.paw-drop-copy a:not(.button), .paw-drop summary { color: #603865; text-decoration: underline; text-underline-offset: .16em; font-weight: 650; }
+.paw-drop-copy .button.primary { background: #623c70; color: #fff; border-color: #623c70; text-align: center; }
+.paw-drop-copy .button.primary:hover { background: #4b2a58; }
+.paw-drop-actions, .paw-drop-links, .paw-share-links, .paw-admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.paw-drop-details, .paw-drop-next, .paw-drop-count { font-size: .86rem; }
+.paw-drop-copy .paw-drop-details { margin-top: .55rem; }
+.paw-drop-count { font-variant-numeric: tabular-nums; font-weight: 750; }
+.paw-drop summary { cursor: pointer; }
+.paw-drop-status:empty { display: none; }
+.paw-drop :focus-visible, .paw-admin-panel :focus-visible { outline: 3px solid #744382; outline-offset: 3px; }
+.paw-share-links { margin-top: .5rem; }
+.paw-drop [hidden], .paw-admin-panel [hidden] { display: none !important; }
+.paw-admin-panel { border: 1px solid #e3d3e4; border-radius: 18px; margin: 1rem 0; padding: clamp(1rem, 3vw, 1.5rem); }
+.paw-admin-panel input[type="number"] { inline-size: 5rem; }
+.paw-admin-panel select { max-inline-size: min(100%, 29rem); }
+.paw-caption-grid, .paw-admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.paw-caption-grid textarea { display: block; width: 100%; margin: .35rem 0; }
+.paw-admin-item { display: flex; align-items: flex-start; gap: 1rem; border: 1px solid #e3d3e4; border-radius: 14px; padding: .85rem; }
+.paw-admin-item img { width: 66px; height: auto; border-radius: 6px; }
+.paw-admin-item h3 { margin-top: 0; }
+.paw-admin-item form { margin-top: .6rem; }
+@media (max-width: 520px) {
+  .paw-drop { grid-template-columns: minmax(76px, 24%) minmax(0, 1fr); gap: .8rem; align-items: start; }
+  .paw-drop-art { margin-top: .3rem; }
+  .paw-drop-actions { align-items: flex-start; flex-direction: column; }
+  .paw-drop-copy .button { padding-inline: .7rem; }
+}

@@ -1,0 +1,46 @@
+/* LaifuDreams Studio Analytics navigation */
+.ld-studio-shortcuts, .ld-growth-v3 .lg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-block: .75rem 1rem;
+}
+.ld-studio-shortcuts > a, .ld-growth-v3 .lg-jump > a,
+.ld-growth-v3 .lg-ranges > a {
+  box-sizing: border-box;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: .5rem .8rem;
+}
+.ld-studio-shortcuts > a, .ld-growth-v3 .lg-jump > a {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+}
+.ld-studio-shortcuts > a {
+  flex: 1 1 12rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  font-weight: 700;
+}
+.ld-studio-shortcuts > a span { font-size: .875rem; font-weight: 400; }
+.ld-studio-shortcuts > a:hover, .ld-growth-v3 .lg-jump > a:hover {
+  text-decoration: underline;
+}
+.ld-studio-shortcuts > a:focus-visible, .ld-growth-v3 a:focus-visible,
+.ld-growth-v3 .lg-panel[tabindex="-1"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.ld-growth-v3 .lg-panel[id] { scroll-margin-top: 6rem; }
+.ld-growth-v3 .lg-panel:target { outline: 2px solid currentColor; }
+@media (max-width: 540px) {
+  .ld-growth-v3 .lg-panel { padding: 12px; }
+  .ld-growth-v3 .lg-ranges > a, .ld-growth-v3 .lg-jump > a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

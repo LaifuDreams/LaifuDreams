@@ -1,0 +1,65 @@
+/* Dog Dreams Volume 2 product video */
+.ld-dog-dreams-promo {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .8rem;
+  padding: clamp(.85rem, 1.7vw, 1.3rem);
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #eed6e4;
+  border-radius: 22px;
+  background: linear-gradient(130deg, #fff8eb, #fff0f6 62%, #f4efff);
+  color: #382839;
+  box-shadow: 0 10px 28px #66274c12;
+}
+.ld-dog-dreams-promo .ld-dog-dreams-promo__copy h2 {
+  margin: 0 0 .65rem;
+  color: #672247;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  line-height: 1.15;
+}
+.ld-dog-dreams-promo .ld-dog-dreams-promo__copy p {
+  margin: 0;
+  color: #513a4c;
+  line-height: 1.55;
+}
+.ld-dog-dreams-promo .ld-dog-dreams-promo__watch {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  color: #76224e;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.ld-dog-dreams-promo a:focus-visible {
+  outline: 2px solid #76224e;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.ld-dog-dreams-promo__player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 14px;
+  background: #33202f;
+}
+.ld-dog-dreams-promo__player iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 720px) {
+  .ld-dog-dreams-promo {
+    gap: .55rem;
+    border-radius: 17px;
+    padding: .85rem;
+  }
+  .ld-dog-dreams-promo__player { border-radius: 10px; }
+}

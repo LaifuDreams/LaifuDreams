@@ -1,0 +1,11 @@
+/* LD-STOREFRONT-V1 */
+.ld-storefront-specs{font-size:.82rem;line-height:1.45;margin:.55rem 0 0;overflow-wrap:anywhere}
+.ld-storefront-specs ul{padding-left:1.15rem;margin:.35rem 0;list-style:disc}
+.ld-storefront-specs details summary{cursor:pointer;font-weight:650}
+.ld-storefront-disclosure{font-size:.82rem;line-height:1.45;margin:.3rem 0 .65rem}
+.ld-pet-discovery{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin:1rem 0 1.5rem}
+.ld-pet-discovery a{display:inline-flex;align-items:center;padding:.55rem .9rem;border:1px solid currentColor;border-radius:999px;font-size:.9rem;text-decoration:none}
+.ld-nav-group{position:relative}.ld-nav-group summary{cursor:pointer;padding:9px 10px;font-size:13px;font-weight:600}
+.ld-nav-group[open]>.ld-nav-links{display:grid;gap:3px;background:#fff;border:1px solid #e6dce5;border-radius:12px;padding:6px;min-width:180px;position:absolute;z-index:20;top:100%;right:0;color:#30232f}
+.ld-nav-links a{white-space:normal}.mobile-nav .ld-nav-group[open]>.ld-nav-links{position:static;min-width:0;border:0;padding-left:10px}
+@media(max-width:1100px){.site-header .desktop-nav{display:none}.site-header .mobile-nav{display:block}}

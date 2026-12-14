@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block body %}
+<section class="admin-head">
+  <div><span class="eyebrow">ADMIN · PRODUCT SAFETY</span><h1>Delete product permanently</h1><p class="muted-note">Unpublishing is the normal way to remove a product from the storefront. Permanent delete is only for products you truly no longer want in the catalog.</p></div>
+  <div class="admin-actions"><a class="button" href="{{url_for('admin')}}">← Products</a><a class="button" href="{{url_for('admin_product_edit',product_id=p['id'])}}">Edit product</a></div>
+</section>
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">PERMANENT DELETE</span><h2>{{p['title']}}</h2></div></div>
+  <p><strong>Current URL:</strong> /product/{{p['slug']}}</p>
+  {% if p['published'] %}
+  <p class="muted-note"><strong>This product is still published.</strong> Unpublish it from the Products admin first. Published products cannot be permanently deleted.</p>
+  {% else %}
+  <p class="muted-note">Before deletion, LaifuDreams creates a private recovery bundle containing the product record, its historical slugs, and its preview image when present. The live catalog row and preview are removed only after that recovery bundle succeeds.</p>
+  <form class="product-form" method="post" action="{{url_for('admin_product_delete',product_id=p['id'])}}">
+    <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+    <label>Type the exact product title to confirm<input name="confirm_title" autocomplete="off" required placeholder="{{p['title']}}"><small>Enter exactly: {{p['title']}}</small></label>
+    <div class="check-row"><label><input type="checkbox" name="confirm_delete" value="yes" required> I understand this removes the live catalog entry and requires the recovery bundle to restore later.</label></div>
+    <button class="button" type="submit">Delete permanently</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

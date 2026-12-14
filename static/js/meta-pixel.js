@@ -1,0 +1,1 @@
+/* Meta Pixel is managed exclusively by shared privacy.js after marketing consent. */

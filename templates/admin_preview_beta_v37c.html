@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview Studio Beta History | LaifuDreams</title><link rel="stylesheet" href="{{url_for('static',filename='css/pet-photo-intake.css')}}"><link rel="stylesheet" href="{{url_for('static',filename='css/preview-studio-v37a.css')}}"><link rel="stylesheet" href="/static/css/ld-preview-results-and-gifts-v1.css">
+</head><body><main><header class="ps-brand"><img src="{{url_for('static',filename='brand/puppy-heart-v1/puppy-heart-logo.png')}}" alt="LaifuDreams"></header><h1>Automatic preview history</h1>
+<!-- LD-PREVIEW-RESULTS-AND-GIFTS-V1 -->
+<section class="ld-result-gallery" aria-labelledby="ld-preview-results-title">
+  <h2 id="ld-preview-results-title">Generated artwork</h2>
+  <p>Completed previews stay visible here while their files are retained.</p>
+  {% set finished = rows|selectattr('has_result')|list %}
+  {% if finished %}
+    <div class="ld-result-grid">
+      {% for row in finished %}
+      <figure>
+        <a href="{{ url_for('preview_beta.media', ref=row.ref, kind='result') }}" aria-label="Open full preview {{ loop.index }}{% if row.style %}, {{ row.style }}{% endif %}">
+          <img src="{{ url_for('preview_beta.media', ref=row.ref, kind='result') }}" alt="Generated pet wallpaper preview {{ loop.index }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>{{ row.style or 'Pet wallpaper' }} · Open full preview</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No completed previews are currently available.</p>
+  {% endif %}
+</section>
+<p>Private quality review · no approval required · seven-day M1 retention.</p><section class="ps-panel"><h2>Live queue overview</h2><p>{{queue.availability_label}} · {{queue.running}} generating · {{queue.waiting}} waiting</p><p>Active limit: {{queue.queue_limit}} · Free previews remaining in rolling 24 hours: {{queue.daily_remaining}}</p>{% if queue.elapsed_seconds is not none %}<p>Current generation elapsed: {{queue.elapsed_seconds}} seconds</p>{% endif %}<p>Refresh this page for the latest queue state.</p></section><p><a href="/admin/preview-studio">Back to Preview Studio</a></p>{% for r in rows %}<section class="ps-panel"><h2>{{r.style}} · {{r.engine}}</h2><p>{{states[r.state]}}{% if r.duration is not none %} · {{r.duration}} seconds{% endif %}</p><div class="ps-grid"><section><h3>Original</h3><img class="ps-photo" src="{{url_for('preview_beta.media',ref=r.ref,kind='photo')}}" alt="Original uploaded pet photo"></section>{% if r.has_result %}<section><h3>Generated</h3><img class="ps-photo" src="{{url_for('preview_beta.media',ref=r.ref,kind='result')}}" alt="Generated watermarked preview"></section>{% endif %}</div></section>{% else %}<p>No preview requests yet.</p>{% endfor %}</main></body></html>

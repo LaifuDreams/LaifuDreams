@@ -1,0 +1,99 @@
+/* LaifuDreams shopping and product presentation */
+.ld-buy-path {
+  display: flex;
+  align-items: center;
+  gap: .8rem 1rem;
+  padding: .8rem 1rem;
+  margin: .8rem 0 1.15rem;
+  border: 1px solid #efd9e5;
+  border-radius: 16px;
+  background: #fff4f9;
+  color: #342330;
+}
+.ld-buy-path p { margin: .2rem 0; line-height: 1.4; }
+.ld-buy-path a, .ld-pack-quick a, .ld-preview-order a { color: #78214e; }
+.ld-buy-path img {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 2px solid #372632;
+}
+.ld-buy-path > a { margin-inline-start: auto; text-align: right; }
+.ld-buy-path a, .ld-preview-order a, .ld-pack-quick a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+body:has(#ld-shop-path) .product-grid :is(.featured-badge, .new-badge) {
+  display: none;
+}
+body:has(#ld-shop-path) .product-card .product-card-body .eyebrow {
+  display: none;
+}
+body:has(#ld-shop-path) main > .resource-device-links[aria-label="Wallpaper collections"] {
+  display: none;
+}
+body:has(#ld-shop-path) .catalog-search input { min-width: 0; }
+body:has(#ld-shop-path) .catalog-search .button { min-height: 44px; }
+#included-files-title, #bundle-members-title { scroll-margin-block-start: 6rem; }
+.ld-pack-quick {
+  margin: .7rem 0;
+  color: #493443;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.ld-pack-quick strong { color: #342330; }
+.ld-preview-order {
+  margin: .65rem 0;
+  line-height: 1.45;
+  font-size: .92rem;
+}
+.ypd #quick-order-guide .ypd-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+}
+.ypd #quick-order-guide .ypd-steps > li { min-width: 0; }
+.ypd #ld-order-help { scroll-margin-block-start: 6rem; }
+.ypd #photo-privacy > details { margin-block: .7rem 0; }
+.ypd .ld-real-gallery { margin: 1rem 0 1.4rem; }
+.ld-product-shopping .product-summary .purchase-trust {
+  margin-block: .7rem;
+}
+@media (max-width: 850px) {
+  main .product-detail.ld-product-shopping {
+    grid-template-areas: "summary" "preview" "body";
+  }
+  .product-detail.ld-product-shopping .purchase-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .product-detail.ld-product-shopping .purchase-trust span {
+    display: grid;
+    gap: .2rem;
+    text-align: start;
+    padding: .45rem;
+  }
+}
+@media (max-width: 560px) {
+  .ld-buy-path { align-items: center; flex-wrap: wrap; gap: .35rem .7rem; }
+  .ld-buy-path img { width: 34px; height: 54px; }
+  .ld-buy-path > div { flex: 1 1 185px; }
+  .ld-buy-path > a { margin: 0 0 0 41px; text-align: start; }
+  body:has(#ld-shop-path) .catalog-search .catalog-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ypd .ypd-hero .hero-actions a[href="#choose"] {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .ld-product-shopping .product-summary h1 {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+    margin-block: .5rem;
+  }
+  .ld-product-shopping .product-summary .buy-button { margin-block-start: .6rem; }
+  main:has(.ld-product-shopping) .breadcrumbs li[aria-current="page"] { display: none; }
+  main:has(.ld-product-shopping) .breadcrumbs { margin-block-end: .2rem; }
+}

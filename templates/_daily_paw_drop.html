@@ -1,0 +1,39 @@
+{% if paw is defined %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/daily-paw-drop.7bcee454de.min.css') }}">
+<section id="daily-paw-drop" class="paw-drop" aria-labelledby="paw-drop-heading"
+         data-pet="{{ paw.name }}" data-product="{{ paw.product_id }}"
+         data-slug="{{ paw.slug }}" data-day="{{ paw.day }}" data-deadline="{{ paw.deadline }}"
+         data-share-url="{{ paw.share_url }}">
+  <img class="paw-drop-art" src="{{ url_for('daily_paw_asset', kind='preview', stamp=paw.stamp) }}"
+       alt="Illustrated {{ paw.name }} phone wallpaper from LaifuDreams" width="320" height="694" decoding="async">
+  <div class="paw-drop-copy">
+    <p class="paw-drop-brand"><a href="/daily-paw-drop">Daily Paw Drop</a> <span aria-hidden="true">🐾</span></p>
+    <h2 id="paw-drop-heading">Pet of the Day: {{ paw.name }}</h2>
+    {# LD-STOREFRONT-V2 #}
+    <p>{% if paw.varied_species %}New dog, cat, or critter wallpaper every day.{% else %}Discover a new free pet wallpaper every day.{% endif %}</p>
+    <div class="paw-drop-actions">
+      <a class="button ld-paw-secondary" data-paw-event="download" href="{{ url_for('daily_paw_asset', kind='download', stamp=paw.stamp) }}" download>Download free wallpaper</a>
+      <a data-paw-event="premium_click" href="{{ url_for('product', slug=paw.slug) }}">See the full pack <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="paw-drop-details">1080 × 2340 JPG · No signup · Personal use</p>
+    <p class="paw-drop-next" data-paw-next>Come back tomorrow for a new pet. Next drop at midnight Eastern.</p>
+    <p class="paw-drop-count" data-paw-count aria-hidden="true" hidden></p>
+    <div class="paw-drop-links">
+      <a href="/#newsletter-title">Get monthly wallpaper updates</a>
+      <a data-paw-event="custom_order_click" href="{{ url_for('your_pet_dreams') }}#pocket-star">Turn my pet into wallpaper</a>
+      <details>
+        <summary>Share this drop</summary>
+        <div class="paw-share-links">
+          <button type="button" data-paw-share hidden>Share or copy link</button>
+          <a data-paw-event="share" data-paw-method="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ paw.share_url|urlencode }}">Facebook</a>
+          <a data-paw-event="share" data-paw-method="x" href="https://twitter.com/intent/tweet?url={{ paw.share_url|urlencode }}&amp;text={{ ('Today’s free ' ~ paw.name ~ ' wallpaper from LaifuDreams')|urlencode }}">X</a>
+          <a data-paw-event="share" data-paw-method="bluesky" href="https://bsky.app/intent/compose?text={{ ('Today’s free ' ~ paw.name ~ ' wallpaper: ' ~ paw.share_url)|urlencode }}">Bluesky</a>
+          <a data-paw-event="share" data-paw-method="pinterest" href="https://pinterest.com/pin/create/button/?url={{ paw.share_url|urlencode }}&amp;media={{ paw.promo_url|urlencode }}&amp;description={{ ('Free ' ~ paw.name ~ ' wallpaper from Daily Paw Drop')|urlencode }}">Pinterest</a>
+        </div>
+      </details>
+    </div>
+    <p data-paw-status class="paw-drop-status" aria-live="polite"></p>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/daily-paw-drop.e8d71623ac.min.js') }}" defer></script>
+{% endif %}

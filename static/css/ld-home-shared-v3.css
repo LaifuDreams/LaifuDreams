@@ -1,0 +1,89 @@
+/* LD-DESIGN-STABILITY-V3: localized homepage components only. Header, footer,
+   hero, tracking, catalog and checkout remain controlled by existing assets. */
+:is(#main-content,#principal) .ld-home-shared {
+  --ld-home-ink:#29182d; --ld-home-muted:#624f68; --ld-home-accent:#8a2864;
+  --ld-home-panel:#fff; --ld-home-edge:#eadde6; --ld-home-tint:#f6f1f9;
+  color:var(--ld-home-ink); min-width:0;
+}
+html[data-ld-theme=dark] :is(#main-content,#principal) .ld-home-shared {
+  --ld-home-ink:#fff4fc; --ld-home-muted:#e2cfe4; --ld-home-accent:#ffbad9;
+  --ld-home-panel:#291e30; --ld-home-edge:#805b77; --ld-home-tint:#402c45;
+}
+:is(#main-content,#principal) .ld-home-shared *,
+:is(#main-content,#principal) .ld-home-shared *::before { box-sizing:border-box; }
+/* The English carousel was previously approved. Apply its layout to both locales. */
+:is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid {
+  display:grid!important; grid-template-columns:1.7fr repeat(3,minmax(0,1fr));
+  gap:18px; align-items:stretch; max-width:960px; margin:18px auto 22px!important;
+  padding:0!important; overflow:visible;
+}
+:is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid figure {
+  display:flex!important; flex-direction:column; min-width:0; overflow:hidden;
+  margin:0!important; padding:0!important; border:1px solid var(--ld-home-edge)!important;
+  border-radius:22px!important; background:var(--ld-home-panel)!important;
+  box-shadow:0 8px 24px rgba(74,44,70,.10)!important;
+}
+:is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid img {
+  display:block; width:100%!important; height:auto!important; max-height:none!important;
+  object-fit:contain!important; border-radius:0!important; background:var(--ld-home-tint)!important;
+  box-shadow:none!important;
+}
+:is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid figcaption {
+  flex:1; margin:0!important; padding:12px 14px 14px!important; text-align:left!important;
+  font-size:.92rem; font-weight:700; line-height:1.3; color:var(--ld-home-ink);
+}
+:is(#main-content,#principal) .ld-home-shared.ldp-packages .ldp-plans {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+}
+:is(#main-content,#principal) .ld-home-shared.ldp-packages .ldp-card {
+  min-width:0; overflow:hidden; display:flex; flex-direction:column;
+  border:1px solid var(--ld-home-edge); border-radius:20px; background:var(--ld-home-panel);
+}
+:is(#main-content,#principal) .ld-home-shared.ldp-packages .ldp-card:nth-child(2) {border-top:3px solid #9e638b}
+:is(#main-content,#principal) .ld-home-shared.ldp-packages .ldp-card:nth-child(3) {border-top:3px solid #764a95}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-photo {
+  height:184px; display:grid; place-items:center; background:var(--ld-home-tint); overflow:hidden;
+}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-photo img {width:100%;height:100%;object-fit:contain;display:block;max-width:100%}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-photo img.ldp-single {width:114px;object-fit:cover;object-position:center 72%}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-copy {padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1;min-width:0}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-copy h3 {margin:0;font-size:1.25rem;line-height:1.15}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-copy p {margin:0;color:var(--ld-home-muted);font-size:.94rem}
+:is(#main-content,#principal) .ld-home-shared .ldp-card-copy a {margin-top:auto;padding-top:6px;font-weight:700;color:var(--ld-home-accent)}
+:is(#main-content,#principal) .ld-home-shared .ld-tier-use {font-size:.78rem;font-weight:700;color:var(--ld-home-accent)}
+:is(#main-content,#principal) .ld-home-shared .ldp-price {font-size:1.12rem;font-weight:760;color:var(--ld-home-accent)}
+:is(#main-content,#principal) .ld-home-shared #ld-home-compare table {width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+:is(#main-content,#principal) .ld-home-shared #ld-home-compare :is(th,td) {padding:.65rem .5rem;border-bottom:1px solid var(--ld-home-edge);vertical-align:top;overflow-wrap:anywhere;min-width:0}
+:is(#main-content,#principal) .ld-home-shared #ld-home-compare th:first-child {width:34%}
+:is(#main-content,#principal) .ld-home-shared[aria-labelledby=home-cat-example-title] .ld-proof-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px);max-width:960px;margin-inline:auto;align-items:start}
+:is(#main-content,#principal) .ld-home-shared[aria-labelledby=home-cat-example-title] figure {margin:0;min-width:0}
+:is(#main-content,#principal) .ld-home-shared[aria-labelledby=home-cat-example-title] img {display:block;width:100%;height:auto;max-width:100%;border-radius:16px}
+:is(#main-content,#principal) .ld-home-shared[aria-labelledby=home-cat-example-title] figcaption {margin-top:8px;text-align:center;font-size:.88rem;font-weight:650}
+/* Port the existing English component styles where the Spanish base lacks them. */
+#principal .ld-home-shared {margin-block:clamp(18px,3.4vw,46px)}
+#principal .ld-home-shared.ldp-proof {padding:clamp(14px,2.5vw,22px);border:1px solid var(--ld-home-edge);border-radius:24px;background:var(--ld-home-panel)}
+#principal .ld-home-shared h2 {font-size:clamp(1.7rem,3.4vw,2.65rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 .65rem;overflow-wrap:break-word}
+#principal .ld-home-shared .ld-conversion-eyebrow {font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--ld-home-accent)}
+#principal .ld-home-shared .ld-review {padding:.6rem .85rem;border-inline-start:3px solid var(--ld-home-edge);margin-block:10px;background:var(--ld-home-tint);border-radius:.5rem}
+#principal .ld-home-shared .ld-review blockquote {margin:.25rem 0}
+#principal .ld-home-shared .ldp-section-head {display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#principal .ld-home-shared .ldp-note {font-size:.87rem;color:var(--ld-home-muted);margin-top:9px}
+#principal .ld-home-shared :is(.ldp-guide,.ld-clean-detail),#principal details.ld-home-shared {border:1px solid var(--ld-home-edge);border-radius:16px;padding:.8rem 1rem;margin-block:1.15rem;background:var(--ld-home-panel)}
+#principal .ld-home-shared summary {cursor:pointer;font-weight:700;padding-block:.55rem;min-height:44px}
+#principal .ld-home-shared .ldp-check ul {padding-inline-start:1.3rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .8rem}
+#principal .ld-home-shared .ld-clean-flow {display:block;padding-inline-start:1.4em}
+#principal .ld-home-shared .ld-clean-flow li {margin-block:.4em}
+@media(max-width:740px){
+  :is(#main-content,#principal) .ld-home-shared.ldp-packages .ldp-plans {grid-template-columns:minmax(0,1fr);gap:9px}
+  :is(#main-content,#principal) .ld-home-shared.ldp-packages .ldp-card {display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);border-radius:16px}
+  :is(#main-content,#principal) .ld-home-shared .ldp-card-photo {height:auto;min-height:112px}
+  :is(#main-content,#principal) .ld-home-shared .ldp-card-photo img {max-height:160px;width:100%;height:auto;object-fit:contain}
+  :is(#main-content,#principal) .ld-home-shared .ldp-card-copy {padding:10px;gap:3px}
+  :is(#main-content,#principal) .ld-home-shared #ld-home-compare :is(th,td) {font-size:.82rem;padding:.5rem .25rem}
+}
+@media(max-width:720px){
+  :is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid {display:flex!important;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;padding:4px 2px 14px!important;scrollbar-width:thin}
+  :is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid figure {flex:0 0 56%!important;scroll-snap-align:start}
+  :is(#main-content,#principal) .ld-home-shared.ldp-proof .ld-proof-grid figure:first-child {flex-basis:84%!important}
+  :is(#main-content,#principal) .ld-home-shared[aria-labelledby=home-cat-example-title] .ld-proof-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

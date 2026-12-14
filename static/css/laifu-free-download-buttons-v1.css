@@ -1,0 +1,4 @@
+.resource-free .sample-download-form{margin:0}
+.resource-free .sample-download-option{display:block;width:100%;border:0;padding:0;background:transparent;text-align:left;font:inherit;color:var(--accent,#853274);cursor:pointer}
+.resource-free .sample-download-option:hover{text-decoration:underline}
+.resource-free .sample-download-option:focus-visible{outline:2px solid currentColor;outline-offset:4px}

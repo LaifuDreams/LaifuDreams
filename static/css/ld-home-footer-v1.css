@@ -1,0 +1,100 @@
+.site-footer.site-footer.ld-home-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-auto-flow: row;
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.site-footer.ld-home-footer :is(.footer-brand, .footer-link-groups, .dreams-cookie-settings) {
+  grid-column: 1 / -1;
+  grid-row: auto;
+}
+
+.site-footer.site-footer.ld-home-footer .footer-link-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.site-footer.site-footer.ld-home-footer .footer-link-groups > nav {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+}
+
+.site-footer.ld-home-footer .footer-link-groups > nav > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: .35rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.site-footer.ld-home-footer .footer-link-groups > nav.footer-social {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .9rem;
+  padding: .7rem 0 0;
+  border: 0;
+  border-top: 1px solid #e7dfe5;
+}
+
+.site-footer.ld-home-footer .footer-social > strong {
+  flex-basis: 100%;
+}
+
+.site-footer.site-footer.ld-home-footer .ld-home-footer-badge {
+  grid-column: auto;
+  grid-row: auto;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.ld-home-footer .ld-home-footer-badge a {
+  display: block;
+  max-width: 100%;
+}
+
+.ld-home-footer .ld-home-footer-badge img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.site-footer.site-footer.ld-home-footer .dreams-cookie-settings {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  justify-self: start;
+}
+
+@media (max-width: 600px) {
+  .site-footer.site-footer.ld-home-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer.site-footer.ld-home-footer .ld-home-domain-rating {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer.site-footer.ld-home-footer .footer-link-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer.ld-home-footer .footer-link-groups > nav > a {
+    padding-block: .55rem;
+  }
+}

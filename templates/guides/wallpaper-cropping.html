@@ -1,0 +1,27 @@
+{% extends 'guide_layout.html' %}{% block guide_content %}
+
+<p>The photo looks lovely in your camera roll, then the wallpaper preview cuts off an ear or puts the clock across the face. Usually, the image and the screen have different shapes. The solution starts with choosing a suitable file and checking its position on the actual device.</p>
+<h2>Match the shape before you zoom</h2>
+<p>An image's dimensions are its width and height in pixels. A 1290 × 2796 image is tall and narrow; a 3840 × 2160 image is wide. Both can show the same artwork, but they reveal different parts of it. Start with a phone version for a phone and a landscape version for a desktop.</p>
+<p>There is no single phone ratio that fits every model. A 9:16 crop can still be too short for a modern tall phone. If your pack includes two phone sizes, try both in the wallpaper preview before editing either one. Read the listing for the actual dimensions supplied with that pack.</p>
+<div class="resource-photos three">
+<figure><img src="{{url_for('static',filename='your-pet-dreams/jean-phone-crop.webp')}}" width="332" height="720" alt="Tall phone crop of the Jean Pierre repeating dog artwork" loading="lazy"><figcaption>Phone: a narrow slice of the repeated design.</figcaption></figure>
+<figure><img src="{{url_for('static',filename='your-pet-dreams/jean-tablet-crop.webp')}}" width="540" height="720" alt="Wider tablet crop of the Jean Pierre repeating dog artwork" loading="lazy"><figcaption>Tablet: more room across the same design.</figcaption></figure>
+<figure><img src="{{url_for('static',filename='your-pet-dreams/jean-desktop-crop.webp')}}" width="720" height="405" alt="Landscape desktop crop of the Jean Pierre repeating dog artwork" loading="lazy"><figcaption>Desktop: a wide view. These are small preview images.</figcaption></figure>
+</div>
+<h2>Give the clock some room</h2>
+<p>For a single portrait, start with the face below the clock and some space above the ears. The top third is a useful starting area to keep uncluttered, but it is not a guaranteed safe zone. Your clock style, widgets and notification settings affect the available space.</p>
+<p>Check the lock screen and home screen separately. The lock screen may work beautifully while rows of app icons hide the portrait on the home screen. You can use different images on the two screens, or choose a repeated design where there are several small faces to enjoy.</p>
+<h2>Adjust a copy, then preview it</h2>
+<ol><li><strong>Keep the original.</strong> Duplicate the image before making permanent edits so you can try another crop later.</li><li><strong>Start in wallpaper settings.</strong> Select the most suitable file, then reposition or pinch to adjust it where your device allows.</li><li><strong>Watch the edges.</strong> Check ears, paws and tails, then check the clock and bottom controls.</li><li><strong>Try an editor only if needed.</strong> Use a crop close to your screen's shape. Do not stretch the pet horizontally or vertically to fill a gap.</li><li><strong>Inspect the saved result.</strong> Leave the preview, lock the device and look again with your usual widgets and notifications.</li></ol>
+<p>If the photo is tightly framed, moving it cannot create missing background. Try a wider original or a different image. For a custom order, explain your preferred screen layout before artwork begins.</p>
+<h2>Why a sharper crop can become a softer wallpaper</h2>
+<p>Cropping removes pixels. If a pet occupies a tiny area of a distant photo, a tight crop leaves less information to fill the screen. Increasing the image dimensions afterward does not restore the original detail. Choose a closer, sharper reference or a larger supplied wallpaper instead.</p>
+<p>Our free WebP samples have a 720-pixel long edge, so they may look soft when enlarged on a high-density phone or monitor. That is a sample-size limitation, not necessarily a download problem. The free square JPGs are 1254 × 1254 and need their own crop.</p>
+<h2>Patterns, master artwork and readability</h2>
+<p>A square master image and a seamless pattern are different deliverables. A master provides artwork you can crop; a seamless pattern is designed to repeat across its edges. Do not assume that every square file will tile without a visible join. Check what your listing actually includes.</p>
+<p>For busy artwork, try a clock color that is easy to read, reduce optional widgets, or choose another crop. Dark mode alone does not guarantee readable text on every wallpaper. Optional iPhone depth or spatial effects also depend on the image, device and software; they are not required to use the wallpaper.</p>
+<p>Ready to save your choice? Follow the <a href="{{url_for('wallpaper_guide',slug='wallpaper-setup')}}">device setup guide</a>, or experiment first with the <a href="{{url_for('free_wallpapers')}}">free Bernie and Jean Pierre samples</a>.</p>
+
+<p><a href="/blog/phone-tablet-desktop-wallpaper-sizes">See the Journal’s phone, tablet, and desktop wallpaper size guide</a>.</p>
+{% endblock %}

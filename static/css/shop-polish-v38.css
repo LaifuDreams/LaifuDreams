@@ -1,0 +1,4 @@
+.page-head.shop-head h1{font-size:clamp(1.75rem,4.2vw,2.5rem);line-height:1.1;margin-bottom:.4rem}
+.page-head.shop-head p{font-size:.98rem;margin-top:.25rem}
+.page-head.shop-head{padding:20px 0 14px}
+@media(max-width:560px){.page-head.shop-head{padding:14px 0 10px}}

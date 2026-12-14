@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block body %}
+{% set spanish_messages = {
+    400: 'No pudimos procesar la solicitud. Recarga la página e inténtalo de nuevo.',
+    404: 'No encontramos esta página.',
+    413: 'El archivo supera el tamaño permitido.',
+    429: 'Demasiados intentos. Vuelve a intentarlo más tarde.',
+    500: 'La tienda tiene un problema temporal. Vuelve a intentarlo en unos minutos.'
+} %}
+<section class="prose">
+  <span class="eyebrow">Error {{ code }}</span>
+  <h1>{{ spanish_messages.get(code, 'No pudimos completar la solicitud.') if ld.es else message }}</h1>
+  <p><a class="button" href="{{ ld.home }}">{{ 'Volver al inicio' if ld.es else 'Back home' }}</a></p>
+  {% if ld.es %}<p><a href="/es/contacto">Contactar con LaifuDreams</a></p>{% endif %}
+</section>
+{% endblock %}

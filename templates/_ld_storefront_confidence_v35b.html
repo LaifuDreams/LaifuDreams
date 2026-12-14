@@ -1,0 +1,20 @@
+<!-- LD-GROWTH-V3-5B -->
+<section class="section-block" id="ld-private-order-confidence" aria-labelledby="ld-private-order-confidence-heading">
+  <h2 id="ld-private-order-confidence-heading">Your pet. Your artwork. Your private order space.</h2>
+  <p>With My Pet Dream, you can follow your custom wallpaper order, review your artwork, request a revision and download your finished wallpapers privately. Your photos and artwork are not published without separate permission.</p>
+  <p><a href="/blog/personalized-dog-wallpapers-ruxpin-nigel">Meet Ruxpin and Nigel and see their personalized artwork</a> · <a href="/my-pet-dream">Already ordered? Open My Pet Dream</a></p>
+  {% if ld_verified_reviews_v35b %}
+  <div id="ld-verified-storefront-reviews">
+    <h3>What verified customers say</h3>
+    <p>Recent published feedback from verified custom orders, shared anonymously with permission.</p>
+    {% for review in ld_verified_reviews_v35b %}
+    <article class="section-block">
+      <p><strong>{{ review.rating }} out of 5 stars</strong> · Verified custom order</p>
+      <blockquote>{{ review.body }}</blockquote>
+    </article>
+    {% endfor %}
+    <p><a href="/customer-reviews">Read more published customer reviews</a></p>
+  </div>
+  {% endif %}
+  <p><a class="button primary" href="/your-pet-dreams#choose">Choose your custom wallpaper package</a></p>
+</section>

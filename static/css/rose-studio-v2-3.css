@@ -1,0 +1,70 @@
+/* LaifuDreams Rose Studio 2.3 — authenticated admin only.
+   Brand: #8C0444 #F24BA7 #F294C8 #EE05F2 #F20505.
+   Deliberately no changes to public storefront or login. */
+html:not([data-ld-theme="light"]){
+ --ld-bg:#120e19;--ld-panel:#211627;--ld-panel2:#302039;
+ --ld-border:#51334d;--ld-text:#fff4fc;--ld-muted:#d7bcd1;
+ --ld-accent:#ff83c4;--ld-glow:#51233e;
+ --ld-surface:var(--ld-panel);--ld-surface-raised:var(--ld-panel2);
+ --ld-ink:var(--ld-text);--ld-subtle:var(--ld-muted);--ld-line:var(--ld-border);
+}
+html[data-ld-theme="light"]{
+ --ld-bg:#fff7fc;--ld-panel:#ffffff;--ld-panel2:#fbe5f2;
+ --ld-border:#e4bbd0;--ld-text:#32152c;--ld-muted:#69435d;
+ --ld-accent:#8c0444;--ld-glow:#f8d7e9;
+ --ld-surface:var(--ld-panel);--ld-surface-raised:var(--ld-panel2);
+ --ld-ink:var(--ld-text);--ld-subtle:var(--ld-muted);--ld-line:var(--ld-border);
+}
+/* Variables above only matter inside admin; avoid tinting storefront via :root. */
+body:has(.ld-admin-app){background:var(--ld-bg)!important;color:var(--ld-text)!important}
+.ld-admin-app{background:var(--ld-bg)!important;color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-sidebar{background:var(--ld-panel)!important;border-color:var(--ld-border)!important}
+.ld-admin-app .ld-admin-topbar{background:var(--ld-bg)!important;border-color:var(--ld-border)!important}
+.ld-admin-app .ld-logo-mark{background:#8c0444!important;color:#fff!important}
+.ld-admin-app .ld-logo-accent,.ld-admin-app .ld-topbar-title b{color:#f294c8!important}
+.ld-admin-app .ld-admin-nav a[aria-current="page"]{background:#8c0444!important;color:#fff!important;box-shadow:inset 3px 0 #f294c8!important}
+.ld-admin-app .ld-admin-nav a:hover{background:var(--ld-glow)!important;color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-nav a[aria-current="page"]:hover{background:#8c0444!important;color:#fff!important}
+.ld-admin-app .ld-admin-content{color:var(--ld-text)!important;min-width:0}
+.ld-admin-app .ld-admin-content :is(h1,h2,h3,h4,h5,h6){color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-content :is(.eyebrow,.ve-eyebrow,.ve-chip){color:var(--ld-accent)!important}
+/* Normalize cards that were hard-coded white in the original storefront styles. */
+.ld-admin-app .ld-admin-content :is(.product-form,.section-block,.category-card,.bundle-picker,.bundle-admin-summary,.bundle-member-form,.bundle-admin-card,.pack-workflow-panel,.pack-resume,.ve-row,.ve-preview,.ve-wrap,.ve-error,.admin-result-count,.muted-note,.merchandising-note,.product-readiness-panel,.import-cover,.seo-overview,.seo-summary,.seo-result,.seo-stat,.admin-empty-state,.admin-catalog-tools,.admin-table-wrap,.bundle-save-bar,.pack-start-grid > *, .pack-steps a){background:var(--ld-panel)!important;color:var(--ld-text)!important;border-color:var(--ld-border)!important}
+.ld-admin-app .ld-admin-content :is(.bundle-admin-card:has(input:checked),.pack-steps a[aria-current]){background:var(--ld-panel2)!important;border-color:var(--ld-accent)!important}
+.ld-admin-app .ld-admin-content :is(.product-form,.section-block,.category-card,.bundle-picker,.bundle-admin-summary,.bundle-member-form,.bundle-admin-card,.pack-workflow-panel,.ve-row,.ve-header,.ve-preview,.pack-start-grid > *) :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend){color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-content :is(.ve-row,.ve-header,.ve-preview,.bundle-admin-summary,.bundle-member-form,.product-form,.pack-workflow-panel,.section-block,.category-card,.bundle-admin-card,.pack-start-grid > *) :is(p,span,li,dd,dt){color:var(--ld-text)}
+.ld-admin-app .ld-admin-content :is(.muted-note,.hint,.admin-result-count,.ve-header p,.ve-row p,.ve-preview p,.bundle-admin-summary p,.bundle-admin-card small,.bundle-save-bar span,.product-form small,.pack-workflow-panel .hint){color:var(--ld-muted)!important}
+.ld-admin-app .ld-admin-content :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){background:var(--ld-bg)!important;color:var(--ld-text)!important;border:1px solid var(--ld-border)!important;color-scheme:dark}
+html[data-ld-theme="light"] .ld-admin-app .ld-admin-content :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){color-scheme:light}
+.ld-admin-app .ld-admin-content :is(input,textarea)::placeholder{color:var(--ld-muted)!important;opacity:1}
+.ld-admin-app .ld-admin-content :is(input[type="checkbox"],input[type="radio"]){accent-color:#f24ba7}
+.ld-admin-app .ld-admin-content :is(.product-form,.ve-form,.bundle-picker,.pack-workflow-panel,.section-block) label{color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-content a:not(.button){color:var(--ld-accent)!important}
+.ld-admin-app .ld-admin-content :is(.button,button:not(.primary),input[type="submit"]:not(.primary)){background:var(--ld-panel2)!important;color:var(--ld-text)!important;border:1px solid var(--ld-border)!important}
+.ld-admin-app .ld-admin-content :is(.button.primary,button.primary,input[type="submit"].primary){background:#f24ba7!important;color:#260b20!important;border:1px solid #f24ba7!important;font-weight:750!important}
+.ld-admin-app .ld-admin-content :is(.button.primary,button.primary,input[type="submit"].primary):hover{background:#f294c8!important;border-color:#f294c8!important}
+.ld-admin-app .ld-admin-content :is(.button,button,input,textarea,select,a):focus-visible{outline:3px solid #ee05f2!important;outline-offset:2px}
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table){background:var(--ld-panel)!important;color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table) thead,
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table) th{background:var(--ld-panel2)!important;color:var(--ld-muted)!important}
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table) tbody tr{background:var(--ld-panel)!important}
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table) tbody tr:nth-child(even){background:var(--ld-panel2)!important}
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table) td{background:transparent!important;color:var(--ld-text)!important;border-color:var(--ld-border)!important}
+.ld-admin-app .ld-admin-content :is(.admin-table,.admin-products-table,table) :is(td,th) a{color:var(--ld-accent)!important}
+.ld-admin-app .ld-admin-content .admin-product-summary article{background:var(--ld-panel)!important;border-color:var(--ld-border)!important}
+.ld-admin-app .ld-admin-content .admin-product-summary strong{color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-content .admin-product-summary span{color:var(--ld-muted)!important}
+.ld-admin-app .ld-admin-content .ve-row{background:var(--ld-panel)!important;border-color:var(--ld-border)!important}
+.ld-admin-app .ld-admin-content .ve-row :is(h2,h3,strong){color:var(--ld-text)!important}
+.ld-admin-app .ld-admin-content .ve-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ld-admin-app .ld-admin-content .admin-actions{max-width:100%;flex-wrap:wrap}
+.ld-admin-app .ld-admin-content .admin-head{min-width:0;gap:18px}
+.ld-admin-app .ld-admin-content .bundle-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ld-admin-app .ld-admin-content .bundle-admin-card{min-width:0;overflow-wrap:anywhere}
+.ld-admin-app .ld-admin-content .admin-table-wrap{max-width:100%;overflow-x:auto}
+.ld-admin-app .ld-admin-content .row-actions{display:flex;flex-wrap:wrap;gap:6px}
+/* Preserve recognizable destructive actions without using red for ordinary UI. */
+.ld-admin-app .ld-admin-content :is(.seo-error,.needs-attention){color:#ff9da0!important}
+@media(max-width:900px){.ld-admin-app .ld-admin-content .bundle-admin-grid{grid-template-columns:1fr}.ld-admin-app .ld-admin-content .ve-row{grid-template-columns:100px minmax(0,1fr)}.ld-admin-app .ld-admin-content .ve-row .ve-actions{grid-column:1/-1}}
+@media(max-width:760px){.ld-admin-app .ld-admin-content .admin-actions{width:100%}.ld-admin-app .ld-admin-content .pack-start-grid{grid-template-columns:1fr}.ld-admin-app .ld-admin-content :is(.product-form,.section-block,.bundle-picker,.bundle-member-form,.pack-workflow-panel){padding:16px!important}}
+@media(prefers-reduced-motion:reduce){.ld-admin-app *{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}

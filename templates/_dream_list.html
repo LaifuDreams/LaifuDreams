@@ -1,0 +1,83 @@
+<!-- LaifuDreams B6.2: Brevo-compatible double-opt-in newsletter -->
+<section class="newsletter-section" aria-labelledby="newsletter-title">
+  <div class="newsletter-copy">
+    <span class="eyebrow">THE DREAM LIST</span>
+    <h2 id="newsletter-title">{% if ld.es %}Un poco más de LaifuDreams en tu correo. ✨{% else %}A little more LaifuDreams in your inbox. ✨{% endif %}</h2>
+    <p>{% if ld.es %}Recibe nuevos fondos, próximos diseños y ofertas ocasionales. Enviamos un correo aproximadamente una vez al mes.{% else %}Get new wallpaper drops, upcoming designs and occasional special offers — about once a month.{% endif %}</p>
+    <div class="newsletter-promise"><span>{% if ld.es %}Nuevos fondos{% else %}New releases{% endif %}</span><span>{% if ld.es %}Próximos diseños{% else %}Upcoming designs{% endif %}</span><span>{% if ld.es %}Ofertas ocasionales{% else %}Occasional offers{% endif %}</span></div>
+  </div>
+
+  <div class="newsletter-form-wrap sib-form">
+    <div id="sib-form-container" class="sib-form-container">
+      <div id="error-message" aria-live="polite" class="sib-form-message-panel newsletter-message newsletter-message-error">
+        <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+          <span class="sib-form-message-panel__inner-text">{% if ld.es %}Hubo un problema. Vuelve a intentarlo en un momento.{% else %}Something went wrong. Please try again in a moment.{% endif %}</span>
+        </div>
+      </div>
+      <div></div>
+      <div id="success-message" role="status" aria-live="polite" class="sib-form-message-panel newsletter-message newsletter-message-success">
+        <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
+          <span class="sib-form-message-panel__inner-text">{% if ld.es %}✨ ¡Casi listo! Revisa tu correo para confirmar la suscripción. El mensaje puede estar en inglés.{% else %}✨ Almost there! Check your inbox to confirm your LaifuDreams signup.{% endif %}</span>
+        </div>
+      </div>
+      <div></div>
+
+      <div id="sib-container" class="sib-container--large sib-container--vertical newsletter-sib-container">
+        <p id="newsletter-load-status" class="newsletter-load-status" role="status" aria-live="polite"></p>
+        <p id="newsletter-load-fallback" class="newsletter-load-status" hidden><a href="https://812f3ac9.sibforms.com/serve/MUIFAAPKFt4xy4z8ns4e8L3gqmbjKAPkmP3e10twAInqfMbCHg_AVtz9BWT9GYXOfXWLI7zWLv2RgqLz1veIcGKqzTkiosvVYoDm9fQ130AeOPAAWaWtH4yphEvHHo60UXR05DKMpJxdS1PIp57NUFPWZ9fVErCFPiXNivnyfxDYeeVg00bDPtWvixX5icYE9ZLqQPM1h-kmkOltEQ==" target="_blank" rel="noopener">{% if ld.es %}Abrir la página de suscripción (en inglés){% else %}Open the signup page{% endif %}</a></p>
+        <noscript><p><a href="https://812f3ac9.sibforms.com/serve/MUIFAAPKFt4xy4z8ns4e8L3gqmbjKAPkmP3e10twAInqfMbCHg_AVtz9BWT9GYXOfXWLI7zWLv2RgqLz1veIcGKqzTkiosvVYoDm9fQ130AeOPAAWaWtH4yphEvHHo60UXR05DKMpJxdS1PIp57NUFPWZ9fVErCFPiXNivnyfxDYeeVg00bDPtWvixX5icYE9ZLqQPM1h-kmkOltEQ==" target="_blank" rel="noopener">{% if ld.es %}Suscríbete en la página del boletín (en inglés){% else %}{% if ld.es %}Suscribirme al boletín{% else %}Join the Dream List{% endif %} on our signup page{% endif %}</a></p></noscript>
+        <form id="sib-form" class="newsletter-form" method="POST" action="https://812f3ac9.sibforms.com/serve/MUIFAAPKFt4xy4z8ns4e8L3gqmbjKAPkmP3e10twAInqfMbCHg_AVtz9BWT9GYXOfXWLI7zWLv2RgqLz1veIcGKqzTkiosvVYoDm9fQ130AeOPAAWaWtH4yphEvHHo60UXR05DKMpJxdS1PIp57NUFPWZ9fVErCFPiXNivnyfxDYeeVg00bDPtWvixX5icYE9ZLqQPM1h-kmkOltEQ==" data-type="subscription">
+          <div class="sib-input sib-form-block newsletter-field">
+            <div class="form__entry entry_block">
+              <div class="form__label-row">
+                <label class="entry__label" for="EMAIL" data-required="*">{% if ld.es %}Correo electrónico{% else %}Email address{% endif %}</label>
+                <div class="entry__field">
+                  <input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="EMAIL" data-required="true" required>
+                </div>
+              </div>
+              <label class="entry__error entry__error--primary"></label>
+              <label class="entry__specification">{% if ld.es %}Introduce tu correo para recibir el boletín de LaifuDreams.{% else %}Enter your email to join the LaifuDreams list.{% endif %}</label>
+            </div>
+          </div>
+
+          <div class="g-recaptcha-v3" data-sitekey="6LfCGdUtAAAAAPews21NIR7IMP4w05ZqDlQK9t-b"></div>
+
+          <div class="sib-optin sib-form-block newsletter-consent" data-required="true">
+            <div class="form__entry entry_mcq">
+              <div class="form__label-row">
+                <div class="entry__choice">
+                  <label>
+                    <input type="checkbox" class="input_replaced" value="1" id="OPT_IN" name="OPT_IN" required>
+                    <span class="checkbox checkbox_tick_positive"></span>
+                    <span>{% if ld.es %}Acepto recibir novedades y ofertas de LaifuDreams por correo. Puedo cancelar la suscripción en cualquier momento.{% else %}I agree to receive LaifuDreams news and offers by email. I can unsubscribe at any time.{% endif %}</span>
+                  </label>
+                </div>
+              </div>
+              <label class="entry__error entry__error--primary"></label>
+              <label class="entry__specification">{% if ld.es %}Usa el enlace del boletín para cancelar la suscripción en cualquier momento.{% else %}You may unsubscribe at any time using the link in our newsletter.{% endif %}</label>
+            </div>
+          </div>
+
+          <div class="sib-form__declaration newsletter-privacy">
+            <div class="declaration-block-icon" aria-hidden="true"></div>
+            <div>
+              <p>{% if ld.es %}Usamos Brevo para enviar el boletín. Al enviar el formulario, aceptas que Brevo procese los datos facilitados según{% else %}We use Brevo as our marketing platform. By submitting this form you agree that the personal data you provided will be transferred to Brevo for processing in accordance with{% endif %} <a target="_blank" href="https://www.brevo.com/en/legal/privacypolicy/" rel="noopener">{% if ld.es %}la política de privacidad de Brevo.{% else %}Brevo's Privacy Policy.{% endif %}</a></p>
+            </div>
+          </div>
+
+          <div class="sib-form-block newsletter-submit-wrap">
+            <button class="button primary newsletter-submit sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
+              <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" aria-hidden="true"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"></path></svg>
+              {% if ld.es %}Suscribirme al boletín{% else %}Join the Dream List{% endif %}
+            </button>
+          </div>
+
+          <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="locale" value="{{ 'es' if ld.es else 'en' }}">
+        </form>
+        <!-- LD-STOREFRONT-V1 -->
+        <p class="newsletter-load-status">{% if ld.es %}¿Tienes problemas con el formulario?{% else %}Having trouble with the form?{% endif %} <a href="https://812f3ac9.sibforms.com/serve/MUIFAAPKFt4xy4z8ns4e8L3gqmbjKAPkmP3e10twAInqfMbCHg_AVtz9BWT9GYXOfXWLI7zWLv2RgqLz1veIcGKqzTkiosvVYoDm9fQ130AeOPAAWaWtH4yphEvHHo60UXR05DKMpJxdS1PIp57NUFPWZ9fVErCFPiXNivnyfxDYeeVg00bDPtWvixX5icYE9ZLqQPM1h-kmkOltEQ==" target="_blank" rel="noopener">{% if ld.es %}Abre la página segura de suscripción (en inglés){% else %}Use the secure signup page{% endif %}</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>

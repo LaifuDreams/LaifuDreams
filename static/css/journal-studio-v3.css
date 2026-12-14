@@ -1,0 +1,92 @@
+.js3{--jbg:#241829;--jline:#68415e;--jtext:#fff5fc;--jmuted:#dfc3d7;max-width:1320px;margin:0 auto;padding:26px 18px 80px;color:var(--jtext)}.js3 *{box-sizing:border-box}.js3-head{display:flex;justify-content:space-between;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.js3 h1{font-size:clamp(30px,4vw,48px);margin:0}.js3 h2{font-size:21px}.js3 p,.js3 small{color:var(--jmuted)}.js3-kicker{font-size:12px;letter-spacing:.16em;font-weight:800;color:#f294c8!important}.js3 a{color:#ffc0e1}.js3-primary,.js3 button.js3-primary{display:inline-block;border:0;border-radius:12px;padding:13px 21px;background:#f24ba7;color:#1b1020!important;font-weight:800;text-decoration:none;cursor:pointer}.js3-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.js3-stats>div,.js3-card,.js3-fields,.js3-pane,.js3-publish{background:#241829;border:1px solid var(--jline);border-radius:17px;padding:22px}.js3-stats strong{display:block;font-size:34px;color:#fff}.js3-stats span{color:var(--jmuted)}.js3-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.js3 input,.js3 select,.js3 textarea{background:#170f1e!important;color:#fff5fc!important;border:1px solid #8b577d!important;border-radius:10px;padding:12px!important;max-width:100%;font:inherit}.js3 input:focus,.js3 textarea:focus,.js3 select:focus{outline:2px solid #f24ba7}.js3-tools input{flex:1;min-width:180px}.js3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.js3-card h2{margin:12px 0}.js3-badge{display:inline-block;border-radius:30px;background:#60304d;padding:6px 10px;font-size:11px;letter-spacing:.1em;font-weight:800;color:#ffe3f2}.js3-actions{display:flex;gap:12px;margin-top:20px}.js3-card[hidden]{display:none}.js3-editor{display:grid;gap:18px}.js3-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.js3 label{display:flex;flex-direction:column;gap:8px;font-weight:700}.js3-fields label:nth-child(3),.js3-fields label:nth-child(4){grid-column:1/-1}.js3-writing{display:grid;grid-template-columns:1fr 1fr;gap:18px}.js3-pane{min-width:0}.js3-pane textarea{width:100%;min-height:550px;resize:vertical;line-height:1.7}.js3-preview{line-height:1.75;overflow-wrap:anywhere;min-height:400px}.js3-preview h2{margin-top:25px;color:#ffc0e1}.js3-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px}.js3-publish{margin-top:24px}.js3-publish form{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin-top:18px}.js3-error{background:#5b1727;color:#fff;border:1px solid #ff8080;padding:14px;border-radius:10px;margin:16px 0}@media(max-width:850px){.js3-writing{grid-template-columns:1fr}.js3-fields{grid-template-columns:1fr}.js3-fields label:nth-child(3),.js3-fields label:nth-child(4){grid-column:auto}.js3-stats>div{padding:13px}.js3-pane textarea{min-height:350px}}
+
+/* JOURNAL BUTTON CONTRAST REPAIR */
+.js3 a.js3-new,
+.js3 .js3-new,
+.js3 a.button.primary,
+.js3 .button.primary,
+.js3 a.primary {
+    background: #F24BA7 !important;
+    color: #100D17 !important;
+    -webkit-text-fill-color: #100D17 !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+}
+
+.js3 a.js3-new:hover,
+.js3 .js3-new:hover,
+.js3 a.button.primary:hover,
+.js3 .button.primary:hover {
+    background: #F294C8 !important;
+    color: #100D17 !important;
+    -webkit-text-fill-color: #100D17 !important;
+}
+
+
+/* JOURNAL PRIMARY BUTTON EXACT FIX V3.1.2 */
+body .js3 a.js3-primary,
+body .js3 button.js3-primary {
+    background: #F24BA7 !important;
+    color: #100D17 !important;
+    -webkit-text-fill-color: #100D17 !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+}
+
+body .js3 a.js3-primary:hover,
+body .js3 button.js3-primary:hover {
+    background: #F294C8 !important;
+    color: #100D17 !important;
+    -webkit-text-fill-color: #100D17 !important;
+}
+
+/* Journal Studio 3.3 */
+.journal33-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.journal33-toolbar button,.journal33-upload button{border:1px solid #aa7195;border-radius:9px;background:#32253b;color:#fff;padding:9px 12px;cursor:pointer;font-weight:650}.journal33-toolbar button:hover{background:#85466c}.journal33-hint,.journal33-help{margin:12px 0;line-height:1.5}.journal33-help details{border:1px solid #866681;border-radius:10px;padding:12px}.journal33-help summary{cursor:pointer;font-weight:700}.journal33-upload{margin:20px 0;padding:20px;border:1px solid #a9799e;border-radius:14px}.journal33-upload[hidden]{display:none}.journal33-upload label{display:block;margin:10px 0}.journal33-upload input{display:block;width:100%;max-width:540px;padding:8px}.journal33-image{margin:24px auto;text-align:center}.journal33-image img{display:block;max-width:100%;height:auto;max-height:650px;object-fit:contain;margin:auto;border-radius:12px}.journal33-image figcaption{margin-top:8px;font-size:.9rem;opacity:.85}.journal33-video{width:100%;max-width:760px;aspect-ratio:16/9;margin:24px auto}.journal33-video iframe{width:100%;height:100%;border:0;border-radius:12px}.journal33-seo{margin:14px 0;padding:12px;border:1px solid #bbb;border-radius:8px}.journal33-seo summary{cursor:pointer}.js3-preview .journal33-video{max-width:100%}
+
+
+/* JOURNAL STUDIO 3.3.2 - BUTTON CONTRAST REPAIR */
+
+body .js3 button,
+body .js3 button.js3-primary,
+body .js3 button[type="submit"] {
+    background: #f5a3cf !important;
+    color: #21101e !important;
+    -webkit-text-fill-color: #21101e !important;
+    border: 2px solid #ffd6eb !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+body .js3 button:hover:not(:disabled) {
+    background: #ffd6eb !important;
+    color: #21101e !important;
+    -webkit-text-fill-color: #21101e !important;
+}
+
+body .js3 button:disabled {
+    background: #514058 !important;
+    color: #f7e7f1 !important;
+    -webkit-text-fill-color: #f7e7f1 !important;
+    border: 2px solid #8b728b !important;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+}
+
+body .js3 button:focus-visible {
+    outline: 3px solid #ffffff !important;
+    outline-offset: 3px !important;
+}
+
+body .js3 .js33-schedule:not(:disabled) {
+    background: #e2d3f9 !important;
+    color: #21101e !important;
+    -webkit-text-fill-color: #21101e !important;
+}
+
+body .js3 .js33-publish-now:not(:disabled) {
+    background: #ff83c1 !important;
+    color: #21101e !important;
+    -webkit-text-fill-color: #21101e !important;
+}
+

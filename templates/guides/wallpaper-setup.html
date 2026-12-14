@@ -1,0 +1,44 @@
+{% extends 'guide_layout.html' %}{% block guide_content %}
+
+<p>Start with the downloaded image itself. A product preview is a picture of the design, and a ZIP is a container for the files; neither is necessarily the wallpaper you want to select. Use the download supplied with your order or one of our clearly labeled free samples.</p>
+<nav class="resource-device-links" aria-label="Choose your device"><a href="#iphone">iPhone &amp; iPad</a><a href="#android">Android</a><a href="#mac">Mac</a><a href="#windows">Windows</a><a href="#troubleshooting">Troubleshooting</a><a href="#setup-faq">FAQ</a></nav>
+<h2>First, find and open the download</h2>
+<p>Ready-made purchases are delivered through Payhip's download page or receipt link. Custom artwork follows the preview-and-approval process described on <a href="{{url_for('your_pet_dreams')}}">Your Pet Dreams</a>. A custom order's initial instructions are not the finished personalized artwork.</p>
+<p>If you downloaded a ZIP, extract it. On iPhone or iPad, find it in Files and tap it. On Mac, double-click the archive. On Windows, use Extract All. Android file managers often offer an Extract command. Open the resulting folder and choose the image suited to your screen. Menu wording can vary by device and software version.</p>
+<h2 id="iphone">iPhone and iPad</h2>
+<ol><li>Save your chosen image to Photos. If it is in Files, open the image and look for Share, then Save Image.</li><li>Open Settings, choose Wallpaper, then Add New Wallpaper and Photos.</li><li>Select the image and adjust its position or zoom in the preview. Check the pet's ears and the clock.</li><li>Add the wallpaper. On iPhone, choose Set as Wallpaper Pair or customize the Home Screen separately.</li></ol>
+<p>If Save Image is unavailable for a free WebP sample, try one of the JPG downloads on our free page. A square JPG will need a different crop from the tall sample. Effects offered by the wallpaper picker are optional and may not be available for every image.</p>
+<h2 id="android">Android phones and tablets</h2>
+<ol><li>Save or extract the image to your device, then open it in your Gallery or Photos app.</li><li>Look for Set as wallpaper in the image menu. Alternatively, open the device's Wallpaper settings; on Pixel this is under Wallpaper &amp; style.</li><li>Select the saved image, adjust its position, and choose the home screen, lock screen or both where offered.</li></ol>
+<p>Samsung, Pixel and other Android devices use different menu labels. If one app does not show a wallpaper option, use the system wallpaper picker and browse your saved images. On a tablet, check how the crop looks in both portrait and landscape.</p>
+<h2 id="mac">Mac</h2>
+<p>Save the extracted desktop image in a folder you intend to keep. Open Apple menu → System Settings → Wallpaper and add or choose your own photo. Select the landscape image. If scaling controls are offered, compare the options: filling the display may crop edges, while fitting the whole image may leave space around it. Check each display if you use more than one.</p>
+<h2 id="windows">Windows</h2>
+<p>Open Settings → Personalization → Background. Choose Picture, browse for your downloaded image, then select a fit. Fill covers the screen but can crop; Fit preserves the whole picture and may leave borders. Avoid Stretch if it makes the pet look wider or taller. A 16:9 wallpaper on a differently shaped monitor may need a compromise between cropping and borders.</p>
+<h2 id="troubleshooting">If something does not look right</h2>
+<div class="resource-table-wrap"><table class="resource-table"><caption>Common problems and the next thing to try</caption><thead><tr><th scope="col">Problem</th><th scope="col">Try this</th></tr></thead><tbody>
+<tr><td>I can only see a ZIP file.</td><td>Extract it first, then choose an image inside the new folder.</td></tr>
+<tr><td>The picture contains a big product title.</td><td>You may have saved the shop's cover preview. Use the purchase download or a labeled free sample.</td></tr>
+<tr><td>The ears are cut off.</td><td>Try the other supplied phone size and adjust the position. See the <a href="{{url_for('wallpaper_guide',slug='wallpaper-cropping')}}">cropping guide</a>.</td></tr>
+<tr><td>The image looks soft.</td><td>Check whether you used a small preview or free sample. Avoid enlarging a tightly cropped image.</td></tr>
+<tr><td>The device rejects WebP.</td><td>Try an available JPG option. Renaming a file extension does not convert the image.</td></tr>
+<tr><td>My home screen looks blurred.</td><td>Check whether the wallpaper picker has a separate home-screen blur setting enabled.</td></tr>
+<tr><td>The download is missing or damaged.</td><td>Download it again from the original link. If it still fails, contact us with the product and order reference.</td></tr>
+</tbody></table></div>
+<section aria-labelledby="setup-faq">
+<h2 id="setup-faq">Wallpaper setup FAQ</h2>
+<h3>Which wallpaper file should I use on an iPad?</h3>
+<p>Start with the pack’s tablet file if it has one. A tall phone image may lose more of the illustration when you rotate your iPad. Preview the crop in both orientations if you use both.</p>
+<h3>Do I need a 4K monitor to use a 4K wallpaper?</h3>
+<p>A 3840 × 2160 wallpaper also works on a lower-resolution screen. On a widescreen display the image will usually scale down without changing its proportions. On an ultrawide or portrait display, compare Fill and Fit to see which keeps the artwork visible.</p>
+<h3>Can my Lock Screen and Home Screen use different wallpapers?</h3>
+<p>On iPhone, choose Customize Home Screen after adding your Lock Screen wallpaper. On Android, look for separate screen options in the system wallpaper picker. Available choices depend on the phone and software version.</p>
+<h3>How can I try the setup before buying?</h3>
+<p>Download a <a href="{{ url_for('free_wallpapers') }}">free Bernie or Jean Pierre wallpaper</a>. Start with a tall file for your phone or a landscape file for your computer, then use the steps above.</p>
+</section>
+<h2>Still stuck?</h2>
+<p>Tell us your device model, the file you selected and what happens when you try it. A screenshot of the problem can help; remove private notifications before sharing it. Use <a href="{{url_for('contact')}}">Contact &amp; Requests</a> or email <a href="mailto:contact@laifudreams.com">contact@laifudreams.com</a>.</p>
+<p>Setting up a dog wallpaper on a phone? See our <a href="/blog/set-dog-wallpaper-on-iphone-android">iPhone and Android placement tips</a>. To find another design, <a href="{{ url_for('shop') }}">browse ready-made wallpaper packs</a> or <a href="{{ url_for('your_pet_dreams') }}">order a wallpaper made from your own pet’s photo</a>.</p>
+<p class="sample-small">Device reference pages: <a href="https://support.apple.com/en-us/102638">Apple's iPhone instructions</a>, <a href="#iphone">iPad wallpaper</a>, <a href="https://support.google.com/pixelphone/answer/7289143">Pixel wallpaper</a>, <a href="#mac">Mac wallpaper</a>, and <a href="https://support.microsoft.com/en-us/windows/experience/personalization/change-the-desktop-background-in-windows">Windows background settings</a>.</p>
+
+{% endblock %}
