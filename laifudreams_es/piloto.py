@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Vista previa local del piloto de LaifuDreams."""
 import argparse
+from datetime import date
 from html import escape
 from laifudreams_es.editorial import ARTICLES, quiz
 from laifudreams_es.editorial_batch import GUIDES, JOURNAL
@@ -15,6 +16,35 @@ from urllib.parse import urlsplit
 
 HOST = "https://laifudreams.com"
 ASSETS = Path(__file__).resolve().parent / "assets"
+ORGANIZATION = {
+    "@type": "Organization",
+    "@id": HOST + "/#organization",
+    "name": "LaifuDreams",
+}
+OFFICIAL_PROFILES = (
+    "https://www.facebook.com/profile.php?id=61594501394125",
+    "https://payhip.com/LaifuDreams",
+    "https://www.instagram.com/laifudreams/",
+    "https://x.com/LaifuDreams",
+    "https://www.tiktok.com/@laifudreams",
+    "https://www.pinterest.com/laifudreams/",
+    "https://www.youtube.com/@laifudreams",
+    "https://www.linkedin.com/company/laifudreams/",
+    "https://www.tumblr.com/laifudreams",
+)
+
+# These stories received their Spanish article galleries on December 13, 2026.
+JOURNAL_REVISIONS = dict.fromkeys((
+    "aesthetic-dogs", "animal-backgrounds", "before-order", "behind-laifudreams",
+    "bernie-photo", "cat-ideas", "choose-wallpaper", "christmas-golden", "corgi-ideas",
+    "dachshund-minimal", "device-sizes", "dog-love", "dog-photo-wallpaper", "dog-wallcovering",
+    "founder-story", "german-shepherd", "golden-art", "iphone-android", "kawaii-puppies",
+    "poodle-coat", "puppy-routine", "ruxpin-nigel", "screen-clock",
+), date(2026, 12, 13))
+SPANISH_MONTHS = (
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
 PILOT = {
     "inicio": ("/es/", "/", "Fondos de pantalla y retratos de mascotas", "Fondos ilustrados de perros y gatos y retratos digitales personalizados a partir de una foto."),
     "tienda": ("/es/tienda", "/shop", "Fondos de pantalla de perros y gatos", "Elige un paquete digital para iPhone, Android, tablet y escritorio 4K."),
@@ -363,6 +393,7 @@ def extra_content(key):
         for i, (title, body) in enumerate(signals, 1)
     )
     return f"""<article><h1>10 señales de que tu perro te quiere</h1><p class="lead">Puedes reconocer el vínculo en lo que tu perro elige hacer contigo un día cualquiera. Observa su comportamiento habitual y el contexto de cada gesto.</p>
+{journal_revision_byline(key)}
 {entries}<h2>Cinco maneras de cuidar el vínculo</h2><ol><li>Déjalo elegir cuándo acercarse.</li><li>Juega a lo que le gusta.</li><li>Deja tiempo para olfatear durante el paseo.</li><li>Premia las conductas que quieres fomentar.</li><li>Respeta su descanso y su espacio.</li></ol>
 <h2>¿Y si no le gustan las caricias?</h2><p>El contacto físico es solo una forma de compartir tiempo. Tu perro puede buscarte para jugar, caminar o simplemente estar cerca.</p>
 <p>{link("journal","Volver al diario")} · {link("retratos","Lleva el rostro de tu perro a tu pantalla")}</p></article>"""
@@ -703,6 +734,15 @@ def journal_archive_cover(key):
             f'<img src="{src}" width="640" height="400" alt="" loading="lazy" decoding="async"></a>')
 
 
+def journal_revision_byline(key):
+    revision = JOURNAL_REVISIONS.get(key)
+    if revision is None:
+        return ""
+    visible_date = f"{revision.day} de {SPANISH_MONTHS[revision.month - 1]} de {revision.year}"
+    return (f'<p class="note">Actualizado el '
+            f'<time datetime="{revision.isoformat()}">{visible_date}</time></p>')
+
+
 def journal_gallery(key, section):
     slug = PILOT[key][1].removeprefix("/blog/")
     pictures = SPANISH_GALLERIES.get(slug, {}).get(section, ())
@@ -767,7 +807,7 @@ def localized_article(key):
         "setup-guide": ("crop-guide", "device-sizes"),
     }.get(key, ("art-guides", "guias"))
     more = " · ".join(link(k,escape(PILOT[k][2])) for k in related)
-    return f'<article class="es-journal-article"><p>{link(hub,"← Volver a las guías" if guide else "← Volver al diario")}</p><h1>{escape(title)}</h1><p class="lead">{escape(lead)}</p>{photos}{details}<h2>Sigue explorando</h2><p>{more}</p></article>'
+    return f'<article class="es-journal-article"><p>{link(hub,"← Volver a las guías" if guide else "← Volver al diario")}</p><h1>{escape(title)}</h1><p class="lead">{escape(lead)}</p>{journal_revision_byline(key)}{photos}{details}<h2>Sigue explorando</h2><p>{more}</p></article>'
 
 
 def content(key):
@@ -847,11 +887,11 @@ def alternates(key):
 
 # LD-AHREFS-STRUCTURED-DATA-20261213
 def public_page_schema(key, canonical, title, description):
-    organization_id = HOST + "/#organization"
     if key == "inicio":
-        return {"@type": "Organization", "@id": organization_id,
-                "name": "LaifuDreams", "url": HOST + "/",
-                "logo": HOST + "/static/brand/apple-touch-icon.png"}
+        return {**ORGANIZATION, "url": HOST + "/", "description": description,
+                "logo": HOST + "/static/brand/apple-touch-icon.png",
+                "email": "contact@laifudreams.com", "slogan": "Dreams for Life",
+                "sameAs": OFFICIAL_PROFILES}
 
     if key == "ayuda":
         return {"@type": "FAQPage", "url": canonical, "inLanguage": "es",
@@ -878,9 +918,12 @@ def public_page_schema(key, canonical, title, description):
                 "url": canonical, "inLanguage": "es"}
 
     if key in EDITORIAL or key in {"guia", "dog-love"} or (key in FOLLOWUP and FOLLOWUP[key][4]):
-        return {"@type": "Article", "headline": title, "description": description,
-                "inLanguage": "es", "mainEntityOfPage": canonical,
-                "publisher": {"@type": "Organization", "@id": organization_id, "name": "LaifuDreams"}}
+        article = {"@type": "Article", "headline": title, "description": description,
+                   "inLanguage": "es", "mainEntityOfPage": canonical, "publisher": ORGANIZATION}
+        revision = JOURNAL_REVISIONS.get(key)
+        if revision:
+            article["dateModified"] = revision.isoformat()
+        return article
 
     return None
 
